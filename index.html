@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<title>每日早晨新聞</title>
+<meta name="apple-mobile-web-app-title" content="每日新聞">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --text: #1d1d1f; --muted: #6b6b70;
+    --line: #e4e2dc; --accent: #b4462f; --chip: #f0ece4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --card: #1e1e21; --text: #ececee; --muted: #9a9aa2;
+      --line: #2e2e33; --accent: #ef8a6f; --chip: #2a2a2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.65; -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    padding: calc(24px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+             calc(48px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+  header { margin-bottom: 20px; }
+  .date { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+  h1 { font-size: 28px; margin: 4px 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
+  nav a {
+    background: var(--chip); color: var(--text); text-decoration: none;
+    padding: 8px 14px; border-radius: 999px; font-size: 15px;
+  }
+  section { margin-top: 28px; scroll-margin-top: 12px; }
+  h2 { font-size: 19px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .item h3 { font-size: 17px; margin: 0 0 6px; line-height: 1.45; }
+  .item p { margin: 0; color: var(--muted); font-size: 16px; }
+  .src { display: inline-block; margin-top: 8px; padding: 4px 0; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .src:hover { text-decoration: underline; }
+  footer { margin-top: 36px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="date">2026 年 12 月 7 日（一）</div>
+    <h1>每日早晨新聞</h1>
+    <p class="sub">台灣・國際・財經・AI 科技重點摘要（測試版）</p>
+    <nav>
+      <a href="#taiwan">台灣</a>
+      <a href="#world">國際</a>
+      <a href="#market">財經</a>
+      <a href="#tech">AI 科技</a>
+    </nav>
+  </header>
+
+  <section id="taiwan">
+    <h2>🇹🇼 台灣</h2>
+    <div class="item">
+      <h3>台股重挫 2077 點，收 38886 點</h3>
+      <p>台北股市 7 日終場跌 2077.18 點，為史上收盤第 4 大跌點，台積電下跌 120 元；12 月台指期跌 1795 點。</p>
+      <a class="src" href="https://www.cna.com.tw/news/afe/202612070116.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+    <div class="item">
+      <h3>行政院擬研議外國代理人登記制度</h3>
+      <p>行政院將研議建立外國代理人登記制度，民進黨方面表態支持。</p>
+      <a class="src" href="https://www.cna.com.tw/news/aipl/202612070115.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+    <div class="item">
+      <h3>陳建仁：尊重廢除非核家園公投結果</h3>
+      <p>陳建仁表示尊重相關公投結果，但核電是否使用仍須經過科學評估。</p>
+      <a class="src" href="https://www.cna.com.tw/news/ahel/202612070101.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+    <div class="item">
+      <h3>勞工紓困貸款 12/18 起開辦</h3>
+      <p>每人最高可貸新台幣 10 萬元。</p>
+      <a class="src" href="https://www.cna.com.tw/news/ahel/202612070070.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+    <div class="item">
+      <h3>中鋼提反傾銷申請，財政部啟動調查</h3>
+      <p>財政部自 12/7 起，調查來自韓國、中國的特定冷軋扁軋鋼品是否傾銷。</p>
+      <a class="src" href="https://www.cna.com.tw/news/afe/202612070100.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+    <div class="item">
+      <h3>天氣：9 日起東北季風南下，北部轉涼</h3>
+      <p>近日北部氣溫偏高，週三起東北季風報到，記得準備外套。</p>
+      <a class="src" href="https://www.cna.com.tw/list/aall.aspx" target="_blank" rel="noopener">中央社即時 →</a>
+    </div>
+  </section>
+
+  <section id="world">
+    <h2>🌏 國際</h2>
+    <div class="item">
+      <h3>中國東南部隧道火災釀 26 死</h3>
+      <p>福建一處交通隧道發生火燒車事故，為近年全球最嚴重的隧道火災之一，當地下令全省安全大清查。</p>
+      <a class="src" href="https://aa.com.tr/en/world/morning-briefing-dec-6-2026/4149256" target="_blank" rel="noopener">Anadolu →</a>
+    </div>
+    <div class="item">
+      <h3>巴基斯坦礦區人質遭殺害，Barrick 暫停營運</h3>
+      <p>武裝分子殺害 8 名人質（含 1 名澳洲人、2 名南非人），加拿大礦業公司 Barrick 暫停 Reko Diq 銅金礦專案。</p>
+      <a class="src" href="https://www.euronews.com/video/2026/12/06/latest-news-bulletin-december-6th-2026-evening" target="_blank" rel="noopener">Euronews →</a>
+    </div>
+    <div class="item">
+      <h3>美軍 1961 年以來首次執行軍事死刑</h3>
+      <p>前陸軍精神科醫師 Nidal Hasan 在德州胡德堡以槍決方式被處決。</p>
+      <a class="src" href="https://www.yahoo.com/news/videos/hills-headlines-sunday-december-6-191900806.html" target="_blank" rel="noopener">The Hill →</a>
+    </div>
+    <div class="item">
+      <h3>歐盟：俄羅斯近期攻擊恐構成戰爭罪</h3>
+      <p>俄軍空襲在烏克蘭造成 8 人死亡，歐盟表示相關攻擊可能構成戰爭罪。</p>
+      <a class="src" href="https://www.euronews.com/video/2026/12/06/latest-news-bulletin-december-6th-2026-midday" target="_blank" rel="noopener">Euronews →</a>
+    </div>
+    <div class="item">
+      <h3>中東：沙烏地聯軍對胡塞武裝發動軍事行動</h3>
+      <p>沙國主導的聯軍宣布出兵回應胡塞對其民用設施的攻擊；以色列另稱擊斃哈瑪斯加薩軍事部門負責人。</p>
+      <a class="src" href="https://aa.com.tr/en/world/morning-briefing-dec-6-2026/4149256" target="_blank" rel="noopener">Anadolu →</a>
+    </div>
+    <div class="item">
+      <h3>甘比亞總統巴羅連任第三任</h3>
+      <p>巴羅擊敗 6 名挑戰者，贏得總統大選。</p>
+      <a class="src" href="https://morningstaronline.co.uk/article/world-brief-74" target="_blank" rel="noopener">World in brief →</a>
+    </div>
+  </section>
+
+  <section id="market">
+    <h2>💹 財經</h2>
+    <div class="item">
+      <h3>本週焦點：Fed 今年最後一次利率決策</h3>
+      <p>FOMC 會議 12/8–9 舉行，12/9 公布利率決策，12/10 公布美國 CPI。市場擔心鷹派訊號再度引發波動。</p>
+      <a class="src" href="https://www.kitco.com/news/off-the-wire/2026-12-04/wall-st-week-ahead-fed-interest-rate-outlook-set-test-us-stock-markets" target="_blank" rel="noopener">Reuters / Kitco →</a>
+    </div>
+    <div class="item">
+      <h3>美股上週反彈，創 2025 年 4 月以來最佳單週</h3>
+      <p>S&amp;P 500 收復前一週約 6 成跌幅，但分析師預期接下來震盪加劇。</p>
+      <a class="src" href="https://pro.thestreet.com/market-commentary/the-week-ahead-the-bounce-came-on-schedule-now-comes-the-chop" target="_blank" rel="noopener">TheStreet →</a>
+    </div>
+    <div class="item">
+      <h3>商研院：AI 帶旺經濟，須防產業復甦不均</h3>
+      <p>AI 需求推升台灣景氣，但傳統產業復甦相對落後。</p>
+      <a class="src" href="https://www.cna.com.tw/news/afe/202612070102.aspx" target="_blank" rel="noopener">中央社 →</a>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>🤖 AI 科技</h2>
+    <div class="item">
+      <h3>Nvidia 與 SpaceX 發表軌道 AI 運算硬體</h3>
+      <p>同日 Google 也推出 CellGemma 模型。</p>
+      <a class="src" href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/" target="_blank" rel="noopener">The Neuron →</a>
+    </div>
+    <div class="item">
+      <h3>英國 NHS 核准心臟風險 AI</h3>
+      <p>牛津大學衍生公司 Caristo 的 AI，可分析冠狀動脈周圍脂肪來判斷發炎跡象。</p>
+      <a class="src" href="https://aiweekly.co/ai-news-today/edition/2026-12-01" target="_blank" rel="noopener">AI Weekly →</a>
+    </div>
+    <div class="item">
+      <h3>NeurIPS 2026 本週在雪梨舉行</h3>
+      <p>全球最大 AI 學術會議之一，會期 12/6–12。</p>
+      <a class="src" href="https://www.thehansindia.com/tech/upcoming-ai-updates-in-december-2026-google-openai-and-more-1147442" target="_blank" rel="noopener">Hans India →</a>
+    </div>
+  </section>
+
+  <footer>
+    由 Claude 自動整理，摘要僅供快速瀏覽，細節請點來源連結查看原文。<br>
+    更新時間：2026/12/07
+  </footer>
+</div>
+</body>
+</html>
