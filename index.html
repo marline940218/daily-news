@@ -8,247 +8,274 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a financial newspaper's morning front page, dense and calm
-   IDEA the printed morning market page: masthead, lead story, quote board
-   PICTURE the quote board plus a ranked bar strip of Friday's % moves
-   COLOUR white / near-black ink, slate #2e6f8e for structure; red = up, green = down (Taiwan convention)
-   TYPE Noto Serif TC 800 display + Noto Sans TC text
-   LAYOUT masthead full width; first screen = three leads beside the move strip; stacked under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--rule:light-dark(#d8dee2,#2b3a42);--panel:light-dark(#e3ecf0,#17252c);--slate:light-dark(#2e6f8e,#7fb7d3);--up:light-dark(#d0021b,#ff6b6b);--dn:light-dark(#0a8a3a,#4fd18b);--warn:light-dark(#8a5a00,#f0c060)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE work: a financial newspaper's market page, dense and calm
+   IDEA the printed morning market sheet: ruled tables, source line under every figure
+   PICTURE five-day Taiex change bars from TWSE data, today's drop drawn large
+   COLOUR white paper, ink, ultramarine for links and rules; red = up, green = down (Taiwan convention)
+   TYPE Noto Serif TC for headlines + Noto Sans TC for text
+   LAYOUT laptop: headline + key figures over the chart, then sections in one reading column; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5b5a63,#a3a2b0);--rule:light-dark(#d9d8de,#2b2c3d);--blue:light-dark(#1d2bd8,#8d96ff);--panel:light-dark(#f4f4f7,#161828);--up:light-dark(#c8102e,#ff6b7d);--down:light-dark(#0a7d3e,#4fd08a);--warn:light-dark(#8a5a00,#f2c46b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-a{color:var(--slate);text-underline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.mast{border-bottom:3px solid var(--ink);padding:22px 0 14px}
-.mast h1{font:800 clamp(32px,5vw,50px)/1.05 "Noto Serif TC",serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.mast p{margin:6px 0 0;color:var(--mute);font-size:14px}
-nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;white-space:nowrap}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none}
-nav.scroll a:hover{color:var(--slate);text-decoration:underline}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
-section{padding:28px 0;border-bottom:1px solid var(--rule)}
-h2{font:800 26px/1.2 "Noto Serif TC",serif;margin:0 0 14px}
-h3{font-size:17px;margin:0 0 4px;line-height:1.4}
-.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
-.top3{margin:0;padding:0;list-style:none;counter-reset:t}
-.top3 li{padding:12px 0 12px 46px;border-top:1px solid var(--rule);position:relative;counter-increment:t}
-.top3 li::before{content:counter(t);position:absolute;left:0;top:8px;font:800 34px/1 "Noto Serif TC",serif;color:var(--slate)}
-.top3 b{display:block;font-size:18px;line-height:1.4;margin-bottom:2px}
-.top3 p{margin:0;color:var(--ink)}
-.moves{background:var(--panel);padding:16px 18px;border-radius:4px}
-.moves h3{margin-bottom:10px}
-.mrow{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.2em;align-items:center;gap:8px;font-size:14px;padding:3px 0}
-.mrow .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{position:relative;height:16px}
-.track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mute)}
-.bar{position:absolute;top:2px;height:12px;border-radius:2px}
-.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.bar.up{background:var(--up)}.bar.dn{background:var(--dn)}
-.note{font-size:13px;color:var(--mute);margin:8px 0 0}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.grp td{background:var(--panel);font-weight:700;font-size:13px;padding:5px 10px}
-.flag{color:var(--warn);font-size:13px}
-.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.item{padding:14px 0;border-top:1px solid var(--rule)}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+header.band{border-bottom:3px double var(--ink);padding-top:max(22px,env(safe-area-inset-top,0px))}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
+h1{font:800 clamp(30px,6vw,48px)/1.1 "Noto Serif TC",serif;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font:800 clamp(24px,4vw,32px)/1.2 "Noto Serif TC",serif;margin:0 0 14px;text-wrap:balance}
+h3{font:700 19px/1.4 "Noto Sans TC",sans-serif;margin:0 0 6px}
+.lede{font-size:18px;max-width:46em;margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);-webkit-overflow-scrolling:touch}
+nav.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:22px;text-decoration:none;font-size:15px;color:var(--ink);background:var(--panel)}
+section{border-bottom:1px solid var(--rule)}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.top3 div{border-top:3px solid var(--ink);padding-top:10px}
+.top3 b{display:block;font-size:18px;margin-bottom:4px}
+.top3 p{margin:0;font-size:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;margin-top:24px;align-items:start}
+.big{font:800 clamp(40px,9vw,64px)/1 "Noto Serif TC",serif;color:var(--down);white-space:nowrap}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}
+.kf div{border-top:1px solid var(--rule);padding-top:6px;font-size:15px;color:var(--mute)}
+.kf b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.chart{background:var(--panel);padding:16px;border-radius:6px}
+.chart h3{font-size:16px}
+.row{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr) 5.6em;align-items:center;gap:6px;font-size:14px;padding:5px 0;font-variant-numeric:tabular-nums}
+.row .neg,.row .pos{height:22px;display:flex}
+.row .neg{justify-content:flex-end;border-right:1px solid var(--mute)}
+.row .neg i{background:var(--down);display:block;height:100%}
+.row .pos i{background:var(--up);display:block;height:100%}
+.row .v{text-align:right;white-space:nowrap}
+.row.today{font-weight:700}
+.src{font-size:14px;color:var(--mute);margin:8px 0 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mkt{min-width:720px}
+.up{color:var(--up)}.dn{color:var(--down)}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap;color:var(--mute);margin-left:2px}
+.tag.p{color:var(--blue)}.tag.w{color:var(--warn)}
+.item{padding:16px 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:0}
 .item p{margin:4px 0}
-.why{color:var(--mute);font-size:15px}
-.src{font-size:13px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
-.cal li{margin:0 0 10px}
-.cal{padding-left:0;list-style:none;margin:0}
-.cal .d{display:inline-block;min-width:7.5em;font-weight:700;white-space:nowrap}
-.srcs{columns:2;column-gap:32px;font-size:14px;padding-left:18px}
-.srcs li{break-inside:avoid;margin-bottom:4px;overflow-wrap:anywhere}
-.disc{font-weight:700;padding:20px 0 40px}
-@media(max-width:900px){.lead,.news,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.srcs{columns:1}.mrow{grid-template-columns:5.5em minmax(0,1fr) 3.8em}}
+.why{font-size:16px;color:var(--mute)}
+.why b{color:var(--ink)}
+.cal td:first-child{white-space:nowrap}
+ul.srcl{padding-left:1.2em;font-size:15px}
+ul.srcl li{margin:6px 0;overflow-wrap:anywhere}
+.note{background:var(--panel);padding:12px 14px;border-radius:6px;font-size:15px}
+footer{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}th,td{padding:7px 5px}.row{grid-template-columns:3.6em minmax(0,1fr) minmax(0,1fr) 5em;font-size:13px}}
 </style>
 </head>
 <body>
+<header class="band">
 <div class="wrap">
-<header class="mast">
-<h1>每日財經晨報 · 2026-12-07（星期一）</h1>
-<p>涵蓋台灣時間 12/5（六）至 12/7（一）上午 08:00；美股與亞股數據為 12/4（五）收盤。週末美股休市、亞股未開盤。</p>
+<div class="mast"><span>每日財經晨報 · 2026-12-07（星期一）</span><span>資料截至台灣時間 12/7 15:30</span></div>
+<h1>台股收跌 2,077 點、跌幅 5.07%，輝達延後提交季報並重新檢視台灣出貨</h1>
+<p class="lede">上週五美股因 11 月非農就業意外減少、AI 類股走弱而收低；輝達向 SEC 申請延後提交季報，台股今天全面走低，外資與投信同步賣超。本週 Fed 會議與美國 CPI 是市場焦點。</p>
+<div class="top3">
+<div><b>台股史上收盤第 4 大跌點</b><p>加權指數收 38,886.28 點，跌 2,077.18 點（−5.07%）；台積電收 2,140 元，跌 5.31%。上漲 89 家、下跌 989 家。</p></div>
+<div><b>輝達申請延後提交季報</b><p>12/4 向 SEC 提交 NT 10-Q：正重新評估部分在台灣的受管制產品出貨是否符合美國法規，並揭露內控「重大缺失」。</p></div>
+<div><b>美國 11 月非農減少 6,000 人</b><p>市場原預期增加約 9 萬人；失業率降至 4.0%。媒體報導市場仍預期 Fed 本週（12/8–9）升息一碼。</p></div>
+</div>
+<div class="hero">
+<div>
+<div style="font-size:15px;color:var(--mute)">發行量加權股價指數 · 12/7 收盤</div>
+<div class="big">38,886.28</div>
+<div class="dn" style="font-weight:700;font-size:20px">▼ 2,077.18（−5.07%）</div>
+<div class="kf">
+<div>台積電（2330）<b class="dn">2,140 ▼120</b></div>
+<div>三大法人合計<b class="dn">賣超 207.31 億</b></div>
+<div>外資及陸資<b class="dn">賣超 107.07 億</b></div>
+<div>投信<b class="dn">賣超 67.79 億</b></div>
+</div>
+<p class="src">來源：<a href="https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261207&response=json">證交所 FMTQIK</a>、<a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&date=20261207&response=json">證交所個股日成交</a>、<a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261207&response=json">證交所三大法人</a> <span class="tag p">一手：證交所</span></p>
+</div>
+<div class="chart">
+<h3>加權指數近五個交易日漲跌點數</h3>
+<div id="bars"></div>
+<p class="src">紅色為上漲、綠色為下跌。資料：證交所 FMTQIK <span class="tag p">一手</span></p>
+</div>
+</div>
+</div>
 </header>
-<nav class="scroll" aria-label="章節">
-<a href="#top">三大重點</a><a href="#data">市場數據</a><a href="#world">全球新聞</a><a href="#us">美股與總經</a><a href="#inst">機構觀點</a><a href="#asia">台股與亞洲</a><a href="#cal">行事曆</a><a href="#src">來源</a>
+
+<nav class="toc" aria-label="章節">
+<a href="#data">市場數據</a><a href="#world">全球新聞</a><a href="#us">美股與總經</a><a href="#views">機構觀點</a><a href="#asia">台股與亞洲</a><a href="#cal">行事曆</a><a href="#sources">資料來源</a>
 </nav>
 
-<section id="top" class="lead">
-<div>
-<h2>今日三大重點</h2>
-<ol class="top3">
-<li><b>AI 晶片股重挫：費半跌 6.4%、輝達跌 7.8%</b><p>《華爾街日報》報導 OpenAI 年化營收約 500 億美元、低於內部目標近兩成；輝達同日宣布季報（10-Q）延遲申報、董事會調查擴大。那斯達克跌 2.37%，S&amp;P 500 跌 1.47%。<span class="src">（<a href="https://pro.thestreet.com/market-commentary/openais-revenue-stall-sinks-the-ai-trade-wiping-out-the-sp-500s-weekly-gain">TheStreet</a>、<a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html">CNBC</a>）</span></p></li>
-<li><b>非農意外減少 6,000 人，但 Fed 週三仍幾乎確定升息一碼</b><p>11 月非農就業 −6,000（預期 +86,000），失業率 4.0%。Fed 將於美東 12/9 下午 2 點（台灣 12/10 凌晨 3 點）公布決議，市場預期由 3.75%–4.00% 升至 4.00%–4.25%；12/10 晚間另有 11 月 CPI。<span class="src">（<a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html">CNBC</a>、<a href="https://cnbc.com/2026/12/04/stock-market-next-week-outlook-for-dec-7-11-2026.html">CNBC 週展望</a>）</span></p></li>
-<li><b>台股上週五已先跌 1,079 點，今日面對費半大跌</b><p>加權指數 12/4 收 40,963.46（−2.57%），外資賣超 412.18 億元；台積電收 2,260 元（−2.38%）。台股收盤後美股費半再跌 6.4%，今日開盤壓力值得留意。<span class="src">（<a href="https://www.cmmedia.com.tw/home/articles/64264">信傳媒</a>、<a href="https://www.pocket.tw/school/articles/article-mx8nwxtn/">口袋學堂</a>）</span></p></li>
-</ol>
-</div>
-<div class="moves">
-<h3>上週五（12/4）單日漲跌幅</h3>
-<div id="mv"></div>
-<p class="note">紅色為漲、綠色為跌。費半各來源跌幅介於 5%～7.03%，此處採多數來源的 −6.40%。</p>
-</div>
-</section>
-
-<section id="data">
+<section id="data" class="band"><div class="wrap">
 <h2>市場數據總覽</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>項目</th><th class="n">收盤／報價</th><th class="n">漲跌</th><th>資料時間</th><th>來源與備註</th></tr></thead>
-<tbody id="tb"></tbody>
-</table>
-</div>
-<p class="note">原油、黃金、美元指數各來源報價差異較大（例如 Brent 另有約 95 美元、金價另有約 3,731 美元的報導），表中採 Globicus 收盤彙整，列為參考值。美國 2 年期公債殖利率今日未取得可靠收盤數據。</p>
-</section>
+<div class="scroll"><table class="mkt">
+<thead><tr><th>項目</th><th>收盤／報價</th><th>漲跌</th><th>漲跌幅</th><th>資料時間</th><th>來源</th></tr></thead>
+<tbody id="mkt"></tbody>
+</table></div>
+<p class="note">說明：證交所 FMTQIK 的成交金額 6,887.97 億元含零股與盤後定價；中央社報導的 6,606.36 億元口徑不同，本報以證交所為準。美國財政部殖利率資料截至本報整理時只更新到 12/3，12/4（週五）數字尚未公布。原油、黃金、美元指數在可取得的來源中數字不一致，且找不到交易所結算資料，因此不列數字。</p>
+</div></section>
 
-<section id="world">
+<section id="world" class="band"><div class="wrap">
 <h2>全球重大新聞</h2>
-<div class="news" id="nw"></div>
-</section>
+<div id="news"></div>
+</div></section>
 
-<section id="us">
+<section id="us" class="band"><div class="wrap">
 <h2>美股與總經</h2>
-<div class="two">
-<div>
-<h3>指數與盤勢</h3>
-<p>12/4 道瓊收 50,760.79（−396.08 點，−0.77%）、S&amp;P 500 收 7,297.07（−1.47%）、那斯達克收 24,186.78（−2.37%）。週五跌幅抹去整週漲幅，三大指數週線約持平；S&amp;P 500 跌回 200 日均線之下。VIX 升至 21.7。<span class="src">（<a href="https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html">AP／Yahoo</a>、<a href="https://globicus.com/daily-markets-2026-12-04/">Globicus</a>、<a href="https://pro.thestreet.com/market-commentary/fridays-charts-the-sp-500-falls-back-below-its-200-dma-but-the-equal-weighted-sp-500-ends-the-week-higher">TheStreet</a>）</span></p>
-<p>個股：輝達 −7.81%（收 138.81 美元）、博通 −7.8%、AMD −8.0%、微軟 −3.7%；甲骨文跌至三年低點。<span class="src">（<a href="https://www.vlsi.kr/en/daily-silicon-2026-12-05-en/">VLSI Daily Silicon</a>、<a href="https://pro.thestreet.com/market-commentary/openais-revenue-stall-sinks-the-ai-trade-wiping-out-the-sp-500s-weekly-gain">TheStreet</a>）</span></p>
-<p>週日晚間美股期貨小幅波動，S&amp;P 500 期貨一度 −0.1%、其後那斯達克 100 期貨翻漲約 0.4%（盤中數字，僅供參考）。<span class="src">（<a href="https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html">CNBC</a>）</span></p>
-</div>
-<div>
-<h3>11 月就業報告</h3>
-<p>非農 −6,000（道瓊共識 +86,000）；失業率 4.0%（勞動力減少 17.8 萬人、參與率降至 61.8%）；時薪月增 0.2%、年增 3%。9 月下修至 +3,000、10 月下修至 +144,000，近三個月平均 4.7 萬。<span class="src">（<a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html">CNBC</a>、<a href="https://www.bls.gov/news.release/pdf/empsit.pdf">BLS</a>）</span></p>
-<h3>Fed 動向</h3>
-<p>FOMC 12/8–9 開會，主席為華許（Kevin Warsh）。市場普遍預期升息一碼，週五報價的升息機率介於 92%～97%（另有來源稱 77%，<span class="flag">各來源說法不一</span>）；疲弱就業數據使升息兩碼的押注幾乎消失。期貨隱含 2027 年再升息兩次（報告前為三次）。焦點在新的點陣圖。<span class="src">（<a href="https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026">Regards of Wallstreet</a>、<a href="https://cnbc.com/2026/12/04/stock-market-next-week-outlook-for-dec-7-11-2026.html">CNBC</a>）</span></p>
-<h3>輝達 10-Q 延遲</h3>
-<p>輝達 12/4 提交延遲申報通知，稱發現財報內控「重大缺失」，董事會自 11/8 起調查執行長黃仁勳與外部人士的關係，並審查是否違反出口管制；預計週三前申報。這是 2006 年 9 月以來首次延遲。<span class="src">（<a href="https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html">CNBC</a>）</span></p>
-</div>
-</div>
-</section>
+<h3>美股：週五三大指數收低，晶片股領跌</h3>
+<p>美聯社收盤報導：12/4 標普 500 指數下跌 1.5% 至 7,297.07，道瓊下跌 0.8% 至 50,760.79，那斯達克下跌 2.4% 至 24,186.78；美聯社也提到，當天標普 500 成分股中上漲家數多於下跌家數，跌勢主要來自輝達等大型權值股。全週來看，標普 500 與道瓊幾乎持平，那斯達克小漲 0.2%。<a href="https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/">美聯社稿（La Nación 轉載）</a> <span class="tag">通訊社：美聯社</span></p>
+<p>輝達當天跌幅，各媒體報導約 7.8%～8%，各來源數字略有出入，未能以交易所資料核對。<a href="https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/">SiliconANGLE</a> <span class="tag w">媒體轉述，待確認</span></p>
+<p>費城半導體指數 12/4 收盤：今日未找到可靠來源，從缺。</p>
 
-<section id="inst">
+<h3 style="margin-top:20px">經濟數據：11 月非農就業</h3>
+<p>美國勞工統計局（BLS）12/4 公布 11 月非農就業減少 6,000 人，市場原預期增加約 9 萬人；失業率由 4.1% 降至 4.0%；9、10 月合計下修 7.8 萬人。BLS 網站封鎖自動讀取，本報未能直接讀取新聞稿原文，以下數字取自多家媒體報導，彼此一致。<a href="https://foxbusiness.com/economy/us-jobs-report-november-2026">Fox Business</a>、<a href="https://stateline.org/2026/12/04/repub/jobs-shed-nationwide-last-month-government-report-shows/">Stateline</a> <span class="tag">媒體轉述</span>；原文：<a href="https://www.bls.gov/news.release/empsit.nr0.htm">BLS Employment Situation</a></p>
+
+<h3 style="margin-top:20px">公債殖利率（財政部 Par Yield Curve）</h3>
+<div class="scroll"><table style="min-width:420px">
+<thead><tr><th>日期</th><th style="text-align:right">2 年期</th><th style="text-align:right">10 年期</th><th style="text-align:right">30 年期</th></tr></thead>
+<tbody>
+<tr><td>12/3（四）</td><td class="n">4.86%</td><td class="n">5.08%</td><td class="n">5.42%</td></tr>
+<tr><td>12/2（三）</td><td class="n">4.86%</td><td class="n">5.07%</td><td class="n">5.42%</td></tr>
+<tr><td>12/1（二）</td><td class="n">4.84%</td><td class="n">5.06%</td><td class="n">5.41%</td></tr>
+</tbody></table></div>
+<p class="src"><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612">美國財政部 Daily Treasury Par Yield Curve Rates</a> <span class="tag p">一手：美國財政部</span>；12/4 數字尚未公布。媒體報導週五 10 年期殖利率下滑約 5 個基點 <span class="tag w">二手彙整，待確認</span></p>
+
+<h3 style="margin-top:20px">Fed 動向</h3>
+<p>FOMC 將於 12/8–9 開會，台灣時間 12/10 凌晨公布決議。多家媒體報導，市場預期升息一碼，聯邦資金利率目標區間由 3.75%–4.00% 升至 4.00%–4.25%；非農數據公布後，期貨市場對 2027 年再升息的押注減少。這是媒體對市場預期的描述，並非 Fed 的決定。<a href="https://en.sedaily.com/world/2026/12/07/fed-seen-raising-rates-again-with-three-hikes-possible-by">首爾經濟日報</a> <span class="tag">媒體轉述</span>；<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed 會議行事曆</a> <span class="tag p">一手：Fed</span></p>
+<p>官員看法：有報導指理事沃勒（Waller）認為可能需要升息兩碼，紐約 Fed 總裁威廉斯（Williams）則傾向漸進步調；本報未找到演講原文，<span class="tag w">單一來源，待確認</span> <a href="https://political.org/2026/12/04/economists-still-expect-fed-rate-hike-next-week-despite-surprise-november-job-losses/">political.org</a></p>
+
+<h3 style="margin-top:20px">重要公司動態</h3>
+<p><b>輝達（NVIDIA）</b>：12/4 向 SEC 提交 NT 10-Q（Form 12b-25），表示需要更多時間完成截至 10/25 這一季的 10-Q。文件指出：公司正重新評估部分在台灣的受管制產品出貨是否符合美國法規，以及相關的會計與內控影響；也因近期美國國會聽證，重新檢視相關揭露；並在與審計委員會討論後，於 12/3 認定先前年報中對財務報告內部控制有效性的結論「不應再被依賴」。公司表示將在延長期限內提交 10-Q。<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm">SEC 申報原文</a> <span class="tag p">一手：SEC 申報</span></p>
+<p><b>OpenAI</b>：據《華爾街日報》報導，OpenAI 11 月年化營收約 500 億美元，低於內部目標近 20%；OpenAI 未就此在其官網發布說明。本報未取得《華爾街日報》原文。<a href="https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/">SiliconANGLE</a> <span class="tag">媒體轉述</span></p>
+</div></section>
+
+<section id="views" class="band"><div class="wrap">
 <h2>機構報告與觀點</h2>
-<p class="note">以下多為媒體轉述，未直接取得原始研究報告。2027 年目標價多數於 11 月中旬發布，當時市場水準與現在不同。</p>
-<div class="news" id="ins"></div>
-</section>
+<p class="note">下列投行展望多為 11 月中下旬發布，不是本週的新觀點。投行完整報告大多只提供給客戶，本報未取得原始報告，內容來自媒體報導。</p>
+<div class="scroll"><table style="min-width:680px">
+<thead><tr><th>機構</th><th>發布日期</th><th>觀點摘要</th><th>來源類型</th></tr></thead>
+<tbody id="views-t"></tbody>
+</table></div>
+</div></section>
 
-<section id="asia">
+<section id="asia" class="band"><div class="wrap">
 <h2>台股與亞洲市場</h2>
-<div class="two">
-<div>
-<h3>台股（12/4）</h3>
-<p>加權指數開高走低，收 40,963.46 點，跌 1,079.63 點（−2.57%），失守 41,000 點；盤中高點 42,466.63。成交金額約 8,508～8,796 億元（<span class="flag">各來源說法不一</span>）。全週仍漲約 4.21%。<span class="src">（<a href="https://www.cmmedia.com.tw/home/articles/64264">信傳媒</a>、<a href="https://www.pocket.tw/school/articles/article-mx8nwxtn/">口袋學堂</a>、<a href="https://tw.stock.yahoo.com/news/%E6%9C%AC%E9%80%B1%E7%99%BC%E8%A1%8C%E9%87%8F%E5%8A%A0%E6%AC%8A%E8%82%A1%E5%83%B9%E6%8C%87%E6%95%B8%E6%BC%B2%E5%B9%85%E7%B4%84%E7%82%BA4-21-%E4%B8%8A%E5%B8%82%E8%82%A1%E7%A5%A8%E7%B8%BD%E5%B8%82%E5%80%BC%E9%81%94134-26%E5%85%86%E5%85%83-090738532.html">Yahoo 股市</a>）</span></p>
-<p>法人：外資賣超 412.18 億元（前一日買超逾 340 億元），投信買超約 74.05 億元、自營商賣超約 49.21 億元，賣壓集中於台積電。台積電收 2,260 元（−55 元，−2.38%），聯發科同步走弱，資安股逆勢上漲。<span class="src">（<a href="https://www.cmmedia.com.tw/home/articles/64264">信傳媒</a>、<a href="https://www.peoplenews.tw/articles/investment-financialmgmt/71499">新頭殼</a>）</span></p>
-<p>新台幣：12/4 收 32.981 元（據中央社報導，經 Yahoo 股市轉載；<span class="flag">待確認</span>）。台積電 ADR 12/4 收盤數據今日未能核實。</p>
-</div>
-<div>
-<h3>亞洲主要市場（12/4）</h3>
-<p>亞股早盤走高、午後在 OpenAI 營收疑慮與 Fed 升息預期下全面翻黑。南韓 KOSPI 收 5,241.55（−5.01%），終結六連漲；日經 225 收 59,944.73（−1,665.17 點，−2.70%），跌破 60,000；上證收 3,618.69（−1.24%）；恆生收 22,272.52（−1.17%），連四跌。<span class="src">（<a href="https://edgeconsultancykw.com/asia-market-wrap-4-december-2026/">The Edge</a>、<a href="https://www.archyde.com/nikkei-falls-below-60000-as-asia-stocks-slide-on-ai-rate-fears/">Archyde</a>）</span></p>
-<h3>本週亞洲焦點</h3>
-<p>日本今日公布第三季 GDP 第二次估值；中國 12/8 公布 11 月貿易數據（ING 預估順差 1,174 億美元），12/9 公布 CPI／PPI；日銀 12/17–18 開會。台積電 11 月營收預計約 12/10 公布（依往例，<span class="flag">待確認</span>）。<span class="src">（<a href="https://think.ing.com/articles/asia-week-ahead-041226">ING THINK</a>、<a href="https://tradingeconomics.com/articles/12042026175734.htm">Trading Economics</a>）</span></p>
-</div>
-</div>
-</section>
+<h3>台股：開低走低，收在全日最低點</h3>
+<p>加權指數開盤 40,456.67 點即為全日最高，收盤 38,886.28 點為全日最低。八大類股全數下跌，塑化股跌 5.84%、機電股跌 5.55%、泥窯股跌 4.38%、金融股跌 3.05%。上漲 89 家、下跌 989 家、持平 30 家。<a href="https://www.cna.com.tw/news/afe/202612070113.aspx">中央社</a> <span class="tag">通訊社：中央社</span></p>
+<p>台積電收 2,140 元，跌 120 元（−5.31%），成交 3,453.9 萬股。<a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&date=20261207&response=json">證交所</a> <span class="tag p">一手：證交所</span>。中央社報導，盤中健策、旺矽、穎崴、奇鋐、光聖等千元以上個股跌停，力旺則漲停。<a href="https://www.cna.com.tw/news/afe/202612070044.aspx">中央社</a> <span class="tag">通訊社：中央社</span></p>
+<p><b>下跌原因的說法：</b>中央社報導，輝達延後提交季報、重新評估台灣出貨，電子零組件與電腦周邊類股表現較弱。啟發投顧副總經理容逸燊認為，輝達內控議題對台廠供應鏈影響有限，早盤重挫主要反映部分投信換股或停損，並指已有廠商否認暫停出貨傳言。<a href="https://www.cna.com.tw/news/afe/202612070044.aspx">中央社</a> 另一方面，有媒體引述日經亞洲報導，仁寶、華碩已暫停部分輝達 AI 伺服器出貨，以確認出貨目的地合規；兩家公司是否證實，本報未找到公司正式聲明。<a href="https://aiweekly.co/alerts/compal-and-asus-freeze-nvidia-server-shipments-as-us-checks-bite">AI Weekly</a> <span class="tag w">二手彙整，各方說法不一</span></p>
+<h3 style="margin-top:20px">籌碼</h3>
+<p>12/7 三大法人合計賣超 207.31 億元：外資及陸資賣超 107.07 億元、投信賣超 67.79 億元、自營商（自行買賣＋避險）賣超 32.46 億元。前一交易日 12/4，外資賣超 412.18 億元、投信買超 74.05 億元。<a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261207&response=json">證交所 12/7</a>、<a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261204&response=json">證交所 12/4</a> <span class="tag p">一手：證交所</span></p>
+<p>中央社統計，今年初至 12/4 外資累計賣超台股 3 兆 4,620 億元；外資持股市值占上市股票市值 47.16%。<a href="https://www.cna.com.tw/news/afe/202612070136.aspx">中央社</a> <span class="tag">通訊社：中央社</span></p>
+<h3 style="margin-top:20px">期貨與匯率</h3>
+<p>12 月台指期收 38,887 點，跌 1,795 點；實際收盤價以期交所公告為準。<a href="https://www.cna.com.tw/news/afe/202612070116.aspx">中央社</a> <span class="tag">通訊社：中央社</span>；<a href="https://www.taifex.com.tw/cht/3/futDailyMarketReport">期交所行情</a></p>
+<p>新台幣兌美元午盤暫收 32.992 元，貶值 1.1 分。<a href="https://www.cna.com.tw/news/afe/202612070076.aspx">中央社</a> <span class="tag">通訊社：中央社</span>。本報整理時台北外匯經紀公司的收盤匯率尚未公布（每日下午 4 點後更新），可至<a href="https://www.cbc.gov.tw/tw/lp-645-1.html">中央銀行網站</a>查詢。</p>
+<h3 style="margin-top:20px">市場事件：摩根大通證券零股委託錯誤</h3>
+<p>上週五（12/4）收盤後的零股交易中，聯電、鴻海、廣達、富邦金、國泰金、中信金等 16 檔權值股出現跌停價成交。摩根大通證券 12/7 發布聲明，表示初步檢視為人為疏失，原應以收盤價委託，卻下成市價（跌停價）委託；預估損失約 1,980 萬元，由該公司全數承擔，不影響客戶權益。<a href="https://www.cna.com.tw/news/afe/202612070089.aspx">中央社</a> <span class="tag">通訊社：中央社</span></p>
+<h3 style="margin-top:20px">亞洲市場</h3>
+<p><b>日本</b>：日經 225 指數收 59,623.36 點，跌 321.37 點（−0.54%），連 2 日下跌；中央社報導，投資人評估輝達前景與美股延長交易時段上路的影響。<a href="https://www.cna.com.tw/news/afe/202612070134.aspx">中央社</a> <span class="tag">通訊社：中央社</span></p>
+<p><b>韓國</b>：美聯社報導，KOSPI 午盤下跌 0.7% 至 5,203.28；收盤數字本報未取得。上週五 KOSPI 據報下跌約 5%。LG 能源解決方案遭網路攻擊、全球工廠停產，股價重挫。<a href="https://www.sooleader.com/michigan-news-ap/asian-shares-mostly-decline-as-caution-sets-in-over-ai-related-shares-13100175">美聯社稿（轉載）</a> <span class="tag w">通訊社轉載，收盤待確認</span></p>
+<p><b>中國與香港</b>：今日未找到足夠資料（交易所收盤數據未能取得）。</p>
+</div></section>
 
-<section id="cal">
+<section id="cal" class="band"><div class="wrap">
 <h2>今日觀察行事曆</h2>
-<p class="note">時間皆換算為台灣時間（美東時間 +13 小時）。</p>
-<ul class="cal" id="cl"></ul>
-</section>
+<p class="note">時間為台灣時間，依據市場行事曆預告；實際公布時間以各機構公告為準。今天（12/7）晚間未找到重大排程數據。</p>
+<div class="scroll"><table class="cal" style="min-width:560px">
+<thead><tr><th>日期</th><th>事件</th><th>備註</th></tr></thead>
+<tbody>
+<tr><td>12/8（二）</td><td>澳洲央行（RBA）利率決策</td><td>現金利率 4.85%；媒體預估多數認為維持不變</td></tr>
+<tr><td>12/8（二）</td><td>中國 11 月進出口數據</td><td>10 月貿易順差 1,053 億美元</td></tr>
+<tr><td>12/9（三）</td><td>中國 11 月 CPI、PPI</td><td></td></tr>
+<tr><td>12/9（三）</td><td>加拿大央行利率決策</td><td></td></tr>
+<tr><td>12/10（四）凌晨 3:00</td><td>美國 FOMC 利率決議與經濟預測</td><td>美東 12/9 下午 2 點</td></tr>
+<tr><td>12/10（四）21:30</td><td>美國 11 月 CPI</td><td>美東 8:30</td></tr>
+<tr><td>本週</td><td>輝達 10-Q 提交</td><td>公司表示將在延長期限內提交</td></tr>
+</tbody></table></div>
+<p class="src">來源：<a href="https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp">Newsquawk 週預告</a> <span class="tag">媒體</span>、<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed 行事曆</a> <span class="tag p">一手</span>、<a href="https://www.bls.gov/schedule/news_release/cpi.htm">BLS CPI 公布時程</a> <span class="tag p">一手</span></p>
+</div></section>
 
-<section id="src">
+<section id="sources" class="band"><div class="wrap">
 <h2>資料來源</h2>
-<ol class="srcs" id="sl"></ol>
-<p class="note">本報告由自動排程整理，數字已盡量交叉核對；部分來源為二手彙整網站，標示「待確認」或「各來源說法不一」者請以官方資料為準。</p>
-</section>
-<p class="disc">本報告僅整理公開資訊，不構成投資建議。</p>
-</div>
+<h3>一手來源</h3>
+<ul class="srcl">
+<li><a href="https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261207&response=json">證交所：每日市場成交資訊（FMTQIK）</a></li>
+<li><a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&date=20261207&response=json">證交所：台積電 2330 個股日成交資訊</a></li>
+<li><a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261207&response=json">證交所：三大法人買賣金額統計表（12/7）</a>、<a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261204&response=json">（12/4）</a></li>
+<li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612">美國財政部：Daily Treasury Par Yield Curve Rates</a></li>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm">SEC：輝達 NT 10-Q（2026-12-04）</a></li>
+<li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">聯準會：FOMC 會議行事曆</a></li>
+</ul>
+<h3>新聞報導</h3>
+<ul class="srcl" id="srcnews"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p><b>本報告僅整理公開資訊，不構成投資建議。</b></p>
+<p>標示「一手」者為官方機構、交易所或公司申報原始資料；「通訊社」為中央社、美聯社、路透、法新社等；「媒體轉述」表示本報未取得原始文件；「待確認」表示來源單一或各來源說法不一。漲跌顏色依台灣習慣：紅色為上漲、綠色為下跌。</p>
+</div></footer>
 
 <script>
 {
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cls=v=>v>0?"up":v<0?"dn":"";
-const sg=v=>(v>0?"+":"")+v.toFixed(2)+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=[['12/1',41540.04,420.49],['12/2',41252.01,-288.03],['12/3',42043.09,791.08],['12/4',40963.46,-1079.63],['12/7',38886.28,-2077.18]];
+const mx=Math.max(...days.map(d=>Math.abs(d[2])));
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('bars').innerHTML=days.map((d,i)=>{const w=(Math.abs(d[2])/mx*100).toFixed(1);const neg=d[2]<0;return `<div class="row${i===days.length-1?' today':''}"><span>${d[0]}</span><span class="neg">${neg?`<i style="width:${w}%"></i>`:''}</span><span class="pos">${neg?'':`<i style="width:${w}%"></i>`}</span><span class="v ${neg?'dn':'up'}">${neg?'':'+'}${f(d[2])}</span></div>`}).join('')+`<div class="row"><span></span><span style="grid-column:2/4;font-size:13px;color:var(--mute)">收盤：${days.map(d=>d[0]+' '+f(d[1])).join('、')}</span></div>`;
 
-const moves=[["費城半導體",-6.40],["KOSPI",-5.01],["日經 225",-2.70],["台股加權",-2.57],["那斯達克",-2.37],["WTI 原油",-1.53],["S&P 500",-1.47],["上證綜指",-1.24],["恆生",-1.17],["道瓊",-0.77],["美元指數",-0.09],["黃金",1.30]];
-const mx=Math.max(...moves.map(m=>Math.abs(m[1])));
-document.getElementById("mv").innerHTML=moves.map(([n,v])=>{const w=Math.abs(v)/mx*50;const pos=v<0?`right:50%;width:${w}%`:`left:50%;width:${w}%`;return `<div class="mrow"><span class="lbl">${esc(n)}</span><span class="track"><span class="bar ${cls(v)}" style="${pos}"></span></span><span class="val ${cls(v)}">${sg(v)}</span></div>`}).join("");
-
-const G="https://globicus.com/daily-markets-2026-12-04/";
-const rows=[
-["美股",[
-["道瓊工業","50,760.79",-0.77,"12/4 收盤","https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html","AP／Yahoo"],
-["S&P 500","7,297.07",-1.47,"12/4 收盤","https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html","AP／Yahoo"],
-["那斯達克綜合","24,186.78",-2.37,"12/4 收盤","https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html","AP／Yahoo"],
-["費城半導體","9,362.48",-6.40,"12/4 收盤","https://www.vlsi.kr/en/daily-silicon-2026-12-05-en/","多數來源；另有 −7.03% 說法"],
-["羅素 2000","2,773",-0.21,"12/4 收盤",G,"Globicus"],
-["VIX","21.7",null,"12/4 收盤",G,"Globicus，+3.2 點"]]],
-["亞洲",[
-["台股加權","40,963.46",-2.57,"12/4 收盤","https://www.cmmedia.com.tw/home/articles/64264","信傳媒"],
-["台積電","2,260",-2.38,"12/4 收盤","https://www.cmmedia.com.tw/home/articles/64264","信傳媒"],
-["日經 225","59,944.73",-2.70,"12/4 收盤","https://www.archyde.com/nikkei-falls-below-60000-as-asia-stocks-slide-on-ai-rate-fears/","Archyde"],
-["南韓 KOSPI","5,241.55",-5.01,"12/4 收盤","https://edgeconsultancykw.com/asia-market-wrap-4-december-2026/","The Edge"],
-["恆生指數","22,272.52",-1.17,"12/4 收盤","https://edgeconsultancykw.com/asia-market-wrap-4-december-2026/","The Edge"],
-["上證綜指","3,618.69",-1.24,"12/4 收盤","https://edgeconsultancykw.com/asia-market-wrap-4-december-2026/","The Edge"]]],
-["債市與匯率",[
-["美 10 年期公債殖利率","5.02%",null,"12/4 收盤",G,"Globicus，−5 bp；他處 5.01%"],
-["美 30 年期公債殖利率","5.38%",null,"12/4 收盤",G,"Globicus，−4 bp"],
-["美元指數","104.94",-0.09,"12/4 收盤",G,"Globicus；他處 105.10"],
-["美元／日圓","160.71",-0.07,"12/4 收盤",G,"Globicus"],
-["美元／新台幣","32.981",null,"12/4 收盤","https://tw.stock.yahoo.com/quote/2330.TW","據中央社，待確認"]]],
-["原物料與加密貨幣",[
-["WTI 原油（美元／桶）","83.07",-1.53,"12/4 收盤",G,"Globicus；各來源不一"],
-["Brent 原油（美元／桶）","91.44",-1.61,"12/4 收盤",G,"Globicus；各來源不一"],
-["黃金（美元／盎司）","3,820",1.30,"12/4 收盤",G,"Globicus；各來源不一"],
-["銅（美元／磅）","5.68",1.04,"12/4 收盤",G,"Globicus"],
-["比特幣（美元）","約 43,800",null,"12/6 日收","https://finance.yahoo.com/quote/BTC-USD/history/","Yahoo；週跌約 26%"]]]];
-document.getElementById("tb").innerHTML=rows.map(([g,rs])=>`<tr class="grp"><td colspan="5">${esc(g)}</td></tr>`+rs.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n ${r[2]==null?"":cls(r[2])}">${r[2]==null?"—":sg(r[2])}</td><td>${esc(r[3])}</td><td><a href="${esc(r[4])}">${esc(r[5])}</a></td></tr>`).join("")).join("");
+const P='一手',W='通訊社',M='媒體',X='待確認';
+const mkt=[
+['加權指數','38,886.28','−2,077.18','−5.07%',-1,'12/7 收盤','證交所 FMTQIK',P,'https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261207&response=json'],
+['台積電（2330）','2,140','−120','−5.31%',-1,'12/7 收盤','證交所 STOCK_DAY',P,'https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&date=20261207&response=json'],
+['加權指數成交金額','6,887.97 億元','','',0,'12/7','證交所 FMTQIK（含零股、盤後定價）',P,'https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261207&response=json'],
+['台指期 12 月','38,887','−1,795','',-1,'12/7 收盤','中央社（以期交所公告為準）',W,'https://www.cna.com.tw/news/afe/202612070116.aspx'],
+['新台幣兌美元','32.992','貶 1.1 分','',0,'12/7 午盤','中央社',W,'https://www.cna.com.tw/news/afe/202612070076.aspx'],
+['日經 225','59,623.36','−321.37','−0.54%',-1,'12/7 收盤','中央社',W,'https://www.cna.com.tw/news/afe/202612070134.aspx'],
+['韓國 KOSPI','5,203.28','','−0.7%',-1,'12/7 午盤','美聯社稿轉載',X,'https://www.sooleader.com/michigan-news-ap/asian-shares-mostly-decline-as-caution-sets-in-over-ai-related-shares-13100175'],
+['道瓊工業','50,760.79','−396.08','−0.77%',-1,'12/4 收盤','美聯社（La Nación 轉載）',W,'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/'],
+['標普 500','7,297.07','−108.91','−1.47%',-1,'12/4 收盤','美聯社（La Nación 轉載）',W,'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/'],
+['那斯達克','24,186.78','−586.24','−2.37%',-1,'12/4 收盤','美聯社（La Nación 轉載）',W,'https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/'],
+['費城半導體','—','','',0,'12/4','今日未找到可靠來源','',''],
+['美國 2 年期公債','4.86%','','',0,'12/3','美國財政部（12/4 未公布）',P,'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612'],
+['美國 10 年期公債','5.08%','','',0,'12/3','美國財政部（12/4 未公布）',P,'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612'],
+['美元指數','約 104.9','','',0,'12/4','二手彙整，各來源略有差異',X,'https://globicus.com/daily-markets-2026-12-04/'],
+['西德州原油／黃金','—','','',0,'12/4','各來源數字不一，未列',X,''],
+['比特幣','46,272.5 美元','','−0.6%',-1,'12/7 亞洲時段','中央社引述路透',W,'https://www.cna.com.tw/news/aopl/202612070039.aspx']
+];
+const tg=t=>t?`<span class="tag${t===P?' p':t===X?' w':''}">${esc(t)}</span>`:'';
+document.getElementById('mkt').innerHTML=mkt.map(r=>{const c=r[4]<0?'dn':r[4]>0?'up':'';const name=r[8]?`<a href="${esc(r[8])}">${esc(r[6])}</a>`:esc(r[6]);return `<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n ${c}">${esc(r[2])}</td><td class="n ${c}">${esc(r[3])}</td><td>${esc(r[5])}</td><td>${name} ${tg(r[7])}</td></tr>`}).join('');
 
 const news=[
-["OpenAI 營收不如預期，引爆 AI 交易回檔","《華爾街日報》報導 OpenAI 11 月底年化營收約 500 億美元，與兩個月前持平，低於內部第四季目標近 20%（據 TheStreet 轉述）。","動搖市場對 AI 資本支出可持續性的信心，直接衝擊晶片與雲端供應鏈，台股權值股首當其衝。",[["TheStreet","https://pro.thestreet.com/market-commentary/openais-revenue-stall-sinks-the-ai-trade-wiping-out-the-sp-500s-weekly-gain"],["Beinsure","https://beinsure.com/news/nasdaq-composite-falls-2-as-nvidia-filing-delay-and-openai-revenue-fears-hit-ai-stocks/"]]],
-["輝達延遲申報季報、承認內控重大缺失","輝達稱無法如期提交第三季 10-Q，並表示先前對財報內控的評估「不應再被依賴」；董事會調查包含黃仁勳的外部關係與可能違反出口管制。","AI 龍頭的治理與法遵風險浮上檯面；新期限為 12/9，與 Fed 決議同日。",[["CNBC","https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html"],["24/7 Wall St.","https://247wallst.com/investing/2026/12/05/nvidia-delays-its-10-q-and-says-past-internal-control-sign-offs-should-no-longer-be-relied-upon/"]]],
-["美國 11 月非農就業轉為負成長","非農就業減少 6,000 人，遠低於預期；9、10 月合計下修 7.8 萬人。","勞動市場明顯降溫，但通膨仍高，Fed 面臨「升息抗通膨」與「經濟放緩」的兩難。",[["CNBC","https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"],["BLS","https://www.bls.gov/news.release/pdf/empsit.pdf"]]],
-["美國封鎖伊朗港口持續，中情局稱伊朗年底恐無石油收入","中情局長拉特克里夫在雷根國防論壇表示，伊朗封鎖區外的剩餘原油貨載可能在 12 月底耗盡；美軍中央司令部 12/6 稱已癱瘓一艘試圖突破封鎖的油輪。胡塞武裝無人機同日擊中利雅德 Faisaliah 大樓，無人受傷。","中東供給風險使油價仍明顯高於戰前水準，是全球通膨與 Fed 升息的背景因素之一。",[["Yahoo News","https://www.yahoo.com/news/politics/articles/u-blockade-could-wipe-iran-041120826.html"],["Daily News Egypt","https://africa.dailynewsegypt.com/world-news-today-riyadh-tower/"]]],
-["OECD 上調 2026 年全球成長至 3.2%，但警告緩衝變薄","OECD 12/4 將今年全球成長預估由 2.9% 上調至 3.2%，2027、2028 年預估 3.3%；若能源價格高漲、股市進一步修正並疊加風險溢酬上升，2027 年成長可能少 0.7 個百分點。","AI 投資撐住全球經濟，但也成為主要下行風險來源。",[["Finance in Time","https://financeintime.com/news/2026/12/04/oecd-lifts-2026-world-growth-forecast-to-3-2-pct-but-warns-its-buffers-are"],["StockAnalysis","https://stockanalysis.com/news/oecd-raises-global-growth-forecast-december-2026/"]]],
-["美股 23/5 交易制度 12/6 上路","那斯達克、NYSE Arca、Cboe EDGX 等交易所 12/6（週日）晚間起，對符合資格的股票與 ETF 提供每週五天、每天 23 小時交易。","亞洲投資人可在台灣白天交易美股，台股與美股的連動可能更即時。",[["Forbes","https://www.forbes.com/sites/dougmelville/2026/11/30/23-hour-stock-market--what-to-know-as-us-stock-exchanges-shift-to-235-trading-december-6th/"],["Massive","https://massive.com/blog/us-equities-move-to-23-5-trading"]]],
-["以色列政局：艾森科特可望組閣","據報導，前參謀總長艾森科特已取得足夠支持組成聯合政府，尚待國會投票（<span class=\"flag\">各來源說法不一</span>）；以軍同時稱擊斃哈瑪斯武裝部門首領。","以色列政權更迭可能影響加薩與區域局勢走向。",[["Anadolu","https://aa.com.tr/en/world/morning-briefing-dec-6-2026/4149256"],["Morning Star","https://morningstaronline.co.uk/article/world-brief-74"]]],
-["巴基斯坦 Reko Diq 銅金礦停工","Barrick 在武裝分子殺害 8 名人質後，暫停 Reko Diq 銅金礦專案運作。","全球大型銅礦開發受阻，對銅的中長期供給預期有影響。",[["Daily News Egypt","https://africa.dailynewsegypt.com/world-news-today-riyadh-tower/"]]]];
-document.getElementById("nw").innerHTML=news.map(([t,s,w,l])=>`<div class="item"><h3>${esc(t)}</h3><p>${s}</p><p class="why">為什麼重要：${esc(w)}</p><p class="src">來源：${l.map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join("、")}</p></div>`).join("");
+['輝達申請延後提交季報，重新評估在台灣的受管制產品出貨','輝達 12/4 向 SEC 提交 NT 10-Q，表示正重新評估部分在台灣的受管制產品出貨是否符合美國法規，並揭露財務報告內控存在重大缺失；董事會獨立董事督導的調查仍在進行。公司表示將在延長期限內提交 10-Q。','輝達是台灣 AI 伺服器供應鏈的主要客戶，出貨審查的範圍與時間可能影響相關廠商的出貨與營收預期。',[['SEC 申報原文','https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm',P],['Taipei Times','https://www.taipeitimes.com/News/front/archives/2026/12/06/2003868960',M]]],
+['美國 11 月非農就業減少 6,000 人','BLS 12/4 公布，11 月非農就業減少 6,000 人，市場原預期增加約 9 萬人；失業率降至 4.0%，9、10 月合計下修 7.8 萬人。','就業轉弱與通膨偏高同時出現，影響市場對 Fed 升息路徑的判斷。',[['Fox Business','https://foxbusiness.com/economy/us-jobs-report-november-2026',M],['Stateline','https://stateline.org/2026/12/04/repub/jobs-shed-nationwide-last-month-government-report-shows/',M]]],
+['報導指 OpenAI 營收低於內部目標，AI 類股下跌','《華爾街日報》報導，OpenAI 11 月年化營收約 500 億美元，低於內部目標近 20%。報導後輝達、超微、博通、甲骨文等股價下跌。本報未取得《華爾街日報》原文，OpenAI 未在官網回應。','AI 基礎建設支出預期是近年科技股與台灣供應鏈評價的重要依據。',[['SiliconANGLE','https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/',M]]],
+['比特幣在近 3 年低點附近，市場擔憂 AI 威脅加密技術','路透報導，比特幣 12/7 報 46,272.5 美元，週末一度跌至 40,952.89 美元，為 2024 年 1 月以來最低，自 12/3 以來累計下跌約 20%。Anthropic 與 OpenAI 週末表示正加速部署防護措施，防止模型被用來攻擊加密技術。','加密資產波動牽動風險偏好；資安類股同期上漲。',[['中央社','https://www.cna.com.tw/news/aopl/202612070039.aspx',W]]],
+['韓國 LG 能源解決方案遭網路攻擊，全球工廠停產','LG 能源解決方案 12/7 表示，12/6 清晨偵測到外部網路攻擊，已暫停國內外所有工廠生產，尚未訂出恢復時間。三星證券分析師估計，光是儲能系統電池每天營收約減少 440 億韓元。','該公司供應特斯拉、通用汽車、現代汽車等車廠電池，停工時間長短可能影響電池供應。',[['中央社（綜合路透、法新社）','https://www.cna.com.tw/news/aopl/202612070085.aspx',W]]],
+['澤倫斯基訪英，將出席克里米亞平台峰會','烏克蘭總統澤倫斯基 12/6 抵達英國，預計 12/7 與英國首相柏南會晤，並出席有 70 多國代表參加的第 5 屆克里米亞平台峰會；他表示英烏正研議「無人機協議」。','俄烏戰事進展與歐洲對烏援助，影響能源與歐洲國防支出預期。',[['中央社（綜合法新社、路透）','https://www.cna.com.tw/news/aopl/202612070071.aspx',W]]],
+['胡塞飛彈碎片擊中利雅德辦公大樓','沙烏地當局表示，12/3 防空系統攔截葉門胡塞組織發射的飛彈，碎片擊中利雅德市中心一棟辦公大樓，4 人受傷。法新社形容這是戰事以來首次波及首都市中心；沙烏地領導的聯軍稱此類攻擊為恐怖行動並表示將回應，胡塞方面此前曾宣稱對利雅德發動攻擊。','中東衝突升溫可能影響油價與航運風險評估。',[['Al Jazeera','https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower',M],['Al-Monitor（法新社）','https://www.al-monitor.com/originals/2026/12/attack-hits-centre-saudi-capital-first-time-houthi-war',W]]],
+['聯合國呼籲募集 370 億美元支應 2027 年人道援助','聯合國 12/7 呼籲為 2027 年籌集 370 億美元，援助 1 億 4,800 萬人；2026 年募款目標目前僅達成 45%。','人道援助資金缺口反映各國財政與援外預算緊縮。',[['中央社（法新社）','https://www.cna.com.tw/news/aopl/202612070130.aspx',W]]]
+];
+document.getElementById('news').innerHTML=news.map(n=>`<div class="item"><h3>${esc(n[0])}</h3><p>${esc(n[1])}</p><p class="why"><b>為什麼重要：</b>${esc(n[2])}</p><p class="src">來源：${n[3].map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a> ${tg(s[2]===P?'一手':s[2]===W?'通訊社':'媒體轉述')}`).join('、')}</p></div>`).join('');
 
-const ins=[
-["高盛","2027 年底 S&P 500 目標 8,700 點（策略師 Ben Snider，11/17 發布）；預期 2027 年盈餘成長放緩至 11%，因超大型雲端業者 AI 資本支出見頂。",[["BigGo Finance","https://finance.biggo.com/news/fede9441-d851-4b6c-b8d5-102788f13770"],["TheStreet","https://www.thestreet.com/investing/stocks/goldman-sachs-expects-sp-500-return-8700-investors-2027"]]],
-["摩根士丹利","Michael Wilson 團隊將 12 個月 S&P 500 目標由 8,000 上調至 8,700，並將全球股票配置調為「最大加碼」。（據媒體報導）",[["Yahoo Finance","https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-resets-p-500-220300784.html"]]],
-["摩根大通","策略師 Dubravko Lakos-Bujas 2027 年 S&P 500 目標 8,200，認為「AI 超級週期仍完好」。據 MLQ 報導，經濟學家 Michael Feroli 預期 Fed 於 2026 年 12 月、2027 年 1 月與 3 月各升息一碼。",[["Investing.com","https://in.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-5717622"],["MLQ","https://mlq.ai/news/jpmorgan-now-expects-fed-rate-hikes-at-the-next-three-meetings-as-jefferson-says-the-ai-buildout-is-pushing-up-inflation"]]],
-["花旗","據路透報導，花旗預期 Fed 12 月升息後，2027 年 1 月再升息一碼，稱近期數據「明確偏鷹」，並警告借貸成本上升可能拖慢 AI 投資。另據 CNBC 標題，花旗 2027 年 S&P 500 目標為 8,300（<span class=\"flag\">待確認</span>）。",[["Investing.com／Reuters","https://investing.com/news/economy-news/citigroup-adds-january-fed-hike-after-run-of-hawkish-data-5061691"],["Stocktwits","https://stocktwits.com/news-articles/markets/equity/citi-expects-back-to-back-fed-rate-hikes-warns-higher-borrowing-costs-could-slow-ai-spending/cN5T8hLR9pu"]]],
-["美國銀行","據富途牛牛報導，美銀在 OpenAI 引發的科技股賣壓後表示，現在還不是「盲目逢低買進」的時候；Hartnett 團隊維持偏防禦立場。2027 年 S&P 500 目標 7,800，為主要投行中最低。",[["Futu News","https://news.futunn.com/en/post/1006523882/following-openai-s-sell-off-in-tech-stocks-bank-of"],["CEO Economy","https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs"]]],
-["瑞銀","瑞銀全球財富管理 2027 年 S&P 500 目標 8,200，研究部門維持 8,900。（據媒體報導）",[["Investing.com","https://in.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-5717622"]]],
-["OECD","12/4《經濟展望》：2026 年全球成長 3.2%（9 月預估 2.9%）；秘書長柯曼表示全球經濟撐過能源衝擊，AI 投資提供動能，但緩衝正在變薄。",[["Finance in Time","https://financeintime.com/news/2026/12/04/oecd-lifts-2026-world-growth-forecast-to-3-2-pct-but-warns-its-buffers-are"]]],
-["IMF","今日未找到 12 月新報告；最新為 10 月《世界經濟展望》，2026 年全球成長 3.1%，風險偏向下行。",[["Yahoo Finance","https://finance.yahoo.com/economy/articles/imf-upgrades-2026-growth-forecast-035641100.html"]]]];
-document.getElementById("ins").innerHTML=ins.map(([o,s,l])=>`<div class="item"><h3>${esc(o)}</h3><p>${s}</p><p class="src">來源：${l.map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join("、")}</p></div>`).join("");
+const views=[
+['摩根大通（J.P. Morgan）','2026-11-25','2027 年底標普 500 目標 8,200 點，以 19 倍本益比、每股盈餘 430 美元估算；該行認為 Fed 緊縮是 2027 年股市主要風險。','媒體轉述，未取得原始報告','CNBC','https://www.cnbc.com/2026/11/25/jpmorgan-sp-500-8200-2027-ai.html'],
+['摩根士丹利（Morgan Stanley）','2026-11-16','12 個月標普 500 目標 8,700 點，以 19 倍預估本益比、每股盈餘 458 美元估算。','媒體轉述，未取得原始報告','Yahoo Finance','https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-resets-p-500-220300784.html'],
+['高盛（Goldman Sachs）','2026-11-17','2027 年底標普 500 目標 8,700 點。','媒體轉述，單一來源待確認','CEO Economy','https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs'],
+['貝萊德投資研究院（BII）','2026-11-23','週評認為能源衝擊對美國通膨的影響已過高峰，預期 Fed 12 月升息一碼、2027 年上半年再升一次，升息次數少於市場預期。','原始週報 PDF（第三方網站轉載）','allnews.ch','https://allnews.ch/sites/default/files/ckfinder/userfiles/20261124_BII_Weekly_Commentary.pdf'],
+['渣打（Standard Chartered）','2026-12 上旬','數位資產研究主管肯德瑞克將 2027 年底比特幣預測由 20 萬美元下修至 10 萬美元，認為風險主要在舊式錢包而非區塊鏈本身。','媒體轉述（路透），未取得原始報告','中央社','https://www.cna.com.tw/news/aopl/202612070039.aspx'],
+['啟發投顧','2026-12-07','副總經理容逸燊認為輝達內控議題對台廠影響有限，預期台股上半週回檔可止穩，回測 35,000～36,000 點機會不大；後續觀察新台幣匯率與外資動向。','媒體轉述（中央社訪問）','中央社','https://www.cna.com.tw/news/afe/202612070044.aspx']
+];
+document.getElementById('views-t').innerHTML=views.map(v=>`<tr><td>${esc(v[0])}</td><td style="white-space:nowrap">${esc(v[1])}</td><td>${esc(v[2])}</td><td>${esc(v[3])}<br><a href="${esc(v[5])}">${esc(v[4])}</a></td></tr>`).join('');
 
-const cal=[
-["12/7（一）","日本第三季 GDP 第二次估值；台股開盤反應上週五美股晶片重挫"],
-["12/8（二）04:00","美國 10 月消費信貸"],
-["12/8（二）","中國 11 月進出口數據；美國 NFIB 小企業信心、第三季單位勞動成本（終值）（台灣時間晚間）"],
-["12/9（三）清晨","AutoZone 盤前；Lululemon、Synopsys 盤後財報（美東 12/8）"],
-["12/9（三）","中國 11 月 CPI／PPI；美國 11 月成屋銷售（台灣 23:00）；輝達 10-Q 延長申報期限"],
-["12/10（四）03:00","Fed 利率決議與經濟預測（點陣圖），03:30 主席華許記者會"],
-["12/10（四）清晨","博通、Adobe 盤後財報（美東 12/9）"],
-["12/10（四）21:30","美國 11 月 CPI、初領失業金人數；台積電 11 月營收（約當日，待確認）"],
-["12/11（五）清晨","好市多財報（美東 12/10 盤後）；Ciena 美東 12/10 盤前"],
-["12/12（六）","美國政府預算於美東 12/11 結束時到期，國會須通過撥款以避免停擺"],
-["12/17–18","日本央行貨幣政策會議"]];
-document.getElementById("cl").innerHTML=cal.map(([d,t])=>`<li><span class="d">${esc(d)}</span>${esc(t)}</li>`).join("");
-
-const src=[["CNBC：11 月就業報告","https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"],["CNBC：輝達延遲 10-Q","https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html"],["CNBC：12/7–11 週展望","https://cnbc.com/2026/12/04/stock-market-next-week-outlook-for-dec-7-11-2026.html"],["CNBC：週日期貨","https://www.cnbc.com/2026/12/06/stock-market-today-live-updates.html"],["AP／Yahoo：美股收盤","https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html"],["Globicus：12/4 市場彙整","https://globicus.com/daily-markets-2026-12-04/"],["TheStreet：OpenAI 營收拖累 AI 股","https://pro.thestreet.com/market-commentary/openais-revenue-stall-sinks-the-ai-trade-wiping-out-the-sp-500s-weekly-gain"],["VLSI Daily Silicon：費半與輝達","https://www.vlsi.kr/en/daily-silicon-2026-12-05-en/"],["Regards of Wallstreet：週展望","https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"],["BLS 就業報告","https://www.bls.gov/news.release/pdf/empsit.pdf"],["信傳媒：台股收盤","https://www.cmmedia.com.tw/home/articles/64264"],["口袋學堂：12/4 台股收盤","https://www.pocket.tw/school/articles/article-mx8nwxtn/"],["新頭殼：台股失守 41K","https://www.peoplenews.tw/articles/investment-financialmgmt/71499"],["The Edge：亞股收盤","https://edgeconsultancykw.com/asia-market-wrap-4-december-2026/"],["Archyde：日經跌破 60,000","https://www.archyde.com/nikkei-falls-below-60000-as-asia-stocks-slide-on-ai-rate-fears/"],["Yahoo Finance：比特幣歷史價格","https://finance.yahoo.com/quote/BTC-USD/history/"],["Yahoo News：伊朗封鎖","https://www.yahoo.com/news/politics/articles/u-blockade-could-wipe-iran-041120826.html"],["Anadolu：12/6 晨間簡報","https://aa.com.tr/en/world/morning-briefing-dec-6-2026/4149256"],["Finance in Time：OECD 展望","https://financeintime.com/news/2026/12/04/oecd-lifts-2026-world-growth-forecast-to-3-2-pct-but-warns-its-buffers-are"],["Investing.com：投行 2027 目標","https://in.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-5717622"],["Investing.com／Reuters：花旗","https://investing.com/news/economy-news/citigroup-adds-january-fed-hike-after-run-of-hawkish-data-5061691"],["Futu News：美銀觀點","https://news.futunn.com/en/post/1006523882/following-openai-s-sell-off-in-tech-stocks-bank-of"],["ING THINK：亞洲週展望","https://think.ing.com/articles/asia-week-ahead-041226"],["Forbes：美股 23/5 交易","https://www.forbes.com/sites/dougmelville/2026/11/30/23-hour-stock-market--what-to-know-as-us-stock-exchanges-shift-to-235-trading-december-6th/"]];
-document.getElementById("sl").innerHTML=src.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("");
+const srcs=[...news.flatMap(n=>n[3].filter(s=>s[2]!==P)),['中央社：台股收盤','https://www.cna.com.tw/news/afe/202612070113.aspx'],['中央社：台股盤中','https://www.cna.com.tw/news/afe/202612070044.aspx'],['中央社：台指期','https://www.cna.com.tw/news/afe/202612070116.aspx'],['中央社：外資上週動向','https://www.cna.com.tw/news/afe/202612070136.aspx'],['中央社：摩根大通證券聲明','https://www.cna.com.tw/news/afe/202612070089.aspx'],['中央社：日股收盤','https://www.cna.com.tw/news/afe/202612070134.aspx'],['中央社：新台幣午盤','https://www.cna.com.tw/news/afe/202612070076.aspx'],['美聯社：美股 12/4 收盤（La Nación 轉載）','https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/'],['美聯社：亞股 12/7（轉載）','https://www.sooleader.com/michigan-news-ap/asian-shares-mostly-decline-as-caution-sets-in-over-ai-related-shares-13100175'],['首爾經濟日報：Fed 預期','https://en.sedaily.com/world/2026/12/07/fed-seen-raising-rates-again-with-three-hikes-possible-by'],['AI Weekly：仁寶、華碩出貨報導','https://aiweekly.co/alerts/compal-and-asus-freeze-nvidia-server-shipments-as-us-checks-bite'],...views.map(v=>[v[0]+'：'+v[4],v[5]])];
+const seen=new Set();
+document.getElementById('srcnews').innerHTML=srcs.filter(s=>!seen.has(s[1])&&seen.add(s[1])).map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
 }
 </script>
 </body>
