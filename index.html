@@ -5,335 +5,445 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="財經晨報">
 <title>每日財經晨報 2026-12-08</title>
-<meta name="claude:search" content="2026年12月8日（星期二）的每日財經晨報，整理台股、美股、公債殖利率、匯率、原物料與國際重大新聞。頁首是加權指數近五個交易日走勢圖，下方有市場數據表、新聞摘要、機構觀點、行事曆與來源列表。類似報紙財經版的晨間簡報。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a calm financial-desk morning briefing, facts first
-   IDEA the front page of a newspaper's markets section, ruled columns and a lead chart
-   PICTURE TAIEX closes over the last five sessions, the Monday drop drawn as the falling end of the line
-   COLOUR white paper, ink, prussian blue for structure; red = up, green = down (Taiwan convention)
-   TYPE Noto Serif TC 900 for headlines + Noto Sans TC for text and figures
-   LAYOUT laptop: headline + three key points left, chart right; phone: title, chart, key points, then sections */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mut:light-dark(#555b66,#a3a9b4);--rule:light-dark(#d9dce2,#2a2f38);--pan:light-dark(#f2f5f9,#171c24);--blue:light-dark(#0b4f8a,#7fb5ea);--up:light-dark(#c1121f,#ff6b74);--dn:light-dark(#0a7d3b,#4fd18a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{
+  color-scheme:light dark;
+  --bg:#f3f2ef; --card:#ffffff; --ink:#17171a; --mute:#65656d; --line:#e3e1dc; --soft:#efede8;
+  --up:#c8102e; --down:#0a7d3e; --warn:#9a6400; --link:#2448c7;
+  --c-tw:#4f46e5; --c-us:#0b6bcb; --c-world:#b45309; --c-inst:#7c3aed; --c-cal:#0f766e; --c-src:#64748b; --c-chip:#be185d; --c-co:#0e7490;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111114; --card:#1c1c21; --ink:#ececf1; --mute:#a0a0ab; --line:#2d2d35; --soft:#24242b;
+    --up:#ff6b7d; --down:#4fd08a; --warn:#f2c46b; --link:#8fa6ff;
+    --c-tw:#8b85ff; --c-us:#5aa9f5; --c-world:#f0a050; --c-inst:#b794f6; --c-cal:#4fd1c5; --c-src:#94a3b8; --c-chip:#f472b6; --c-co:#22d3ee;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111114; --card:#1c1c21; --ink:#ececf1; --mute:#a0a0ab; --line:#2d2d35; --soft:#24242b;
+  --up:#ff6b7d; --down:#4fd08a; --warn:#f2c46b; --link:#8fa6ff;
+  --c-tw:#8b85ff; --c-us:#5aa9f5; --c-world:#f0a050; --c-inst:#b794f6; --c-cal:#4fd1c5; --c-src:#94a3b8; --c-chip:#f472b6; --c-co:#22d3ee;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-header.band{padding-top:max(22px,env(safe-area-inset-top,0px));border-bottom:3px double var(--ink)}
-.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:18px}
-h1{font:900 clamp(30px,5.4vw,48px)/1.1 "Noto Serif TC",serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
-.dek{font-size:17px;color:var(--mut);margin:0 0 20px}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
-.keys{list-style:none;margin:0;padding:0;counter-reset:k}
-.keys li{padding:12px 0;border-top:1px solid var(--rule)}
-.keys li:first-child{border-top:2px solid var(--ink)}
-.keys b{display:block;font:700 19px/1.4 "Noto Serif TC",serif;margin-bottom:4px}
-.chartbox{background:var(--pan);border:1px solid var(--rule);padding:14px 14px 8px;display:flex;flex-direction:column}
-.chartbox h2{font:700 17px/1.4 "Noto Sans TC",sans-serif;margin:0}
-.big{font:900 clamp(34px,6vw,54px)/1.05 "Noto Serif TC",serif;color:var(--dn);white-space:nowrap}
-.fig{position:relative;flex:1;min-height:240px;margin-top:6px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px "Noto Sans TC",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
-.note{font-size:14px;color:var(--mut)}
-nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav.toc .row{display:flex;gap:4px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:4px max(5vw,8px);scrollbar-width:none}
-nav.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink);border-radius:4px}
-nav.toc a:hover{background:var(--pan)}
-section.band{border-bottom:1px solid var(--rule)}
-h2.sec{font:900 clamp(24px,3.6vw,32px)/1.2 "Noto Serif TC",serif;margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule)}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-th{background:var(--pan);font-weight:700;white-space:nowrap}
-td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.grp td{background:var(--pan);font-weight:700;color:var(--blue)}
-.up{color:var(--up)}.dn{color:var(--dn)}.fl{color:var(--mut)}
-.tag{display:inline-block;font-size:13px;line-height:1.4;padding:1px 6px;border:1px solid var(--rule);border-radius:3px;color:var(--mut);white-space:nowrap}
-.warn{border-color:var(--up);color:var(--up)}
-.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.item{padding:16px 0;border-top:1px solid var(--rule)}
-.item h3{font:700 19px/1.45 "Noto Serif TC",serif;margin:0 0 6px}
-.item p{margin:0 0 8px}
-.why{background:var(--pan);padding:8px 12px;font-size:16px}
-.why b{color:var(--blue)}
-.src{font-size:14px;color:var(--mut);margin-top:6px}
-.src a{word-break:break-all}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 18px}
-.kv div{background:var(--bg);padding:10px 12px}
-.kv span{display:block;font-size:14px;color:var(--mut)}
-.kv strong{font:700 22px/1.3 "Noto Sans TC",sans-serif;white-space:nowrap}
-.cal{list-style:none;margin:0;padding:0}
-.cal li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
-.cal time{font-weight:700;white-space:nowrap}
-.srcs{columns:2 22em;column-gap:32px;font-size:15px;padding-left:1.2em}
-.srcs li{break-inside:avoid;margin-bottom:6px}
-.disc{font-weight:700;border:2px solid var(--ink);padding:12px 14px;margin-top:20px}
-footer.band{color:var(--mut);font-size:14px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
-@media(max-width:860px){.lead,.news,.two{grid-template-columns:minmax(0,1fr)}.chartbox{order:-1}}
-@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}.cal li{grid-template-columns:minmax(0,1fr);gap:0}}
-@media(prefers-reduced-motion:no-preference){#tline{stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 1.2s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+/* header */
+header{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:6px}
+.date{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.03em}
+h1{font-size:23px;line-height:1.35;margin:4px 0 8px;font-weight:800}
+.lede{margin:0;color:var(--mute);font-size:15px}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:14px}
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:0 15px;border-radius:20px;background:var(--soft);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+main{padding:16px 0 40px}
+.panel[hidden]{display:none}
+.sect{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin:22px 0 10px}
+.sect:first-child{margin-top:4px}
+
+/* key tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile .n{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:2px}
+.tile .c{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile .t{font-size:12px;color:var(--mute);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.up{color:var(--up)}.dn{color:var(--down)}
+
+/* highlight cards */
+.hl{display:grid;gap:10px}
+.hlc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px}
+.hlc .num{font-size:24px;font-weight:800;color:var(--mute);line-height:1.2}
+.hlc b{display:block;font-size:17px;line-height:1.4}
+.hlc p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+
+/* bars */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chart h3{font-size:15px;margin:0 0 8px}
+.brow{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr) 5.4em;align-items:center;gap:6px;font-size:13px;padding:4px 0;font-variant-numeric:tabular-nums}
+.brow .neg,.brow .pos{height:18px;display:flex}
+.brow .neg{justify-content:flex-end;border-right:1px solid var(--mute)}
+.brow i{display:block;height:100%;border-radius:3px}
+.brow .neg i{background:var(--down)}.brow .pos i{background:var(--up)}
+.brow .v{text-align:right}
+.brow.today{font-weight:700}
+
+/* expandable cards */
+.cards{display:grid;gap:10px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:14px;border-left:5px solid var(--cat,var(--line));overflow:hidden}
+details.card summary{list-style:none;cursor:pointer;padding:13px 14px 12px;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:2px 8px}
+details.card summary::-webkit-details-marker{display:none}
+.card .ti{font-size:16.5px;font-weight:700;line-height:1.45}
+.card .one{font-size:14.5px;color:var(--mute);grid-column:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .chev{grid-row:1/3;grid-column:2;align-self:center;color:var(--mute);transition:transform .2s;font-size:14px;text-align:center}
+details.card[open] .chev{transform:rotate(180deg)}
+details.card[open] .one{display:none}
+.card .body{padding:0 14px 14px;font-size:15.5px}
+.card .body p{margin:0 0 10px}
+.why{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.why b{display:block;font-size:12.5px;color:var(--mute);letter-spacing:.05em;margin-bottom:2px}
+.srcs{font-size:13.5px;color:var(--mute);margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0;grid-column:1}
+
+/* tags */
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:9px;white-space:nowrap;line-height:1.6}
+.tag.p{background:color-mix(in srgb,var(--link) 14%,transparent);color:var(--link)}
+.tag.w{background:var(--soft);color:var(--mute)}
+.tag.m{background:var(--soft);color:var(--mute)}
+.tag.x{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.tag.d{background:var(--soft);color:var(--ink)}
+
+/* small table */
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;color:var(--mute);font-weight:600}
+
+/* calendar */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.ev{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .d{font-weight:700;font-size:14px;color:var(--c-cal)}
+.ev .d small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.ev .e{font-size:15.5px;font-weight:600}
+.ev .e small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+
+.note{font-size:13.5px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+
+/* footer */
+footer{padding:0 0 max(32px,env(safe-area-inset-bottom))}
+details.fold{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+details.fold summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:15px}
+details.fold .in{padding:0 16px 14px;font-size:14px}
+details.fold ul{padding-left:1.1em;margin:6px 0}
+details.fold li{margin:5px 0;overflow-wrap:anywhere}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.frow{display:grid;grid-template-columns:6.6em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:13.5px;padding:5px 0;font-variant-numeric:tabular-nums}
+.frow.f4{grid-template-columns:5.6em minmax(0,1fr) 4.6em 4.4em}
+.frow .bar{height:14px;background:var(--soft);border-radius:4px;overflow:hidden}
+.frow .bar i{display:block;height:100%;background:var(--c-tw);border-radius:4px}
+.frow .r{text-align:right}.frow .h{color:var(--mute);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:14px;background:var(--soft);border-radius:8px;padding:3px 9px}
+.chip small{color:var(--up);font-weight:700;margin-left:4px}
+.lim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px}
+.lim .g{padding:10px 0;border-bottom:1px solid var(--line)}.lim .g:last-child{border-bottom:0}
+.lim .g b{font-size:15px}.lim .g b span{color:var(--mute);font-weight:500;font-size:13px;margin-left:6px}
+.srcbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px;font-size:14.5px}
+.srcbox ul{padding-left:1.1em;margin:6px 0}.srcbox li{margin:6px 0;overflow-wrap:anywhere}
+.small{font-size:12.5px;color:var(--mute);margin:8px 0 0;line-height:1.6}
+.lbl{font-size:13px;color:var(--mute)}
+.sub{font-size:13px;font-weight:700;margin:12px 0 6px}
+.tbl{padding:6px 12px 10px}.tbl table{font-size:14px}.tbl td small,.srcbox small{color:var(--mute);font-size:11.5px}
+.tbl.pair table{font-size:13px}.tbl.pair th,.tbl.pair td{padding:6px 2px}
+.tbl.pair td:nth-child(2),.tbl.pair td:nth-child(4),.tbl.pair th:nth-child(2),.tbl.pair th:nth-child(4){text-align:left;padding-left:6px}
+.tbl.pair td:first-child{color:var(--mute);width:1.6em}
+td .up,.r.up{color:var(--up)}td .dn,.r.dn{color:var(--down)}
+details.more summary{cursor:pointer;color:var(--link);font-size:14px;margin:6px 0}
+.disc{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}
 </style>
 </head>
 <body>
-<header class="band">
 <div class="wrap">
-<div class="mast"><span>每日財經晨報</span><span>2026 年 12 月 8 日（星期二）· 台北時間 05:00 前資料</span></div>
-<h1>每日財經晨報 · 2026-12-08（星期二）</h1>
-<p class="dek">台股週一跌 5.07%，美股科技股同步走低；聯準會今明兩天開會，市場預期升息。</p>
-<div class="lead">
-<ol class="keys">
-<li><b>台股單日下跌 2,077 點</b>12/7 加權指數收 38,886.28 點，跌 2,077.18 點（-5.07%），台積電跌 120 元收 2,140 元；三大法人合計賣超 206.8 億元。台指期夜盤再跌 377 點至 38,534 點。</li>
-<li><b>美股收低，輝達、特斯拉領跌</b>S&amp;P 500 跌 1.0%、那斯達克跌 1.5%。輝達延後提交季報並揭露內控「重大缺失」，收跌 5.7%；特斯拉與 SpaceX 宣布終止合併談判，特斯拉跌 10.4%。</li>
-<li><b>Fed 12/8–9 開會，市場預期升息一碼</b>聯準會本次會議附經濟預測；路透調查的經濟學家普遍預期利率區間升至 4.00%–4.25%。台灣時間 12/10 凌晨 3 點公布決議，同日晚間公布美國 11 月 CPI。</li>
-</ol>
-<div class="chartbox">
-<h2>加權指數近五個交易日收盤</h2>
-<div class="big">-5.07%</div>
-<div class="note">12/7 單日跌幅；近兩個交易日合計下跌 3,156.81 點</div>
-<div class="fig"><svg id="tchart" role="img" aria-label="加權指數 12/1 至 12/7 收盤走勢"></svg></div>
-<div class="note">資料：<a href="https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&amp;response=json">臺灣證券交易所 FMTQIK</a>（一手）</div>
-</div>
-</div>
-</div>
+<header>
+  <div class="date" id="hdate"></div>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
 </header>
-<nav class="toc" aria-label="章節"><div class="row">
-<a href="#data">市場數據</a><a href="#world">全球新聞</a><a href="#us">美股與總經</a><a href="#views">機構觀點</a><a href="#tw">台股與亞洲</a><a href="#cal">行事曆</a><a href="#sources">資料來源</a>
-</div></nav>
 
-<section class="band" id="data"><div class="wrap">
-<h2 class="sec">市場數據總覽</h2>
-<p class="sub">台股為 12/7（一）收盤；美股、美債為美東 12/7（一）收盤。漲紅跌綠。表格可左右滑動。</p>
-<div class="scroll"><table>
-<thead><tr><th>項目</th><th>收盤</th><th>漲跌</th><th>漲跌幅</th><th>資料時間</th><th>來源</th></tr></thead>
-<tbody>
-<tr class="grp"><td colspan="6">台灣</td></tr>
-<tr><td>加權指數</td><td class="n">38,886.28</td><td class="n dn">-2,077.18</td><td class="n dn">-5.07%</td><td>12/7</td><td><a href="https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX">證交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>臺灣 50 指數</td><td class="n">36,442.46</td><td class="n dn">-2,049.29</td><td class="n dn">-5.32%</td><td>12/7</td><td><a href="https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX">證交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>半導體類指數</td><td class="n">1,334.95</td><td class="n dn">-73.76</td><td class="n dn">-5.24%</td><td>12/7</td><td><a href="https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX">證交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>金融保險類指數</td><td class="n">3,076.64</td><td class="n dn">-96.82</td><td class="n dn">-3.05%</td><td>12/7</td><td><a href="https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX">證交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>台積電（2330）</td><td class="n">2,140</td><td class="n dn">-120</td><td class="n dn">-5.31%</td><td>12/7</td><td><a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&amp;response=json">證交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>台指期近月（日盤）</td><td class="n">38,887</td><td class="n dn">-1,795</td><td class="n dn">-4.41%</td><td>12/7 13:45</td><td><a href="https://www.taifex.com.tw/cht/3/futDailyMarketReport">期交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>台指期近月（夜盤）</td><td class="n">38,534</td><td class="n dn">-377</td><td class="n dn">-0.97%</td><td>12/8 05:00</td><td><a href="https://www.taifex.com.tw/cht/3/futDailyMarketReport">期交所</a> <span class="tag">一手</span></td></tr>
-<tr><td>新台幣／美元</td><td class="n">32.955</td><td class="n up">升 0.026</td><td class="n">—</td><td>12/7</td><td><a href="https://www.taifex.com.tw/cht/3/dailyFXRate">期交所參考匯率</a> <span class="tag">一手</span></td></tr>
-<tr class="grp"><td colspan="6">美國股市</td></tr>
-<tr><td>道瓊工業指數</td><td class="n">50,420.61</td><td class="n dn">-340.18</td><td class="n dn">-0.67%</td><td>12/7</td><td><a href="https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/">美聯社（KRMG 轉載）</a> <span class="tag">通訊社</span></td></tr>
-<tr><td>S&amp;P 500</td><td class="n">7,222.54</td><td class="n dn">-74.53</td><td class="n dn">-1.02%</td><td>12/7</td><td><a href="https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/">美聯社</a> <span class="tag">通訊社</span></td></tr>
-<tr><td>那斯達克綜合指數</td><td class="n">23,826.04</td><td class="n dn">-360.74</td><td class="n dn">-1.49%</td><td>12/7</td><td><a href="https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/">美聯社</a> <span class="tag">通訊社</span></td></tr>
-<tr><td>羅素 2000</td><td class="n">2,725.26</td><td class="n dn">-47.65</td><td class="n dn">-1.72%</td><td>12/7</td><td><a href="https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/">美聯社</a> <span class="tag">通訊社</span></td></tr>
-<tr><td>費城半導體指數</td><td class="n">9,362.48</td><td class="n dn">-640</td><td class="n dn">-6.40%</td><td>12/4（上週五）</td><td><a href="https://247wallst.com/investing/2026/12/05/chip-stocks-plunge-as-the-sox-falls-6-4-a-day-after-topping-10000/">24/7 Wall St.</a> <span class="tag warn">12/7 收盤未取得</span></td></tr>
-<tr class="grp"><td colspan="6">美國公債殖利率（%）</td></tr>
-<tr><td>2 年期</td><td class="n">4.79</td><td class="n fl">0.00</td><td class="n">—</td><td>12/7</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">美國財政部</a> <span class="tag">一手</span></td></tr>
-<tr><td>10 年期</td><td class="n">5.01</td><td class="n fl">0.00</td><td class="n">—</td><td>12/7</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">美國財政部</a> <span class="tag">一手</span></td></tr>
-<tr><td>30 年期</td><td class="n">5.37</td><td class="n fl">0.00</td><td class="n">—</td><td>12/7</td><td><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">美國財政部</a> <span class="tag">一手</span></td></tr>
-<tr class="grp"><td colspan="6">原物料與加密貨幣</td></tr>
-<tr><td>布蘭特原油（美元／桶）</td><td class="n">89.89</td><td class="n dn">—</td><td class="n dn">-1.9%</td><td>12/7</td><td><a href="https://krmg.com/2026/12/06/asian-shares-trade-mixed-as-caution-sets-in-over-ai-related-shares/">美聯社</a> <span class="tag">通訊社</span></td></tr>
-<tr><td>WTI 原油</td><td colspan="4">今日未找到可靠收盤資料</td><td><span class="tag warn">資料不足</span></td></tr>
-<tr><td>黃金</td><td colspan="4">今日未找到可靠收盤資料（盤中報價各來源不一）</td><td><span class="tag warn">資料不足</span></td></tr>
-<tr><td>美元指數</td><td colspan="4">今日未找到可靠收盤資料</td><td><span class="tag warn">資料不足</span></td></tr>
-<tr><td>比特幣（美元）</td><td class="n">約 47,000</td><td class="n">—</td><td class="n">—</td><td>12/7 美股盤中</td><td><a href="https://krmg.com/2026/12/06/asian-shares-trade-mixed-as-caution-sets-in-over-ai-related-shares/">美聯社</a> <span class="tag">通訊社，概數</span></td></tr>
-</tbody></table></div>
-<p class="note">說明：美股漲跌幅由美聯社公布的收盤點數與漲跌點數計算。新台幣匯率採期交所每日參考匯率（中央銀行網站未能以程式讀取），與台北外匯經紀公司收盤匯率時點不同；媒體報導 12/7 收盤同為 32.955 元。</p>
-</div></section>
+<nav class="tabs" aria-label="分類">
+  <div class="tabrow" role="tablist" id="tabs"></div>
+</nav>
 
-<section class="band" id="world"><div class="wrap">
-<h2 class="sec">全球重大新聞</h2>
-<p class="sub">依對市場影響排序。</p>
-<div class="news">
-<article class="item"><h3>輝達延後提交第三季季報，揭露財報內控重大缺失</h3>
-<p>輝達 12/4 向美國證管會（SEC）提交延遲申報通知（NT 10-Q），表示無法如期提交截至 10/25 的季報。文件說明，董事會 11/8 起對執行長黃仁勳與 Megaspeed International 一名前主管的關係進行獨立調查，調查範圍也包括是否違反出口管制規定；公司並認定「高層未建立適當的管理基調」等財報內控重大缺失。據 CBS 等媒體報導，輝達表示過去的財報不受影響，預計在五天延長期內（至本週三）提交季報。</p>
-<p class="why"><b>為什麼重要：</b>輝達是 AI 供應鏈的核心客戶，台灣伺服器、半導體廠的營收與其出貨高度相關；治理與出口管制調查結果可能影響供應鏈預期。</p>
-<p class="src">來源：<a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm">SEC：輝達 NT 10-Q</a>（一手）；<a href="https://www.cbsnews.com/news/nvidia-delays-sec-quarterly-report-material-weaknesses-internal-controls-jensen-huang/">CBS News</a>（媒體）</p></article>
-<article class="item"><h3>特斯拉與 SpaceX 終止合併談判</h3>
-<p>兩家公司 12/7 宣布，因無法就包括估值在內的條件達成協議，終止合併討論。特斯拉股價當日收跌 10.4%，SpaceX 跌 2.9%。SpaceX 表示將專注於獨立發展策略。</p>
-<p class="why"><b>為什麼重要：</b>特斯拉為 S&amp;P 500 權值股之一，單日跌幅是當天拖累大盤的主要因素之一。</p>
-<p class="src">來源：<a href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html">CNBC</a>（媒體）；<a href="https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248">NBC News</a>（媒體）；<a href="https://krmg.com/2026/12/06/asian-shares-trade-mixed-as-caution-sets-in-over-ai-related-shares/">美聯社</a>（通訊社）</p></article>
-<article class="item"><h3>荷莫茲海峽周邊衝突持續，航運仍受阻</h3>
-<p>據《星條旗報》報導，海峽周邊衝突升溫，一架美軍 F-16 在附近墜毀，美方據報正調查是否為友軍誤擊；英國海事貿易行動辦公室（UKMTO）通報有油輪遭不明物體擊中。各方說法：伊朗外長阿拉格齊表示「球在美方」，海峽將維持關閉至伊方條件獲滿足；據 CBS 報導，美方對伊朗採取「戰略耐心」；美國國會民主黨議員則尋求限制對伊朗的軍事行動。</p>
-<p class="why"><b>為什麼重要：</b>荷莫茲海峽是全球原油運輸要道，航運受阻是今年油價大幅波動的主因之一（美聯社指出布蘭特油價自 2 月以來在約 72～114 美元間波動）。</p>
-<p class="src">來源：<a href="https://www.stripes.com/theaters/middle_east/2026-12-07/shutdown-funding-iran-hormuz-attacks-ships-f-16-23689659.html">Stars and Stripes</a>（媒體）；<a href="https://abcnews.com/International/live-updates/iran-live-updates-ball-americas-court-araghchi-amid/?id=138715944">ABC News</a>（媒體）；<a href="https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/">CBS News</a>（媒體）<br><span class="tag warn">未取得通訊社原文，個別事件細節待確認</span></p></article>
-<article class="item"><h3>聯準會 12/8–9 召開今年最後一次會議</h3>
-<p>聯準會官網行事曆顯示，本次會議附經濟預測摘要（SEP）。據 CNBC 報導，CME FedWatch 顯示市場對升息一碼的機率約 95%；媒體引述路透 11/30–12/2 調查，受訪經濟學家均預期利率區間由 3.75%–4.00% 升至 4.00%–4.25%。</p>
-<p class="why"><b>為什麼重要：</b>升息與點陣圖將影響美元、美債殖利率與股市評價；10 年期殖利率已在 5% 附近。</p>
-<p class="src">來源：<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed 會議行事曆</a>（一手）；<a href="https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html">CNBC</a>（媒體）</p></article>
-<article class="item"><h3>Anthropic 執行長呼籲全球可驗證的 AI 開發暫停</h3>
-<p>據 Investing.com、Yahoo Finance 報導，Anthropic 執行長 Dario Amodei 週日發文表示，美國業者不應單方面暫停，但支持包括中國在內、可驗證的全球性放緩，並主張以監管、晶片出口管制等方式爭取安全研究時間。Anthropic 股價週一下跌，各來源跌幅數字不一（約 6%～8%）。</p>
-<p class="why"><b>為什麼重要：</b>市場關注 AI 監管與出口管制走向，這與 AI 晶片需求預期相關。</p>
-<p class="src">來源：<a href="https://www.investing.com/news/stock-market-news/anthropic-ceo-amodei-calls-for-global-verifiable-ai-pause-including-china-5069910">Investing.com</a>（媒體）；<a href="https://finance.yahoo.com/technology/ai/articles/anthropic-stocks-fall-6-31-173828200.html">Yahoo Finance</a>（媒體）</p></article>
-<article class="item"><h3>美國政府撥款 12/11 到期</h3>
-<p>多家媒體報導，現行臨時撥款將於美東 12/11 午夜到期，國會需在期限前通過新撥款，否則部分聯邦機關將停擺；兩黨領袖均表示希望達成協議，但截至週末尚未有最終方案。</p>
-<p class="why"><b>為什麼重要：</b>若政府停擺，可能延後官方經濟數據發布，影響市場與 Fed 判讀。</p>
-<p class="src">來源：<a href="https://www.yahoo.com/news/politics/articles/government-shutdown-2026-latest-updates-181031414.html">Yahoo News</a>（媒體）；<a href="https://www.stripes.com/theaters/middle_east/2026-12-07/shutdown-funding-iran-hormuz-attacks-ships-f-16-23689659.html">Stars and Stripes</a>（媒體）<br><span class="tag warn">未取得國會一手文件，待確認</span></p></article>
-<article class="item"><h3>歐洲、日本央行升息預期</h3>
-<p>據彙整路透與共同社報導的晨間簡報，歐洲央行管委 Moulin 表示 12 月可能需要再升息；共同社報導日本央行已告知政府，計畫下週將政策利率升至 1.50%。</p>
-<p class="why"><b>為什麼重要：</b>主要央行同步緊縮，可能推升全球債券殖利率並影響匯率。</p>
-<p class="src">來源：<a href="https://supermacrobriefing.substack.com/p/ecb-expected-to-hike-in-december">晨間簡報（引述路透、共同社）</a><br><span class="tag warn">二手彙整，待確認</span></p></article>
-</div>
-</div></section>
+<main>
+  <!-- 總覽 -->
+  <section class="panel" id="p-home" role="tabpanel">
+    <div class="sect">今日三大重點</div>
+    <div class="hl" id="hl"></div>
+    <div class="sect">關鍵數字</div>
+    <div class="tiles" id="tiles"></div>
+    <div class="sect">加權指數近五日</div>
+    <div class="chart"><div id="bars"></div><p class="note" style="margin-top:8px">紅色上漲、綠色下跌。資料：證交所 <span class="tag p">一手</span></p></div>
+  </section>
 
-<section class="band" id="us"><div class="wrap">
-<h2 class="sec">美股與總經</h2>
-<p class="sub">美股週一連兩日下跌；就業數據疲弱，但市場仍預期 Fed 升息。</p>
-<div class="kv">
-<div><span>11 月非農就業</span><strong class="dn">-6,000 人</strong></div>
-<div><span>失業率</span><strong>4.0%</strong></div>
-<div><span>時薪年增</span><strong>3.0%</strong></div>
-<div><span>10 年期美債</span><strong>5.01%</strong></div>
-</div>
-<div class="two">
-<div>
-<h3>盤勢</h3>
-<p>美聯社報導，美股週一下跌，主因市場擔心 AI 支出能否帶來足夠獲利，加上輝達延後申報與特斯拉合併破局。輝達收跌 5.7% 至 130.87 美元，美光跌 6.7%，博通跌 2.2%；運輸類的聯合航空、聯邦快遞分別跌 4.6%、4.7%。</p>
-<p>美聯社引述 Northwestern Mutual 的 Brent Schutte 表示，他們仍認為 AI 將帶來變革。</p>
-<p class="src">來源：<a href="https://krmg.com/2026/12/06/asian-shares-trade-mixed-as-caution-sets-in-over-ai-related-shares/">美聯社（KRMG 轉載）</a>（通訊社）</p>
-<h3>重要財報與公司</h3>
-<p>博通、Adobe 預定美東 12/9 盤後公布財報；Costco 12/10 公布。輝達表示將在延長期內提交季報。</p>
-<p class="src">來源：<a href="https://www.investing.com/news/stock-market-news/fed-decision-and-cpi-key-economic-events-for-the-week-of-dec-811-2026-93CH-5071731">Investing.com 週行事曆</a>（媒體）</p>
-</div>
-<div>
-<h3>11 月就業報告（BLS，12/4 公布）</h3>
-<p>非農就業減少 6,000 人，勞工統計局形容為「大致持平」；9、10 月合計下修 7.8 萬人。民間增加 6,000 人，政府部門減少 1.2 萬人。失業率由 4.1% 降至 4.0%，勞動參與率由 61.9% 降至 61.8%；平均時薪月增 0.2%、年增 3.0%。媒體引述路透調查，市場原預估增加約 9 萬人。</p>
-<p class="src">來源：<a href="https://www.bls.gov/news.release/empsit.nr0.htm">BLS 就業報告新聞稿</a>（一手；BLS 網站拒絕程式讀取，數字經 <a href="https://www.housingwire.com/articles/november-payrolls-fall-6000/">HousingWire</a> 等媒體引述核對）</p>
-<h3>Fed 動向</h3>
-<p>FOMC 12/8–9 開會，決議於美東 12/9 下午 2 點公布，主席華許（Kevin Warsh）2:30 舉行記者會。美債殖利率曲線 12/7 與前一交易日相比，2 年期與 10 年期均持平於 4.79%、5.01%。</p>
-<p class="src">來源：<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed</a>（一手）；<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">美國財政部</a>（一手）</p>
-</div>
-</div>
-</div></section>
+  <section class="panel" id="p-tw" role="tabpanel" hidden>
+    <div class="sect">台股與匯率</div>
+    <div class="tiles" id="tiles-tw"></div>
+    <div class="sect">類股漲跌（證交所分類指數）</div>
+    <div class="flow" id="secidx"></div>
+    <div class="sect">資金流向：各產業成交金額</div>
+    <div class="flow" id="flow"></div>
+    <p class="note">成交金額增減代表交易熱度變化，不等於資金淨流入；證交所未提供每日分產業法人買賣超。</p>
+    <div class="sect">漲停・跌停</div>
+    <div class="lim" id="lim"></div>
+    <p class="note" id="limnote"></p>
+    <div class="sect">成交金額前 10 大個股</div>
+    <div id="topval"></div>
+    <div class="sect">台股動態</div>
+    <div class="cards" id="c-tw"></div>
+    <div class="sect">亞洲市場</div>
+    <div class="cards" id="c-asia"></div>
+  </section>
 
-<section class="band" id="views"><div class="wrap">
-<h2 class="sec">機構報告與觀點</h2>
-<p class="sub">投行完整研究報告多僅提供客戶；以下除特別註明外，皆為媒體轉述，未取得原始報告。多數為 11 月下旬至 12 月初發布的年度展望，並非本週新觀點。</p>
-<div class="scroll"><table>
-<thead><tr><th>機構</th><th>發布</th><th>觀點摘要</th><th>來源類型</th></tr></thead>
-<tbody>
-<tr><td>貝萊德投資研究院</td><td>12/1</td><td>2027 年展望〈在稀缺與充裕之間擺盪〉：焦點由 AI 建置轉向 AI 採用，另兩大主題為債券收益與投資組合廣度；據報預期美國成長放緩至約 2%。</td><td><a href="https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/outlook">官網原始報告頁</a>；摘要依 <a href="https://www.trustnet.com/news/13489589/the-three-themes-the-worlds-largest-fund-manager-will-be-watching-in-2027">Trustnet</a> 轉述 <span class="tag">媒體轉述</span></td></tr>
-<tr><td>高盛</td><td>11 月下旬</td><td>據報策略師 Ben Snider 設 2027 年底 S&amp;P 500 目標 8,700 點，預期明年每股盈餘成長放緩至約 11%。</td><td><a href="https://au.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-4786518">Investing.com</a> <span class="tag">媒體轉述，未取得原始報告</span></td></tr>
-<tr><td>摩根士丹利</td><td>11 月下旬</td><td>據報 12 個月 S&amp;P 500 目標由 8,000 上調至 8,700，2027 年首選產業為工業類股。</td><td><a href="https://au.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-4786518">Investing.com</a> <span class="tag">媒體轉述，未取得原始報告</span></td></tr>
-<tr><td>摩根大通</td><td>11/25</td><td>據 CNBC 報導，策略師 Dubravko Lakos-Bujas 預估 2027 年底 S&amp;P 500 達 8,200 點，並將較高利率列為風險。</td><td><a href="https://www.cnbc.com/2026/11/25/jpmorgan-sp-500-8200-2027-ai.html">CNBC</a> <span class="tag">媒體轉述，未取得原始報告</span></td></tr>
-<tr><td>美國銀行</td><td>11 月下旬</td><td>據報 2027 年 S&amp;P 500 目標 7,800 點，為大型銀行中最低。</td><td><a href="https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs">CEO Economy</a> <span class="tag warn">二手彙整，待確認</span></td></tr>
-<tr><td>William Blair</td><td>12/7</td><td>據報分析師認為估值、輝達對中關係受審視、特斯拉的中國曝險等，可能是特斯拉與 SpaceX 談判破局的因素。</td><td><a href="https://finance.yahoo.com/technology/article/tesla-drops-10-as-spacex-merger-talks-collapse-winners-and-losers-160233369.html">Yahoo Finance</a> <span class="tag">媒體轉述</span></td></tr>
-</tbody></table></div>
-</div></section>
+  <section class="panel" id="p-chip" role="tabpanel" hidden>
+    <div class="sect">三大法人買賣超（上市）</div>
+    <div id="inst-tbl"></div>
+    <div class="sect">外資買賣超前 10 名（上市）</div>
+    <div id="fi-tbl"></div>
+    <div class="sect">投信買賣超前 10 名（上市）</div>
+    <div id="tr-tbl"></div>
+    <div class="sect">外資買賣超前 10 名（上櫃）</div>
+    <div id="otcfi-tbl"></div>
+    <div class="sect">臺股期貨：三大法人</div>
+    <div id="fut-tbl"></div>
+    <div class="sect">選擇權 Put/Call 比</div>
+    <div id="pcr-tbl"></div>
+    <div class="sect">融資融券（上市）</div>
+    <div id="mg-tbl"></div>
+    <div class="sect">借券賣出前 10 名</div>
+    <div id="sbl-tbl"></div>
+    <div class="sect">成交量前 10 名（含 ETF）</div>
+    <div id="vol-tbl"></div>
+  </section>
 
-<section class="band" id="tw"><div class="wrap">
-<h2 class="sec">台股與亞洲市場</h2>
-<p class="sub">台股為證交所、期交所一手資料；亞洲其他市場未取得交易所一手數據，採媒體報導。</p>
-<div class="kv">
-<div><span>成交金額（12/7）</span><strong>6,914.1 億元</strong></div>
-<div><span>外資及陸資</span><strong class="dn">-107.07 億</strong></div>
-<div><span>投信</span><strong class="dn">-67.25 億</strong></div>
-<div><span>自營商（自行＋避險）</span><strong class="dn">-32.46 億</strong></div>
-</div>
-<div class="two">
-<div>
-<h3>台股</h3>
-<p>加權指數 12/7 收 38,886.28 點，跌 2,077.18 點（-5.07%），上週五（12/4）已跌 1,079.63 點。電腦及週邊設備類指數跌 5.52%、半導體類跌 5.24%、金融保險類跌 3.05%。台積電收 2,140 元，跌 120 元，成交 3,463 萬股。三大法人合計賣超 206.77 億元（證交所數據；部分媒體寫 207.31 億元，以證交所為準）。</p>
-<p>媒體報導中，多數將跌勢連結到輝達內控與調查消息、AI 獲利疑慮；也有分析人士認為外資賣超金額不足以解釋跌幅，內資賣壓與融資斷頭是重要因素。此為個別分析師看法。</p>
-<p class="src">來源：<a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json">證交所三大法人</a>（一手）；<a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&amp;response=json">證交所個股</a>（一手）；<a href="https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E6%89%8D%E8%B3%A3%E7%99%BE%E5%84%84%E5%8F%B0%E8%82%A1%E5%B0%B1%E5%B4%A92%E5%8D%83%E9%BB%9E-%E5%88%B0%E5%BA%95%E8%AA%B0%E5%9C%A8%E7%A0%B8%E7%9B%A4-%E5%B0%88%E5%AE%B6%E6%8F%AD-%E7%9C%9F%E6%AD%A3%E5%85%83%E5%87%B6-123100715.html">Yahoo 新聞</a>（媒體）</p>
-<h3>台指期</h3>
-<p>近月台指期日盤收 38,887 點，跌 1,795 點，結算價 38,911 點；夜盤（至 12/8 05:00）收 38,534 點，再跌 377 點。</p>
-<p class="src">來源：<a href="https://www.taifex.com.tw/cht/3/futDailyMarketReport">期交所</a>（一手）</p>
-</div>
-<div>
-<h3>亞洲市場（12/7）</h3>
-<div class="scroll"><table>
-<thead><tr><th>指數</th><th>收盤</th><th>漲跌幅</th></tr></thead>
-<tbody>
-<tr><td>日經 225</td><td class="n">59,623.36</td><td class="n dn">-0.54%</td></tr>
-<tr><td>韓國 KOSPI</td><td class="n">5,223.94</td><td class="n dn">-0.34%</td></tr>
-<tr><td>香港恒生</td><td class="n">22,351.86</td><td class="n up">+0.36%</td></tr>
-<tr><td>上證綜指</td><td class="n">3,600.62</td><td class="n dn">-0.50%</td></tr>
-</tbody></table></div>
-<p class="src">來源：日韓 <a href="https://m.stnn.cc/detail/6b1653d08f9d2b19dd31af81.html">星島環球網</a>、<a href="https://tw.stock.yahoo.com/news/%E6%97%A5%E8%82%A1-ai-%E5%8D%8A%E5%B0%8E%E9%AB%94%E8%82%A1%E8%B5%B0%E5%BC%B1-%E6%97%A5%E7%B6%93%E6%94%B6%E8%B7%8C0-54-083700303.html">Yahoo 股市</a>（媒體）；恒生 <a href="https://www.thestandard.com.hk/finance/article/350661/HK-stock-market-closes-high-on-Monday">The Standard</a>（媒體，待確認）；上證 <a href="https://www.bbntimes.com/global-economy/sse-composite-today-shanghai-slips-0-5-to-3-600-62-as-tech-selloff-meets-politburo-support">BBN Times</a> <span class="tag warn">二手，待確認</span></p>
-<p>美聯社僅描述亞股「漲跌互見」。日股方面，媒體報導 AI 與半導體股走弱；港股由金礦與消費股帶動上漲。</p>
-</div>
-</div>
-</div></section>
+  <section class="panel" id="p-co" role="tabpanel" hidden>
+    <div class="sect">重大訊息</div>
+    <div id="mops-list"></div>
+    <div class="sect">處置股票</div>
+    <div id="punish-tbl"></div>
+    <div class="sect">除權息（未來 7 天）</div>
+    <div id="exr-tbl"></div>
+    <div class="sect">月營收</div>
+    <div id="rev-tbl"></div>
+  </section>
 
-<section class="band" id="cal"><div class="wrap">
-<h2 class="sec">今日觀察行事曆</h2>
-<p class="sub">時間皆換算為台灣時間。</p>
-<ul class="cal">
-<li><time>12/8（二）全天</time><div>美國聯準會 FOMC 會議第一天。<span class="tag">一手：Fed</span></div></li>
-<li><time>12/9（三）</time><div>財政部公布 11 月海關進出口統計；工商時報引述財政部預估出口年增約 47%～51%。<span class="tag">媒體轉述</span></div></li>
-<li><time>12/9（三）</time><div>輝達五天延長期屆滿，公司表示預計提交第三季季報（10-Q）。<span class="tag">媒體轉述</span></div></li>
-<li><time>12/9（三）</time><div>加拿大央行利率決議。<span class="tag">媒體轉述</span></div></li>
-<li><time>12/10（四）03:00</time><div>FOMC 利率決議與經濟預測；03:30 主席記者會。<span class="tag">一手：Fed</span></div></li>
-<li><time>12/10（四）清晨</time><div>博通、Adobe 公布財報（美東 12/9 盤後）。<span class="tag">媒體轉述</span></div></li>
-<li><time>12/10（四）21:30</time><div>美國 11 月消費者物價指數（CPI）。<span class="tag">媒體轉述</span></div></li>
-<li><time>12/12（六）12:59</time><div>美國聯邦政府臨時撥款到期（美東 12/11 23:59）。<span class="tag warn">待確認</span></div></li>
-</ul>
-<p class="note">資料：<a href="https://www.ctee.com.tw/news/20261206700015-430105">工商時報</a>、<a href="https://www.investing.com/news/stock-market-news/fed-decision-and-cpi-key-economic-events-for-the-week-of-dec-811-2026-93CH-5071731">Investing.com</a>、<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed</a>。</p>
-</div></section>
+  <section class="panel" id="p-us" role="tabpanel" hidden>
+    <div class="sect">美股與商品</div>
+    <div class="tiles" id="tiles-us"></div>
+    <div class="sect">美國公債殖利率（財政部）</div>
+    <div id="ust-tbl"></div>
+    <div class="sect">美股與總經動態</div>
+    <div class="cards" id="c-us"></div>
+  </section>
 
-<section class="band" id="sources"><div class="wrap">
-<h2 class="sec">資料來源</h2>
-<div class="two">
-<div>
-<h3>一手來源</h3>
-<ul class="srcs">
-<li><a href="https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&amp;response=json">證交所：每日市場成交資訊 FMTQIK</a></li>
-<li><a href="https://openapi.twse.com.tw/v1/exchangeReport/MI_INDEX">證交所：各類指數 MI_INDEX</a></li>
-<li><a href="https://www.twse.com.tw/rwd/zh/fund/BFI82U?response=json">證交所：三大法人買賣金額 BFI82U</a></li>
-<li><a href="https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&amp;response=json">證交所：台積電個股日成交</a></li>
-<li><a href="https://www.taifex.com.tw/cht/3/futDailyMarketReport">期交所：期貨每日行情</a></li>
-<li><a href="https://www.taifex.com.tw/cht/3/dailyFXRate">期交所：每日外幣參考匯率</a></li>
-<li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612">美國財政部：每日公債殖利率曲線</a></li>
-<li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">聯準會：FOMC 會議行事曆</a></li>
-<li><a href="https://www.bls.gov/news.release/empsit.nr0.htm">美國勞工統計局：就業報告</a></li>
-<li><a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000095/q3fy27nt10-q.htm">SEC：輝達 NT 10-Q</a></li>
-<li><a href="https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/outlook">貝萊德投資研究院：展望</a></li>
-</ul>
+  <section class="panel" id="p-world" role="tabpanel" hidden>
+    <div class="sect">全球重大新聞</div>
+    <div class="cards" id="c-world"></div>
+  </section>
+
+  <section class="panel" id="p-inst" role="tabpanel" hidden>
+    <p class="note" style="margin-top:0" id="instnote"></p>
+    <div class="sect">機構觀點</div>
+    <div class="cards" id="c-inst"></div>
+  </section>
+
+  <section class="panel" id="p-cal" role="tabpanel" hidden>
+    <div class="sect">本週行事曆（台灣時間）</div>
+    <div class="cal" id="cal"></div>
+    <p class="note">依市場行事曆預告，實際時間以各機構公告為準。<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed 行事曆</a> <span class="tag p">一手</span>、<a href="https://www.bls.gov/schedule/news_release/cpi.htm">BLS CPI 時程</a> <span class="tag p">一手</span></p>
+  </section>
+  <section class="panel" id="p-src" role="tabpanel" hidden>
+    <div class="sect">全部資料來源</div>
+    <div class="srcbox" id="allsrc"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="disc">本報告僅整理公開資訊，不構成投資建議。<br>漲跌顏色依台灣習慣：紅漲、綠跌。</p>
+</footer>
 </div>
-<div>
-<h3>新聞報導</h3>
-<ul class="srcs">
-<li><a href="https://krmg.com/2026/12/07/how-major-us-stock-indexes-fared-monday-12-7-2026/">美聯社：美股主要指數表現（KRMG 轉載）</a></li>
-<li><a href="https://krmg.com/2026/12/06/asian-shares-trade-mixed-as-caution-sets-in-over-ai-related-shares/">美聯社：美股收盤報導（KRMG 轉載）</a></li>
-<li><a href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html">CNBC：特斯拉與 SpaceX 終止談判</a></li>
-<li><a href="https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html">CNBC：Fed 12 月升息預期</a></li>
-<li><a href="https://www.cbsnews.com/news/nvidia-delays-sec-quarterly-report-material-weaknesses-internal-controls-jensen-huang/">CBS News：輝達延後季報</a></li>
-<li><a href="https://www.stripes.com/theaters/middle_east/2026-12-07/shutdown-funding-iran-hormuz-attacks-ships-f-16-23689659.html">Stars and Stripes：荷莫茲海峽</a></li>
-<li><a href="https://abcnews.com/International/live-updates/iran-live-updates-ball-americas-court-araghchi-amid/?id=138715944">ABC News：伊朗即時新聞</a></li>
-<li><a href="https://www.housingwire.com/articles/november-payrolls-fall-6000/">HousingWire：11 月非農</a></li>
-<li><a href="https://www.ctee.com.tw/news/20261206700015-430105">工商時報：11 月出口預估</a></li>
-<li><a href="https://www.thestandard.com.hk/finance/article/350661/HK-stock-market-closes-high-on-Monday">The Standard：港股收盤</a></li>
-<li><a href="https://au.investing.com/news/stock-market-news/no-bear-in-sight-major-wall-st-banks-set-2027-sp-500-targets-4786518">Investing.com：投行 2027 目標</a></li>
-</ul>
-</div>
-</div>
-<p class="disc">本報告僅整理公開資訊，不構成投資建議。</p>
-</div></section>
-<footer class="band"><div class="wrap">每日財經晨報 · 2026-12-08 · 資料截至台灣時間 12/8 清晨。資料不足的項目已標示，未以其他來源推估。</div></footer>
+
+<script>window.MKT={"generated": "2026-12-08 15:41", "trade_date": "20261208", "prev_date": "20261207", "taiex_days": [{"date": "20261201", "value": 1042833122430.0, "vol": 12604360605.0, "index": 41540.04, "chg": 420.49}, {"date": "20261202", "value": 1022452984539.0, "vol": 12388029881.0, "index": 41252.01, "chg": -288.03}, {"date": "20261203", "value": 783412230305.0, "vol": 10118164570.0, "index": 42043.09, "chg": 791.08}, {"date": "20261204", "value": 883371748830.0, "vol": 10774189769.0, "index": 40963.46, "chg": -1079.63}, {"date": "20261207", "value": 691408209105.0, "vol": 11237020272.0, "index": 38886.28, "chg": -2077.18}, {"date": "20261208", "value": 624595021079.0, "vol": 8478915454.0, "index": 38976.81, "chg": 90.53}], "twse": {"date": "20261208", "indices": [["寶島股價指數", 42930.76, 131.16, 0.31], ["發行量加權股價指數", 38976.81, 90.53, 0.23], ["臺灣公司治理100指數", 24776.41, -17.2, -0.07], ["臺灣50指數", 36412.29, -30.17, -0.08], ["臺灣50權重上限30%指數", 29983.63, 53.0, 0.18], ["臺灣中型100指數", 29802.36, 466.46, 1.59], ["臺灣資訊科技指數", 75960.72, -13.13, -0.02], ["臺灣發達指數", 14787.69, 107.68, 0.73], ["臺灣高股息指數", 13653.97, 62.53, 0.46], ["臺灣就業99指數", 25029.66, 154.8, 0.62], ["臺灣高薪100指數", 20409.12, 151.38, 0.75], ["未含金融指數", 34586.54, 81.49, 0.24], ["未含電子指數", 23161.92, 171.17, 0.74], ["未含金融電子指數", 15299.97, 174.46, 1.15], ["小型股300指數", 11632.42, 177.39, 1.55], ["水泥窯製類指數", 601.99, -3.47, -0.57], ["塑膠化工類指數", 1076.62, 11.09, 1.04], ["機電類指數", 13302.34, 16.6, 0.12], ["水泥類指數", 116.91, 0.06, 0.05], ["食品類指數", 1895.31, 35.51, 1.91], ["塑膠類指數", 374.23, -2.68, -0.71], ["紡織纖維類指數", 480.26, 17.15, 3.7], ["電機機械類指數", 432.99, 7.23, 1.7], ["電器電纜類指數", 85.93, 1.97, 2.35], ["化學生技醫療類指數", 148.2, 5.83, 4.09], ["化學類指數", 154.5, 3.4, 2.25], ["生技醫療類指數", 87.62, 4.0, 4.78], ["玻璃陶瓷類指數", 135.76, -2.34, -1.69], ["造紙類指數", 229.57, 3.76, 1.67], ["鋼鐵類指數", 112.9, 1.7, 1.53], ["橡膠類指數", 171.39, 2.49, 1.47], ["汽車類指數", 267.77, 5.16, 1.96], ["電子工業類指數", 2419.03, 2.36, 0.1], ["半導體類指數", 1331.63, -3.32, -0.25], ["電腦及週邊設備類指數", 362.96, 10.92, 3.1], ["光電類指數", 55.56, 1.16, 2.13], ["通信網路類指數", 221.27, 1.38, 0.63], ["電子零組件類指數", 623.34, -2.16, -0.35], ["電子通路類指數", 289.15, 4.0, 1.4], ["資訊服務類指數", 252.77, -2.94, -1.15], ["其他電子類指數", 218.17, 2.06, 0.95], ["建材營造類指數", 434.33, 4.72, 1.1], ["航運類指數", 206.59, 0.99, 0.48], ["觀光餐旅類指數", 93.33, 0.45, 0.48], ["金融保險類指數", 3082.76, 6.12, 0.2], ["貿易百貨類指數", 216.15, 1.94, 0.91], ["油電燃氣類指數", 112.83, 0.06, 0.05], ["綠能環保類指數", 90.93, 1.37, 1.53], ["數位雲端類指數", 36.78, 0.37, 1.02], ["運動休閒類指數", 49.92, 0.84, 1.71], ["居家生活類指數", 97.21, 1.99, 2.09], ["其他類指數", 252.42, 2.21, 0.88], ["臺指日報酬兩倍指數", 152278.53, 705.74, 0.47], ["臺指反向一倍指數", 1406.74, -3.28, -0.23], ["電子類兩倍槓桿指數", 237396.63, 462.76, 0.2], ["電子類反向指數", 876.28, -0.86, -0.1]], "up": 795, "limit_up_n": 19, "down": 214, "limit_down_n": 0, "flat": 64, "limit_up": [["1476", "儒鴻", 401.5, 10.0, "紡織纖維", 16.81], ["1477", "聚陽", 274.0, 9.82, "紡織纖維", 10.71], ["1808", "潤隆", 43.65, 9.95, "建材營造", 1.9], ["2030", "彰源", 25.4, 9.96, "鋼鐵", 1.82], ["2321", "東訊", 31.35, 10.0, "通信網路", 0.0], ["2405", "輔信", 13.35, 9.88, "電腦及週邊設備", 0.31], ["2491", "吉祥全", 28.85, 9.9, "光電", 0.23], ["3022", "威強電", 80.6, 9.96, "電腦及週邊設備", 3.01], ["3051", "力特", 22.4, 9.8, "光電", 3.04], ["3055", "蔚華科", 124.5, 9.69, "電子通路", 1.45], ["3701", "大眾控", 64.1, 9.95, "電腦及週邊設備", 8.41], ["6166", "凌華", 102.5, 9.51, "電腦及週邊設備", 2.53], ["6272", "驊陞", 25.3, 10.0, "電子零組件", 0.1], ["6658", "聯策", 147.5, 9.67, "其他電子", 0.52], ["6691", "洋基工程", 588.0, 9.91, "其他電子", 5.72], ["6919", "康霈*", 75.9, 10.0, "生技醫療", 8.61], ["7689", "大鵬科CLMX", 138.5, 9.92, "通信網路", 0.2], ["7721", "微程式", 50.6, 10.0, "數位雲端", 0.18], ["8016", "矽創", 257.5, 9.81, "半導體", 2.47]], "limit_down": [], "top_value": [["2330", "台積電", 2130.0, -10.0, -0.47, 821.26], ["2454", "聯發科", 3775.0, 50.0, 1.34, 306.07], ["3037", "欣興", 677.0, -33.0, -4.65, 217.72], ["2383", "台光電", 3980.0, -45.0, -1.12, 184.7], ["2308", "台達電", 1075.0, -5.0, -0.46, 164.05], ["3661", "世芯-KY", 4150.0, 65.0, 1.59, 154.17], ["1303", "南亞", 233.5, -3.5, -1.48, 148.0], ["3443", "創意", 6390.0, -70.0, -1.08, 142.22], ["2327", "國巨*", 358.0, -2.5, -0.69, 141.56], ["2408", "南亞科", 328.5, -5.5, -1.65, 113.92], ["3189", "景碩", 500.0, -20.0, -3.85, 113.68], ["0050", "元大台灣50", 91.3, -0.35, -0.38, 113.52], ["2368", "金像電", 787.0, 5.0, 0.64, 99.34], ["3711", "日月光投控", 538.0, -4.0, -0.74, 88.57], ["3017", "奇鋐", 2615.0, 45.0, 1.75, 87.05]], "top_gain": [["1476", "儒鴻", 401.5, 36.5, 10.0, 16.81], ["6919", "康霈*", 75.9, 6.9, 10.0, 8.61], ["2030", "彰源", 25.4, 2.3, 9.96, 1.82], ["3022", "威強電", 80.6, 7.3, 9.96, 3.01], ["1808", "潤隆", 43.65, 3.95, 9.95, 1.9], ["3701", "大眾控", 64.1, 5.8, 9.95, 8.41], ["6691", "洋基工程", 588.0, 53.0, 9.91, 5.72], ["1477", "聚陽", 274.0, 24.5, 9.82, 10.71], ["8016", "矽創", 257.5, 23.0, 9.81, 2.47], ["3051", "力特", 22.4, 2.0, 9.8, 3.04]], "top_loss": [["6614", "資拓宏宇", 49.0, -5.2, -9.59, 1.92], ["2471", "資通", 73.9, -7.7, -9.44, 8.46], ["3617", "碩天", 213.0, -18.0, -7.79, 2.48], ["6209", "今國光", 53.9, -4.5, -7.71, 3.79], ["0053", "元大科技市值", 24.96, -1.88, -7.0, 3.88], ["6467", "泰合", 196.5, -13.0, -6.21, 1.09], ["3026", "禾伸堂", 394.0, -25.5, -6.08, 53.41], ["2468", "華經", 68.1, -4.4, -6.07, 16.7], ["6805", "富世達", 1620.0, -90.0, -5.26, 33.49], ["2312", "金寶", 24.35, -1.3, -5.07, 5.36]]}, "sector_flow": {"date": "20261208", "prev": "20261207", "rows": [["半導體", 2227.8, 2206.6], ["電子零組件", 1451.4, 1417.6], ["電腦及週邊設備", 352.7, 420.6], ["其他電子", 259.5, 231.5], ["通信網路", 211.5, 202.9], ["光電", 208.9, 214.5], ["塑膠", 163.8, 143.1], ["金融保險", 157.7, 207.7], ["電機機械", 115.6, 103.5], ["生技醫療", 70.4, 59.7], ["玻璃陶瓷", 66.9, 57.7], ["航運", 66.7, 67.0], ["資訊服務", 50.1, 177.0], ["紡織纖維", 30.3, 8.9], ["數位雲端", 28.0, 101.8], ["其他", 26.9, 28.6], ["電子通路", 26.2, 29.5], ["化學", 12.1, 14.1], ["鋼鐵", 12.0, 11.6], ["建材營造", 10.8, 8.7], ["汽車", 10.7, 8.3], ["綠能環保", 10.1, 9.2], ["油電燃氣", 8.5, 23.2], ["食品", 8.4, 9.4], ["水泥", 5.0, 5.7], ["運動休閒", 4.8, 5.4], ["貿易百貨", 3.6, 8.2], ["電器電纜", 3.3, 5.2], ["居家生活", 1.6, 1.7], ["橡膠", 1.5, 2.1], ["觀光餐旅", 0.9, 1.3], ["造紙", 0.6, 1.0]]}, "inst_total": {"date": "20261208", "rows": [["自營商(自行買賣)", 10.0], ["自營商(避險)", 8.16], ["投信", -50.54], ["外資及陸資(不含外資自營商)", -249.46], ["外資自營商", 0.0], ["合計", -281.84]]}, "inst_stocks": {"date": "20261207", "unit": "張", "foreign_buy": [["2303", "聯電", 16124], ["2355", "敬鵬", 8853], ["2409", "友達", 5098], ["2327", "國巨*", 3503], ["0052", "富邦科技", 3391], ["2412", "中華電", 3229], ["6669", "緯穎", 2517], ["1216", "統一", 2489], ["2368", "金像電", 2287], ["3715", "定穎投控", 2273]], "foreign_sell": [["0050", "元大台灣50", -56982], ["2887", "台新新光金", -24529], ["2892", "第一金", -20816], ["1802", "台玻", -16205], ["2890", "永豐金", -13811], ["2610", "華航", -9273], ["2834", "臺企銀", -8359], ["2324", "仁寶", -7117], ["2882", "國泰金", -6368], ["2884", "玉山金", -5831]], "trust_buy": [["2890", "永豐金", 17480], ["2892", "第一金", 15642], ["2887", "台新新光金", 11934], ["2883", "凱基金", 4431], ["2882", "國泰金", 4171], ["0050", "元大台灣50", 3100], ["2881", "富邦金", 2926], ["2610", "華航", 2720], ["6213", "聯茂", 2251], ["2412", "中華電", 1586]], "trust_sell": [["2303", "聯電", -6751], ["1303", "南亞", -6640], ["2330", "台積電", -3044], ["4958", "臻鼎-KY", -2770], ["1216", "統一", -2516], ["2368", "金像電", -1866], ["2891", "中信金", -1185], ["2903", "遠百", -799], ["8046", "南電", -743], ["2356", "英業達", -719]]}, "margin": {"date": "20261207", "margin_lots": [8470412, -9306], "short_lots": [201177, -10331], "margin_amt": [4276.41, -93.41]}, "sbl": {"date": "20261207", "unit": "張", "top_sold": [["2890", "永豐金", 1338, 110373], ["3481", "群創", 1085, 782000], ["0050", "元大台灣50", 961, 241175], ["0056", "元大高股息", 553, 143733], ["2344", "華邦電", 520, 119099], ["2892", "第一金", 515, 10717], ["2610", "華航", 345, 19045], ["2002", "中鋼", 342, 342040], ["2618", "長榮航", 342, 22346], ["3189", "景碩", 243, 7775]]}, "top_volume": [["00406A", "主動中信台灣收益", 641351, 6.51, 0.04], ["00685L", "群益臺灣加權正2", 417451, 8.0, 0.02], ["00632R", "元大台灣50反1", 378696, 11.26, -0.04], ["00631L", "元大台灣50正2", 366340, 24.68, -0.02], ["00981A", "主動統一台股增長", 219864, 21.42, 0.12], ["0050", "元大台灣50", 124681, 91.3, -0.35], ["1802", "台玻", 114252, 58.4, -1.2], ["00403A", "主動統一升級50", 113877, 7.92, 0.05], ["2355", "敬鵬", 112354, 67.6, 0.6], ["00919", "群益台灣精選高息", 85320, 27.4, 0.21], ["009816", "凱基台灣TOP50", 80611, 13.47, -0.01], ["3481", "群創", 79378, 34.05, 1.15], ["2409", "友達", 77613, 24.75, 0.2], ["2303", "聯電", 76383, 88.9, 1.8], ["00991A", "主動復華未來50", 71942, 12.19, 0.04], ["2344", "華邦電", 68190, 111.0, -5.0], ["1303", "南亞", 62534, 233.5, -3.5], ["00992A", "主動群益科技創新", 54270, 12.46, 0.08], ["2892", "第一金", 52891, 36.15, -0.25], ["00664R", "國泰臺灣加權反1", 49317, 1.8, -0.02]], "punish": [["2313", "華通", "115/12/04～115/12/10", "第一次處置", "連續三次"], ["2485", "兆赫", "115/12/04～115/12/14", "第一次處置", "連續三次及當日沖銷標準"], ["3653", "健策", "115/12/03～115/12/09", "第二次處置", "連續三次"], ["6213", "聯茂", "115/12/08～115/12/16", "第二次處置", "連續三次及當日沖銷標準"], ["6225", "天瀚", "115/12/02～115/12/08", "人工管制撮合", "最近十個營業日已有六次"], ["6272", "驊陞", "115/12/08～115/12/14", "第一次處置", "連續三次"], ["6908", "宏碁遊戲-創", "115/12/04～115/12/10", "第一次處置", "連續三次"], ["8466", "美吉吉-KY", "115/12/08～115/12/14", "第一次處置", "連續三次"], ["8996", "高力", "115/12/07～115/12/11", "第二次處置", "連續三次"], ["9103", "美德醫療-DR", "115/12/03～115/12/09", "第一次處置", "最近十個營業日已有六次"]], "notice": [], "mops": [["1909", "榮成", "1151207", "公告本公司115年11月份及1-11月累計合併自結損益"], ["1234", "黑松", "1151207", "公告本公司將於12月15日召開法人說明會"], ["2637", "慧洋-KY", "1151207", "澄清媒體報導"], ["1909", "榮成", "1151207", "公告本公司董事會決議第三十一次庫藏股買回"], ["6830", "汎銓", "1151207", "澄清媒體報導"], ["6446", "藥華藥", "1151207", "媒體報導說明"], ["2327", "國巨*", "1151207", "澄清115/12/07經濟日報報導"], ["6691", "洋基工程", "1151207", "澄清115年12月4日工商時報報導"], ["2301", "光寶科", "1151207", "說明1205媒體報導"], ["2889", "國票金", "1151207", "公告本公司115年11月份自結盈餘"], ["2476", "鉅祥", "1151207", "公告本公司115年11月份自結合併營收"], ["6005", "群益證", "1151207", "公告本公司115年11月份合併自結損益"], ["6887", "寶綠特-KY", "1151207", "公告本公司召開法人說明會相關資訊"], ["9911", "櫻花", "1151207", "公告本公司受邀參加凱基證券辦理第三季法人說明會"], ["2022", "聚亨", "1151207", "公告本公司舉辦法人說明會"], ["3583", "辛耘", "1151207", "本公司受邀參加群益證券所辦的4Q26投資論壇活動，說明2026/Q3財務報告資訊"], ["3518", "柏騰", "1151207", "代重要子公司MACRO SIGHT INTERNATIONAL CO., LTD.\r\n公告董事會決議發放股利"], ["1795", "美時", "1151207", "公告本公司註銷收回之限制員工權利新股\r\n辦理減資變更登記完成"], ["3661", "世芯-KY", "1151207", "受邀參加玉山證券座談會，說明本公司營運及業務狀況"], ["1733", "五鼎", "1151207", "本公司召開線上法人說明會"], ["1539", "巨庭", "1151207", "本公司自辦法人說明會"], ["6213", "聯茂", "1151207", "本公司受邀參加野村證券舉辦之台灣企業日"], ["4536", "拓凱", "1151207", "本公司受邀參加由凱基證券舉辦之『2026Q4投資論壇』"], ["2450", "神腦", "1151207", "本公司受邀參加由台新證券舉辦之線上法人說明會"], ["7799", "禾榮科", "1151207", "本公司與日本醫療法人DIC (Utsunomiya Central Clinic)\r\n簽署合作備忘錄"], ["8016", "矽創", "1151207", "矽創受邀參加國票證券2026 Q3 業績說明會"], ["8488", "吉源-KY", "1151207", "本公司受邀參加玉山證券舉辦之線上法人說明會"], ["5434", "崇越", "1151207", "公告本公司調整115年現金增資認股基準日相關事宜"], ["2884", "玉山金", "1151207", "玉山金控補充公告114年12月12日所發布重大訊息：\r\n發行一一五年度第二期無擔保普通公司債，\r\n發行金額新臺幣肆拾壹億元整。"], ["3686", "達能", "1151207", "本公司受邀參加中國信託證券舉辦之法人說明會"], ["2007", "燁興", "1151207", "公告本公司董事會通過代理發言人、財務主管異動"], ["3030", "德律", "1151207", "公告本公司截至115年11月份自行結算損益情形"], ["4576", "大銀微系統", "1151207", "係因本公司有價證券於集中交易市場達公布注意交易資訊標\r\n準，故公布相關財務業務等重大訊息，以利投資人區別瞭解。"], ["6213", "聯茂", "1151207", "本公司有價證券於集中交易市場達公布注意交易資訊標準\r\n故公布相關財務業務等重大訊息，以利投資人區別瞭解。"], ["6272", "驊陞", "1151207", "係因本公司有價證券於集中交易市場達公布注意交易資訊\r\n標準，故公布相關財務業務等重大訊息，以利投資人區別瞭解"], ["4532", "瑞智", "1151207", "本公司115年11月自結合併營收情形"], ["7827", "漢康-KY創", "1151207", "本公司受邀參加宏遠證券舉辦之法人說明會。"], ["7768", "頌勝科技", "1151207", "公告本公司董事會決議買回庫藏股"], ["7768", "頌勝科技", "1151207", "公告本公司代理發言人異動"], ["1339", "昭輝", "1151207", "公告本公司自辦國內法人說明會事宜"]], "revenue": {"month": "2026-10", "count": 1091, "top_yoy": [["8926", "台汽電", "油電燃氣業", 52.8, 586.0, -11.1], ["3661", "世芯-KY", "半導體業", 102.6, 515.8, 2.8], ["2408", "南亞科", "半導體業", 464.8, 487.7, 3.1], ["2101", "南港", "橡膠工業", 31.1, 481.9, 30.8], ["3006", "晶豪科", "半導體業", 65.5, 430.1, -12.3], ["2344", "華邦電", "半導體業", 293.6, 257.0, 3.9], ["2337", "旺宏", "半導體業", 84.1, 217.2, 0.6], ["8112", "至上", "電子通路業", 537.6, 204.3, -18.6], ["2383", "台光電", "電子零組件業", 244.7, 203.1, 13.7], ["2451", "創見", "半導體業", 50.3, 191.6, -16.7]], "low_yoy": [["2881", "富邦金", "金融保險業", 123.5, -83.4, -36.6], ["2883", "凱基金", "金融保險業", 54.5, -77.5, -28.3], ["2905", "三商", "貿易百貨", 34.1, -61.6, 8.3], ["2882", "國泰金", "金融保險業", 229.3, -61.4, 12.4], ["2887", "台新新光金", "金融保險業", 150.8, -56.1, 10.8], ["2891", "中信金", "金融保險業", 176.3, -35.4, -17.3], ["2392", "正崴", "電子零組件業", 76.3, -24.9, 14.9], ["2385", "群光", "電子零組件業", 56.5, -24.0, -9.1], ["2354", "鴻準", "其他電子業", 120.4, -19.3, -16.5], ["5522", "遠雄", "建材營造", 53.7, -18.1, 7.6]], "largest": [["2317", "鴻海", "其他電子業", 13053.2, 45.7, 12.7], ["2330", "台積電", "半導體業", 5868.9, 59.7, 14.7], ["3231", "緯創", "電腦及週邊設備業", 4026.1, 117.6, 5.7], ["2382", "廣達", "電腦及週邊設備業", 3532.5, 104.0, 8.6], ["3036", "文曄", "電子通路業", 2700.9, 112.9, 25.1], ["4938", "和碩", "電腦及週邊設備業", 1880.8, 59.6, -12.4], ["6669", "緯穎", "電腦及週邊設備業", 1651.3, 80.9, -4.3], ["3702", "大聯大", "電子通路業", 1493.0, 79.0, -32.0], ["2357", "華碩", "電腦及週邊設備業", 1076.2, 62.2, 10.7], ["3711", "日月光投控", "半導體業", 886.2, 47.1, 0.6]]}, "exright": [["20261208", "00400A", "主動國泰動能高息", "息", "0.06000000"], ["20261214", "00401A", "主動摩根台灣鑫收", "息", "待公告實際收益分配金額"], ["20261215", "00936", "台新永續高息中小", "息", "待公告實際收益分配金額"], ["20261210", "00940", "元大台灣價值高息", "息", "待公告實際收益分配金額"], ["20261215", "00962", "台新AI優息動能", "息", "待公告實際收益分配金額"], ["20261211", "2236", "百達-KY", "權息", "0.38667800"], ["20261210", "2330", "台積電", "息", "7.00000100"], ["20261208", "4414", "如興", "息", "0.00915000"], ["20261208", "4912", "聯德控股-KY", "息", "1.00000000"], ["20261208", "6277", "宏正", "息", "2.30000000"], ["20261210", "6438", "迅得", "息", "3.00000000"], ["20261210", "6657", "華安", "權", "0.00000000"], ["20261211", "6994", "富威電力", "息", "0.60670000"]], "tpex_index": {"date": "20261208", "index": 304.39, "chg": 4.26, "value": 1529.84, "days": [["12/02", 310.92, -6.54], ["12/03", 324.92, 14.0], ["12/04", 317.9, -7.02], ["12/07", 300.13, -17.77], ["12/08", 304.39, 4.26]]}, "tpex": {"date": "20261208", "up": 633, "down": 172, "limit_up": [["1799", "易威", 27.95, 9.82, 0.06], ["3081", "聯亞", 1655.0, 9.97, 71.45], ["3105", "穩懋", 578.0, 9.89, 183.49], ["3236", "千如", 38.4, 9.87, 0.85], ["3259", "鑫創", 6.91, 9.86, 0.0], ["3285", "微端", 63.5, 9.86, 0.89], ["3297", "杭特", 26.85, 9.82, 0.05], ["3491", "昇達科", 1615.0, 9.86, 52.27], ["3555", "博士旺", 138.5, 9.92, 0.12], ["3632", "研勤", 11.8, 9.77, 0.0], ["3664", "安瑞-KY", 7.26, 10.0, 0.01], ["4541", "晟田", 46.1, 9.89, 0.25], ["4542", "科嶠", 179.5, 9.79, 0.48], ["4903", "聯光通", 45.4, 9.93, 3.14], ["5251", "天鉞電", 19.7, 9.75, 0.03], ["5263", "智崴", 85.6, 9.88, 0.39], ["5302", "太欣", 7.76, 9.92, 0.07], ["6130", "上亞科技", 24.1, 9.79, 0.03], ["6140", "訊達", 41.5, 9.93, 7.44], ["6418", "詠昇", 34.2, 9.97, 0.17], ["6590", "普鴻", 128.0, 9.87, 1.81], ["6725", "矽科宏晟", 176.5, 9.97, 0.34], ["6865", "偉康科技", 41.25, 10.0, 0.29], ["7709", "榮田", 78.8, 9.9, 0.06], ["7828", "創新服務", 1380.0, 9.96, 2.19], ["8234", "新漢", 63.6, 9.84, 2.48], ["8289", "泰藝", 44.75, 9.95, 0.7]], "limit_down": [["6697", "東捷資訊", 55.7, -9.87, 1.14], ["6751", "智聯服務", 75.2, -9.94, 0.72], ["8155", "博智", 176.0, -9.97, 5.1]]}, "tpex_inst": {"date": "20261208", "unit": "張", "foreign_buy": [["6147", "頎邦", 2752, -1153, 1743], ["6245", "立端", 2626, 178, 2767], ["8069", "元太", 2563, -3, 2807], ["6199", "天品", 2337, 0, 2373], ["5490", "同亨", 1104, 0, 1104], ["6182", "合晶", 973, 0, 1054], ["5864", "致和證", 856, 0, 856], ["8050", "廣積", 820, 0, 864], ["4743", "合一", 788, 0, 790], ["8415", "大國鋼", 786, 0, 527]], "foreign_sell": [["1815", "富喬", -5384, 2213, -3067], ["3105", "穩懋", -2217, 468, -1808], ["4533", "協易機", -1227, 0, -1174], ["8099", "大世科", -1131, 0, -1130], ["5351", "鈺創", -1079, 0, -1083], ["3689", "湧德", -712, 0, -685], ["8299", "群聯", -621, -1, -826], ["3264", "欣銓", -616, -64, -475], ["8155", "博智", -537, 0, -609], ["3234", "光環", -427, 0, -427]], "trust_buy": [["1815", "富喬", -5384, 2213, -3067], ["3529", "力旺", 628, 782, 1457], ["8358", "金居", 683, 702, 1285], ["3105", "穩懋", -2217, 468, -1808], ["6245", "立端", 2626, 178, 2767], ["4939", "亞電", 115, 149, 269], ["3491", "昇達科", 66, 132, 207], ["5263", "智崴", -21, 120, 99], ["5483", "中美晶", 60, 119, 234], ["4979", "華星光", -357, 105, -253]]}, "fut_inst": {"date": "20261208", "rows": {"自營商": {"trade_net": 153, "oi_net": -1790, "oi_net_amt": -139.8}, "投信": {"trade_net": -55, "oi_net": 96981, "oi_net_amt": 7572.9}, "外資及陸資": {"trade_net": -89, "oi_net": -97085, "oi_net_amt": -7581.6}}}, "pcr": {"date": "20261208", "rows": [["12/08", 95.05, 50.57], ["12/07", 79.43, 54.86], ["12/04", 99.04, 57.9], ["12/03", 120.91, 71.83], ["12/02", 97.32, 57.11]]}, "fx": {"latest": {"date": "20261208", "usdtwd": 32.998, "cnytwd": 4.942671, "eurusd": 1.0863, "usdjpy": 160.54, "jpytwd": 0.2055}, "prev": {"date": "20261207", "usdtwd": 32.955, "cnytwd": 4.943843, "eurusd": 1.0843, "usdjpy": 160.62, "jpytwd": 0.2052}, "rows": [{"date": "20261201", "usdtwd": 32.943, "cnytwd": 4.950015, "eurusd": 1.09125, "usdjpy": 159.77, "jpytwd": 0.2062}, {"date": "20261202", "usdtwd": 32.991, "cnytwd": 4.953236, "eurusd": 1.08545, "usdjpy": 160.94, "jpytwd": 0.205}, {"date": "20261203", "usdtwd": 32.946, "cnytwd": 4.944931, "eurusd": 1.08155, "usdjpy": 160.95, "jpytwd": 0.2047}, {"date": "20261204", "usdtwd": 32.981, "cnytwd": 4.943786, "eurusd": 1.0808, "usdjpy": 161.01, "jpytwd": 0.2048}, {"date": "20261207", "usdtwd": 32.955, "cnytwd": 4.943843, "eurusd": 1.0843, "usdjpy": 160.62, "jpytwd": 0.2052}, {"date": "20261208", "usdtwd": 32.998, "cnytwd": 4.942671, "eurusd": 1.0863, "usdjpy": 160.54, "jpytwd": 0.2055}]}, "txf": {"date": "20261208", "month": "202612", "close": 39069.0, "chg": 158.0}, "us": {"SOX": {"name": "費城半導體", "last": 8991.85, "chg": -370.63, "pct": "-3.96%", "time": "Dec 7, 2026", "realtime": false}, "COMP": {"name": "那斯達克綜合", "last": 23826.04, "chg": -360.74, "pct": "-1.49%", "time": "Dec 7, 2026", "realtime": false}, "NDX": {"name": "那斯達克 100", "last": 26454.18, "chg": -441.21, "pct": "-1.64%", "time": "Dec 7, 2026", "realtime": false}, "TSM": {"name": "台積電 ADR", "last": 348.0, "chg": 7.2, "pct": "+2.11%", "time": "Dec 8, 2026 2:41 AM ET", "realtime": true}, "NVDA": {"name": "輝達", "last": 134.03, "chg": 3.16, "pct": "+2.41%", "time": "Dec 8, 2026 2:42 AM ET", "realtime": true}}, "ust": {"cols": ["3 Mo", "2 Yr", "5 Yr", "10 Yr", "30 Yr"], "rows": [["12/07/2026", 4.37, 4.79, 4.84, 5.01, 5.37], ["12/04/2026", 4.34, 4.79, 4.85, 5.01, 5.37], ["12/03/2026", 4.34, 4.86, 4.92, 5.08, 5.42], ["12/02/2026", 4.33, 4.86, 4.91, 5.07, 5.42], ["12/01/2026", 4.32, 4.84, 4.89, 5.06, 5.41]]}, "wti": {"week_of": "2026 Nov-30", "last": 86.72, "values": [82.77, 86.72]}, "errors": []};
+</script>
+<script>window.NEWS={"date": "2026-12-08", "weekday": "二", "headline": "台股反彈 90.53 點、收 38,976.81；傳產股走強，19 檔漲停", "lede": "前一交易日重挫 2,077 點後小幅回升，成交金額縮小。本週焦點：Fed 利率決議與美國 CPI。", "highlights": [["台股小幅反彈，傳產股走強", "12/8 加權指數收 38,976.81 點，漲 90.53 點（+0.23%）。上漲 795 家（漲停 19）、下跌 214 家（跌停 0）。紡織類股漲 3.70%，儒鴻、聚陽漲停。"], ["輝達申請延後提交季報", "向 SEC 表示正重新評估部分在台灣的受管制產品出貨是否合規，並揭露內控「重大缺失」。"], ["美國 11 月非農減少 6,000 人", "原預期增加約 9 萬人；媒體報導市場仍預期 Fed 本週升息一碼。"]], "tiles": {"spx": ["標普 500", "7,297.07", "▼108.91（−1.47%）", -1, "12/4 收盤", "美聯社", "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/", "w"], "dji": ["道瓊工業", "50,760.79", "▼396.08（−0.77%）", -1, "12/4 收盤", "美聯社", "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/", "w"], "dxy": ["美元指數", "約 104.9", "各來源略有差異", 0, "12/4", "二手彙整", "https://globicus.com/daily-markets-2026-12-04/", "x"], "btc": ["比特幣", "46,272.5", "▼0.6%", -1, "12/7 亞洲時段", "中央社引述路透", "https://www.cna.com.tw/news/aopl/202612070039.aspx", "w"]}, "cards": {"tw": [{"t": "12/8 收盤：傳產股走強，成交量縮小", "one": "加權指數漲 90.53 點；紡織、生技、電腦週邊類股漲幅較大，半導體小跌。", "body": ["加權指數收 38,976.81 點，漲 90.53 點（+0.23%）；台積電收 2,130 元，跌 10 元（−0.47%）；聯發科收 3,775 元，漲 50 元（證交所）。", "類股方面，生技醫療漲 4.78%、紡織纖維漲 3.70%、電腦及週邊設備漲 3.10%；玻璃陶瓷跌 1.69%、資訊服務跌 1.15%、半導體跌 0.25%（證交所）。", "中央社報導，儒鴻、聚陽 11 月營收成長，股價雙雙漲停，帶動紡織類股。12 月台指期漲 158 點。"], "why": "前一交易日大跌後，今天大盤平穩，但成交金額降到約 6,246 億元，資金集中在傳產與中小型股，台積電仍小跌。", "src": [["證交所", "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261208&type=IND&response=json", "p"], ["中央社", "https://www.cna.com.tw/news/afe/202612080135.aspx", "w"], ["中央社（期指）", "https://www.cna.com.tw/news/afe/202612080142.aspx", "w"]]}, {"t": "開低走低，收在全日最低點", "one": "八大類股全數下跌，塑化跌 5.84%、機電跌 5.55%。", "body": ["加權指數開盤 40,456.67 點即為全日最高，收盤 38,886.28 點為全日最低。八大類股全數下跌：塑化股跌 5.84%、機電股跌 5.55%、泥窯股跌 4.38%、金融股跌 3.05%。上漲 89 家、下跌 989 家、持平 30 家。", "台積電收 2,140 元，跌 120 元（−5.31%），成交 3,453.9 萬股（證交所）。盤中健策、旺矽、穎崴、奇鋐、光聖等千元以上個股跌停，力旺則漲停（中央社）。"], "src": [["中央社", "https://www.cna.com.tw/news/afe/202612070113.aspx", "w"], ["證交所", "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?stockNo=2330&date=20261207&response=json", "p"]]}, {"t": "下跌原因：各方說法", "one": "輝達重新評估台灣出貨；投顧認為對台廠影響有限，說法不一。", "body": ["中央社報導，輝達延後提交季報、重新評估台灣出貨，電子零組件與電腦周邊類股表現較弱。", "啟發投顧副總經理容逸燊認為，輝達內控議題對台廠供應鏈影響有限，早盤重挫主要反映部分投信換股或停損，並指已有廠商否認暫停出貨傳言。", "另有媒體引述日經亞洲報導，仁寶、華碩已暫停部分輝達 AI 伺服器出貨以確認合規；本報未找到兩家公司的正式聲明。"], "src": [["中央社", "https://www.cna.com.tw/news/afe/202612070044.aspx", "w"], ["AI Weekly", "https://aiweekly.co/alerts/compal-and-asus-freeze-nvidia-server-shipments-as-us-checks-bite", "x"]]}, {"t": "籌碼：三大法人賣超 207 億", "one": "外資賣超 107.07 億、投信賣超 67.79 億、自營商賣超 32.46 億。", "body": ["12/7 三大法人合計賣超 207.31 億元：外資及陸資賣超 107.07 億元、投信賣超 67.79 億元、自營商（自行買賣＋避險）賣超 32.46 億元。前一交易日 12/4，外資賣超 412.18 億元、投信買超 74.05 億元。", "中央社統計，今年初至 12/4 外資累計賣超台股 3 兆 4,620 億元；外資持股市值占上市股票市值 47.16%。"], "src": [["證交所 12/7", "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261207&response=json", "p"], ["證交所 12/4", "https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate=20261204&response=json", "p"], ["中央社", "https://www.cna.com.tw/news/afe/202612070136.aspx", "w"]]}, {"t": "摩根大通證券零股委託錯誤", "one": "上週五盤後 16 檔權值股零股跌停成交，該公司稱為人為疏失。", "body": ["12/4 收盤後的零股交易中，聯電、鴻海、廣達、富邦金、國泰金、中信金等 16 檔權值股出現跌停價成交。摩根大通證券 12/7 聲明，初步檢視為人為疏失，原應以收盤價委託卻下成市價委託；預估損失約 1,980 萬元，由該公司全數承擔，不影響客戶權益。"], "src": [["中央社", "https://www.cna.com.tw/news/afe/202612070089.aspx", "w"]]}], "asia": [{"t": "日經 225 收跌 0.54%", "one": "收 59,623.36 點，連 2 日下跌。", "body": ["日經 225 指數收 59,623.36 點，跌 321.37 點（−0.54%），連 2 日下跌；中央社報導，投資人評估輝達前景與美股延長交易時段上路的影響。"], "src": [["中央社", "https://www.cna.com.tw/news/afe/202612070134.aspx", "w"]]}, {"t": "韓股午盤跌 0.7%，LG 能源遭網路攻擊", "one": "KOSPI 收盤數字未取得；LG 能源股價重挫。", "body": ["美聯社報導，KOSPI 午盤下跌 0.7% 至 5,203.28；收盤數字本報未取得。上週五 KOSPI 據報下跌約 5%。LG 能源解決方案遭網路攻擊、全球工廠停產，股價重挫。"], "src": [["美聯社稿（轉載）", "https://www.sooleader.com/michigan-news-ap/asian-shares-mostly-decline-as-caution-sets-in-over-ai-related-shares-13100175", "x"]]}, {"t": "中國與香港", "one": "今日未找到足夠資料。", "body": ["交易所收盤數據未能取得，今日從缺。"], "src": []}], "us": [{"t": "美股週五收低，晶片股領跌", "one": "標普 500 跌 1.5%、那斯達克跌 2.4%，全週大致持平。", "body": ["12/4 標普 500 下跌 1.5% 至 7,297.07，道瓊下跌 0.8% 至 50,760.79，那斯達克下跌 2.4% 至 24,186.78。美聯社提到，當天標普 500 成分股中上漲家數多於下跌家數，跌勢主要來自輝達等大型權值股。全週標普 500 與道瓊幾乎持平，那斯達克小漲 0.2%。", "輝達當天跌幅各媒體報導約 7.8%～8%，未能以交易所資料核對。"], "src": [["美聯社", "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/", "w"], ["SiliconANGLE", "https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/", "x"]]}, {"t": "11 月非農就業減少 6,000 人", "one": "原預期增加約 9 萬人；失業率降至 4.0%。", "body": ["BLS 12/4 公布 11 月非農就業減少 6,000 人，市場原預期增加約 9 萬人；失業率由 4.1% 降至 4.0%；9、10 月合計下修 7.8 萬人。", "BLS 網站封鎖自動讀取，本報未能直接讀取新聞稿，數字取自多家媒體報導，彼此一致。"], "why": "就業轉弱與通膨偏高同時出現，影響市場對 Fed 升息路徑的判斷。", "src": [["BLS 原文", "https://www.bls.gov/news.release/empsit.nr0.htm", "p"], ["Fox Business", "https://foxbusiness.com/economy/us-jobs-report-november-2026", "m"], ["Stateline", "https://stateline.org/2026/12/04/repub/jobs-shed-nationwide-last-month-government-report-shows/", "m"]]}, {"t": "Fed 本週開會，市場預期升息一碼", "one": "台灣時間 12/10 凌晨公布決議。", "body": ["FOMC 12/8–9 開會，台灣時間 12/10 凌晨公布決議。多家媒體報導市場預期升息一碼，目標區間由 3.75%–4.00% 升至 4.00%–4.25%；這是媒體對市場預期的描述，並非 Fed 的決定。", "有報導指理事沃勒認為可能需要升息兩碼，紐約 Fed 總裁威廉斯傾向漸進步調；本報未找到演講原文。"], "src": [["Fed 會議行事曆", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "p"], ["首爾經濟日報", "https://en.sedaily.com/world/2026/12/07/fed-seen-raising-rates-again-with-three-hikes-possible-by", "m"], ["political.org", "https://political.org/2026/12/04/economists-still-expect-fed-rate-hike-next-week-despite-surprise-november-job-losses/", "x"]]}, {"t": "輝達向 SEC 申請延後提交季報", "one": "重新評估在台灣的受管制產品出貨，揭露內控重大缺失。", "body": ["輝達 12/4 向 SEC 提交 NT 10-Q，表示需要更多時間完成截至 10/25 這一季的 10-Q。文件指出公司正重新評估部分在台灣的受管制產品出貨是否符合美國法規及其會計與內控影響，並於 12/3 認定先前年報中對內控有效性的結論「不應再被依賴」。公司表示將在延長期限內提交。"], "why": "輝達是台灣 AI 伺服器供應鏈的主要客戶，出貨審查的範圍與時間可能影響相關廠商。", "src": [["SEC 申報原文", "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm", "p"]]}, {"t": "報導指 OpenAI 營收低於內部目標", "one": "《華爾街日報》報導年化營收約 500 億美元，低於目標近 20%。", "body": ["據《華爾街日報》報導，OpenAI 11 月年化營收約 500 億美元，低於內部目標近 20%；報導後輝達、超微、博通、甲骨文等股價下跌。本報未取得原文，OpenAI 未在官網回應。"], "why": "AI 基礎建設支出預期是科技股與台灣供應鏈評價的重要依據。", "src": [["SiliconANGLE", "https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/", "m"]]}], "world": [{"t": "比特幣跌至近 3 年低點附近", "one": "週末一度跌至 40,952.89 美元，自 12/3 以來累計跌約 20%。", "body": ["路透報導，比特幣 12/7 報 46,272.5 美元，週末一度跌至 40,952.89 美元，為 2024 年 1 月以來最低。Anthropic 與 OpenAI 週末表示正加速部署防護措施，防止模型被用來攻擊加密技術。"], "why": "加密資產波動牽動風險偏好；資安類股同期上漲。", "src": [["中央社", "https://www.cna.com.tw/news/aopl/202612070039.aspx", "w"]]}, {"t": "LG 能源解決方案遭網路攻擊，全球工廠停產", "one": "尚未訂出恢復時間，分析師估儲能電池日營收減約 440 億韓元。", "body": ["LG 能源解決方案 12/7 表示，12/6 清晨偵測到外部網路攻擊，已暫停國內外所有工廠生產，尚未訂出恢復時間。三星證券分析師估計，光是儲能系統電池每天營收約減少 440 億韓元。"], "why": "該公司供應特斯拉、通用、現代等車廠電池，停工長短可能影響電池供應。", "src": [["中央社（綜合路透、法新社）", "https://www.cna.com.tw/news/aopl/202612070085.aspx", "w"]]}, {"t": "澤倫斯基訪英，出席克里米亞平台峰會", "one": "將與英國首相會晤，英烏研議「無人機協議」。", "body": ["烏克蘭總統澤倫斯基 12/6 抵達英國，預計 12/7 與英國首相柏南會晤，並出席有 70 多國代表參加的第 5 屆克里米亞平台峰會；他表示英烏正研議「無人機協議」。"], "why": "俄烏戰事與歐洲對烏援助，影響能源與歐洲國防支出預期。", "src": [["中央社（綜合法新社、路透）", "https://www.cna.com.tw/news/aopl/202612070071.aspx", "w"]]}, {"t": "胡塞飛彈碎片擊中利雅德辦公大樓", "one": "4 人受傷；沙國聯軍稱將回應。", "body": ["沙烏地當局表示，12/3 防空系統攔截葉門胡塞組織發射的飛彈，碎片擊中利雅德市中心一棟辦公大樓，4 人受傷。法新社形容這是戰事以來首次波及首都市中心；沙烏地領導的聯軍稱此類攻擊為恐怖行動並表示將回應，胡塞方面此前曾宣稱對利雅德發動攻擊。"], "why": "中東衝突升溫可能影響油價與航運風險評估。", "src": [["Al-Monitor（法新社）", "https://www.al-monitor.com/originals/2026/12/attack-hits-centre-saudi-capital-first-time-houthi-war", "w"], ["Al Jazeera", "https://www.aljazeera.com/news/2026/12/3/four-hurt-in-saudi-arabia-as-debris-from-houthi-missile-hits-riyadh-tower", "m"]]}, {"t": "聯合國籲募 370 億美元支應 2027 年人道援助", "one": "援助 1 億 4,800 萬人；今年募款僅達成 45%。", "body": ["聯合國 12/7 呼籲為 2027 年籌集 370 億美元，援助 1 億 4,800 萬人；2026 年募款目標目前僅達成 45%。"], "why": "人道援助資金缺口反映各國財政與援外預算緊縮。", "src": [["中央社（法新社）", "https://www.cna.com.tw/news/aopl/202612070130.aspx", "w"]]}], "inst": [{"t": "摩根大通：2027 年底標普目標 8,200", "one": "以 19 倍本益比、EPS 430 美元估算；認為 Fed 緊縮是主要風險。", "meta": ["2026-11-25"], "body": ["2027 年底標普 500 目標 8,200 點，以 19 倍本益比、每股盈餘 430 美元估算；該行認為 Fed 緊縮是 2027 年股市主要風險。"], "src": [["CNBC", "https://www.cnbc.com/2026/11/25/jpmorgan-sp-500-8200-2027-ai.html", "m"]]}, {"t": "摩根士丹利：12 個月標普目標 8,700", "one": "以 19 倍預估本益比、EPS 458 美元估算。", "meta": ["2026-11-16"], "body": ["12 個月標普 500 目標 8,700 點，以 19 倍預估本益比、每股盈餘 458 美元估算。"], "src": [["Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-resets-p-500-220300784.html", "m"]]}, {"t": "高盛：2027 年底標普目標 8,700", "one": "單一來源，待確認。", "meta": ["2026-11-17"], "body": ["2027 年底標普 500 目標 8,700 點。本報僅找到單一媒體報導，未取得高盛原始資料。"], "src": [["CEO Economy", "https://ceoeconomy.com/article/wall-street-2027-sp500-targets-goldman-jpmorgan-bofa-ubs", "x"]]}, {"t": "貝萊德：能源衝擊對通膨影響已過高峰", "one": "預期 Fed 12 月升息一碼、2027 上半年再升一次。", "meta": ["2026-11-23", "原始週報"], "body": ["貝萊德投資研究院週評認為，能源衝擊對美國通膨的影響已過高峰，預期 Fed 12 月升息一碼、2027 年上半年再升一次，升息次數少於市場預期。"], "src": [["BII 週報 PDF（第三方轉載）", "https://allnews.ch/sites/default/files/ckfinder/userfiles/20261124_BII_Weekly_Commentary.pdf", "p"]]}, {"t": "渣打：下修 2027 年比特幣預測至 10 萬美元", "one": "原預測 20 萬美元；認為風險在舊式錢包。", "meta": ["12 月上旬"], "body": ["數位資產研究主管肯德瑞克將 2027 年底比特幣預測由 20 萬美元下修至 10 萬美元，認為風險主要在舊式錢包而非區塊鏈本身（路透報導）。"], "src": [["中央社", "https://www.cna.com.tw/news/aopl/202612070039.aspx", "w"]]}, {"t": "啟發投顧：台股回測 35,000 點機會不大", "one": "認為輝達議題對台廠影響有限。", "meta": ["2026-12-07"], "body": ["副總經理容逸燊認為輝達內控議題對台廠影響有限，預期台股上半週回檔可止穩，回測 35,000～36,000 點機會不大；後續觀察新台幣匯率與外資動向。"], "src": [["中央社", "https://www.cna.com.tw/news/afe/202612070044.aspx", "w"]]}]}, "inst_note": "投行展望多為 11 月中下旬發布，不是本週新觀點。完整報告大多只提供給客戶，本報未取得原文，內容來自媒體報導。", "calendar": [["12/8", "週二", "澳洲央行利率決策", "現金利率 4.85%，媒體預估多數認為維持不變"], ["12/8", "週二", "中國 11 月進出口", "10 月貿易順差 1,053 億美元"], ["12/9", "週三", "中國 11 月 CPI、PPI", ""], ["12/9", "週三", "加拿大央行利率決策", ""], ["12/10", "週四 03:00", "美國 FOMC 利率決議", "含經濟預測；美東 12/9 下午 2 點"], ["12/10", "週四 21:30", "美國 11 月 CPI", "美東 8:30"], ["本週", "", "輝達提交 10-Q", "公司表示將在延長期限內提交"]], "date_line": "2026 年 12 月 8 日（二）· 台股數據為 12/8 收盤"};</script>
 <script>
 {
-const pts=[["12/1",41540.04],["12/2",41252.01],["12/3",42043.09],["12/4",40963.46],["12/7",38886.28]];
-const s=document.getElementById('tchart');
-const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
-const draw=()=>{
-const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-const L=8,R=W<520?58:70,T=26,B=28;
-const lo=38500,hi=42500;
-const x=i=>L+(W-L-R)*i/(pts.length-1);
-const y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
-let g='';
-for(const t of [39000,40000,41000,42000]){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${W-R+6}" y="${y(t)+4}">${fmt(t)}</text>`}
-const d=pts.map((p,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
-g+=`<path id="tline" d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>`;
-g+=`<path d="M${x(3)},${y(pts[3][1])}L${x(4)},${y(pts[4][1])}" stroke="var(--dn)" stroke-width="4" stroke-linecap="round"/>`;
-pts.forEach((p,i)=>{const last=i===pts.length-1;g+=`<circle cx="${x(i)}" cy="${y(p[1])}" r="${last?5:3.5}" fill="${last?'var(--dn)':'var(--ink)'}"/><text x="${x(i)}" y="${H-8}" text-anchor="middle">${p[0]}</text>`;
-if(i===2||last||W>=520&&i===0){g+=`<text x="${x(i)}" y="${y(p[1])+(last?-12:-10)}" text-anchor="${last?'end':i===0?'start':'middle'}" style="fill:${last?'var(--dn)':'var(--ink)'};font-weight:700">${fmt(p[1])}</text>`}});
-s.innerHTML=g;};
-const ro=new ResizeObserver(draw);ro.observe(s);draw();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG={p:'一手',w:'通訊社',m:'媒體',x:'待確認'};
+const tag=k=>k?`<span class="tag ${k}">${TAG[k]}</span>`:'';
+const all=[];
+const link=(n,u,k)=>{if(u)all.push([n,u,k]);return u?`<a href="${esc(u)}">${esc(n)}</a> ${tag(k)}`:`${esc(n)} ${tag(k)}`};
+
+/* tabs */
+const tabs=[['home','總覽',''],['tw','台股・亞洲','--c-tw'],['chip','籌碼','--c-chip'],['co','公司動態','--c-co'],['us','美股・總經','--c-us'],['world','國際','--c-world'],['inst','機構觀點','--c-inst'],['cal','行事曆','--c-cal'],['src','資料來源','--c-src']];
+const tabrow=document.getElementById('tabs');
+tabrow.innerHTML=tabs.map(([id,n,c])=>`<button class="tab" role="tab" data-id="${id}" aria-controls="p-${id}">${c?`<span class="dot" style="background:var(${c})"></span>`:''}${n}</button>`).join('');
+const show=id=>{
+  tabs.forEach(([t])=>{document.getElementById('p-'+t).hidden=t!==id});
+  tabrow.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+  try{history.replaceState(null,'',id==='home'?location.pathname:'#'+id)}catch(e){}
+};
+tabrow.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(b.dataset.id);
+  const nav=document.querySelector('nav.tabs');if(window.scrollY>nav.offsetTop)window.scrollTo({top:nav.offsetTop,behavior:'smooth'});
+  b.scrollIntoView({inline:'nearest',block:'nearest'});});
+const start=(location.hash||'').slice(1);show(tabs.some(t=>t[0]===start)?start:'home');
+
+/* 新聞內容來自 window.NEWS（每天由排程寫成 news-YYYY-MM-DD.json） */
+const N=window.NEWS||{};
+document.getElementById('hdate').textContent=N.date_line||'';
+document.getElementById('h1').textContent=N.headline||'';
+document.getElementById('lede').textContent=N.lede||'';
+document.getElementById('instnote').textContent=N.inst_note||'';
+document.getElementById('instnote').hidden=!N.inst_note;
+/* highlights */
+const hl=N.highlights||[];
+document.getElementById('hl').innerHTML=hl.map((h,i)=>`<div class="hlc"><span class="num">${i+1}</span><div><b>${esc(h[0])}</b><p>${esc(h[1])}</p></div></div>`).join('');
+
+/* tiles: [name,value,change,dir,time,srcName,url,tagKey]；數據磚多數由 MKT 自動產生，N.tiles 補充程式抓不到的項目 */
+const T=Object.assign({},N.tiles||{});
+const tile=k=>{const t=T[k];const c=t[3]<0?'dn':t[3]>0?'up':'';
+ return `<div class="tile"><div class="n">${esc(t[0])}</div><div class="v ${t[1]==='—'?'':c}">${esc(t[1])}</div><div class="c ${c}" ${c?'':'style="color:var(--mute);font-weight:500;font-size:13px"'}>${esc(t[2])}</div><div class="t">${esc(t[4])}${t[5]?' · '+link(t[5],t[6],t[7]):''}</div></div>`};
+const fill=(id,keys)=>document.getElementById(id).innerHTML=keys.map(tile).join('');
+/* ===== 由 fetch_market.py 產生的 window.MKT 自動繪製數據區塊（此段不需每天重寫） ===== */
+const M=window.MKT||{};
+const fmt=(n,d=2)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const arrow=(n,d=2)=>n==null?'':(n>0?'▲':n<0?'▼':'')+fmt(Math.abs(n),d);
+const pm=(n,d=2)=>n==null?'—':(n>0?'+':n<0?'−':'')+fmt(Math.abs(n),d);
+const md=s=>s?`${+String(s).slice(4,6)}/${+String(s).slice(6,8)}`:'';
+const dr=n=>n>0?1:n<0?-1:0;
+const cls=n=>n>0?'up':n<0?'dn':'';
+const $=id=>document.getElementById(id);
+const setH=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+const TW=(p,q)=>`https://www.twse.com.tw/rwd/zh/${p}?${q}&response=json`;
+const S={
+ fmt:d=>TW('afterTrading/FMTQIK','date='+d), ind:d=>TW('afterTrading/MI_INDEX','date='+d+'&type=IND'),
+ all:d=>TW('afterTrading/MI_INDEX','date='+d+'&type=ALLBUT0999'), flow:d=>TW('afterTrading/BFIAMU','date='+d),
+ bfi:d=>TW('fund/BFI82U','type=day&dayDate='+d), t86:d=>TW('fund/T86','date='+d+'&selectType=ALLBUT0999'),
+ margin:d=>TW('marginTrading/MI_MARGN','date='+d+'&selectType=MS'), sbl:d=>TW('marginTrading/TWT93U','date='+d),
+ top20:d=>TW('afterTrading/MI_INDEX20','date='+d), exr:TW('exRight/TWT48U',''),
+ punish:'https://www.twse.com.tw/zh/announcement/punish.html', mops:'https://mops.twse.com.tw/mops/#/web/t05sr01_1',
+ rev:'https://openapi.twse.com.tw/v1/opendata/t187ap05_L',
+ tpex:'https://www.tpex.org.tw/zh-tw/mainboard/trading/info/pricing.html', tpexinst:'https://www.tpex.org.tw/zh-tw/mainboard/trading/major-institutional/detail/day.html',
+ futinst:'https://www.taifex.com.tw/cht/3/futContractsDate', pcr:'https://www.taifex.com.tw/cht/3/pcRatio',
+ txf:'https://www.taifex.com.tw/cht/3/futDailyMarketReport', fx:'https://www.taifex.com.tw/cht/3/dailyFXRate',
+ nq:s=>`https://www.nasdaq.com/market-activity/${s==='TSM'||s==='NVDA'?'stocks':'index'}/${s.toLowerCase()}`,
+ ust:'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve',
+ wti:'https://www.eia.gov/dnav/pet/hist/RWTCD.htm'};
+const src=(n,u)=>link(n,u,'p');
+const table=(head,rows,cl='')=>`<div class="chart tbl ${cl}"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const tr=cells=>`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+const empty=msg=>`<p class="note">${esc(msg)}</p>`;
+const D=M.trade_date||'';
+
+/* --- tiles --- */
+const td=M.taiex_days||[];const tx=td[td.length-1];
+if(tx){T.taiex=['加權指數',fmt(tx.index),`${arrow(tx.chg)}（${pm(tx.chg/(tx.index-tx.chg)*100)}%）`,dr(tx.chg),md(tx.date)+' 收盤','證交所',S.fmt(tx.date),'p'];
+ const pv=td[td.length-2];T.vol=['成交金額',fmt(tx.value/1e8,0)+' 億',pv?`較前日 ${pm((tx.value-pv.value)/1e8,0)} 億`:'',0,md(tx.date)+'，含零股、盤後','證交所',S.fmt(tx.date),'p'];}
+const w=M.twse||{};
+const tsm=(w.top_value||[]).find(r=>r[0]==='2330');
+if(tsm)T.tsmc=['台積電 2330',fmt(tsm[2],0),`${arrow(tsm[3],0)}（${pm(tsm[4])}%）`,dr(tsm[3]),md(w.date)+' 收盤','證交所',S.all(w.date),'p'];
+const ti=M.tpex_index;if(ti)T.otc=['櫃買指數',fmt(ti.index),`${arrow(ti.chg)}（${pm(ti.chg/(ti.index-ti.chg)*100)}%）`,dr(ti.chg),md(ti.date)+' 收盤','櫃買中心',S.tpex,'p'];
+const txf=M.txf;if(txf)T.fut=[`台指期 ${+txf.month.slice(4)} 月`,fmt(txf.close,0),arrow(txf.chg,0),dr(txf.chg),md(txf.date)+' 一般時段','期交所',S.txf,'p'];
+const fx=M.fx&&M.fx.latest,fp=M.fx&&M.fx.prev;
+if(fx){const dU=fp?fx.usdtwd-fp.usdtwd:0;
+ T.twd=['新台幣兌美元',fmt(fx.usdtwd,3),fp?(dU>0?'貶 ':dU<0?'升 ':'')+fmt(Math.abs(dU)*100,1)+' 分':'',0,md(fx.date)+' 參考匯率','期交所',S.fx,'p'];
+ T.jpy=['日圓（1 日圓兌新台幣）',fmt(fx.jpytwd,4),`美元兌日圓 ${fmt(fx.usdjpy)}`,0,md(fx.date)+' 參考匯率','期交所',S.fx,'p'];
+ T.cny=['人民幣兌新台幣',fmt(fx.cnytwd,4),`歐元兌美元 ${fmt(fx.eurusd,4)}`,0,md(fx.date)+' 參考匯率','期交所',S.fx,'p'];}
+const it=M.inst_total;
+if(it){const g=k=>(it.rows.find(r=>r[0].startsWith(k))||[0,0])[1];const tot=g('合計');
+ T.inst=['三大法人合計',(tot<0?'賣超 ':'買超 ')+fmt(Math.abs(tot))+' 億',`外資 ${pm(g('外資及陸資'))}、投信 ${pm(g('投信'))}`,dr(tot),md(it.date)+(it.date!==D?'（當日尚未公布）':''),'證交所',S.bfi(it.date),'p'];}
+const us=M.us||{};
+const usT=(k,key)=>{const q=us[k];if(!q)return;T[key]=[q.name,fmt(q.last),`${arrow(q.chg)}（${q.pct}）`,dr(q.chg),q.realtime?q.time.replace(/^(\w+ \d+), \d+/,'$1')+'（盤前）':q.time.replace(/, \d+$/,'')+' 收盤','Nasdaq',S.nq(k),'p']};
+usT('SOX','sox');usT('COMP','ndx');usT('NDX','ndx100');usT('NVDA','nvda');
+if(us.TSM&&fx&&tsm){const q=us.TSM,prem=(q.last*fx.usdtwd/5/tsm[2]-1)*100;
+ T.adr=['台積電 ADR',fmt(q.last),`${arrow(q.chg)}（${q.pct}）`,dr(q.chg),`${q.realtime?'盤前':'收盤'}，較台股溢價 ${fmt(prem,1)}%`,'Nasdaq',S.nq('TSM'),'p'];}
+const u=M.ust;if(u&&u.rows.length){const r=u.rows[0],p=u.rows[1];T.us10=['美 10 年期公債',fmt(r[4])+'%',p?`較前日 ${pm((r[4]-p[4])*100,0)} 基點`:'',0,r[0].slice(0,5).replace(/^0/,''),'美國財政部',S.ust,'p'];}
+if(M.wti&&M.wti.last)T.oil=['WTI 原油現貨',fmt(M.wti.last)+' 美元','每週更新，略有延遲',0,'EIA，'+M.wti.week_of.replace(/^\d+ /,'')+' 當週','美國能源資訊署',S.wti,'p'];
+
+fill('tiles',['taiex','otc','tsmc','adr','sox','us10'].filter(k=>T[k]));
+fill('tiles-tw',['taiex','otc','tsmc','vol','fut','inst','twd','jpy','cny','adr'].filter(k=>T[k]));
+fill('tiles-us',['spx','dji','ndx','ndx100','sox','nvda','adr','us10','dxy','btc','oil'].filter(k=>T[k]));
+
+/* --- 類股漲跌 --- */
+const ix=(w.indices||[]).filter(r=>/類指數$/.test(r[0])&&!/^(電子工業|化學生技醫療|水泥窯製|塑膠化工|機電)類/.test(r[0])).map(r=>[r[0].replace('類指數','').replace('工業',''),r[3]]).sort((a,b)=>b[1]-a[1]);
+if(ix.length){const mx=Math.max(...ix.map(r=>Math.abs(r[1])));
+ const row=r=>`<div class="frow"><span>${esc(r[0])}</span><span class="bar"><i style="width:${(Math.abs(r[1])/mx*100).toFixed(1)}%;background:var(--${r[1]>=0?'up':'down'})"></i></span><span class="r ${cls(r[1])}">${pm(r[1])}%</span></div>`;
+ setH('secidx',`<div class="frow h"><span>漲幅最大</span><span></span><span class="r">漲跌</span></div>${ix.slice(0,6).map(row).join('')}<div class="frow h" style="margin-top:8px"><span>跌幅最大</span><span></span><span class="r"></span></div>${ix.slice(-6).reverse().map(row).join('')}<p class="small">${src('證交所分類指數',S.ind(w.date))}</p>`);}
+
+/* --- 資金流向 --- */
+const sf=M.sector_flow;
+if(sf){const sec=sf.rows,smx=sec[0][1];
+ const chg=s=>s[2]?Math.round((s[1]/s[2]-1)*100):0;
+ setH('flow',`<div class="frow f4 h"><span>產業</span><span>${md(sf.date)} 成交金額</span><span class="r">億元</span><span class="r">較前日</span></div>`+sec.slice(0,12).map(s=>{const c=chg(s);
+  return `<div class="frow f4"><span>${esc(s[0])}</span><span class="bar"><i style="width:${(s[1]/smx*100).toFixed(1)}%"></i></span><span class="r">${fmt(s[1],1)}</span><span class="r ${cls(c)}">${c>0?'+':''}${c||0}%</span></div>`}).join('')
+ +`<p class="small">成交金額增加較多：${sec.filter(s=>s[2]>=5).sort((a,b)=>chg(b)-chg(a)).slice(0,3).map(s=>`${esc(s[0])} +${chg(s)}%`).join('、')}<br>減少較多：${sec.filter(s=>s[2]>=5).sort((a,b)=>chg(a)-chg(b)).slice(0,3).map(s=>`${esc(s[0])} ${chg(s)}%`).join('、')}（只比較前日 5 億元以上的產業）<br>${src('證交所各類指數成交量值',S.flow(sf.date))}</p>`);}
+
+/* --- 漲跌停 --- */
+const grpInd=list=>{const g={};list.forEach(s=>(g[s[4]]=g[s[4]]||[]).push(s));return Object.entries(g).sort((a,b)=>b[1].length-a[1].length)};
+const chips=l=>`<div class="chips">${l.map(s=>`<span class="chip">${esc(s[1])} ${esc(s[0])}</span>`).join('')}</div>`;
+const limBlock=(title,list,byInd,note)=>`<div class="g"><b>${title}<span>${list.length} 家</span></b>${list.length?(byInd?grpInd(list).map(([n,l])=>`<div style="margin-top:8px"><span class="lbl">${esc(n)}（${l.length}）</span>${chips(l)}</div>`).join(''):chips(list)):`<p class="small" style="margin:4px 0 0">${note||'無'}</p>`}</div>`;
+const tp=M.tpex||{};
+setH('lim',limBlock('上市漲停',w.limit_up||[],true)+limBlock('上市跌停',w.limit_down||[],true)+limBlock('上櫃漲停',tp.limit_up||[],false)+limBlock('上櫃跌停',tp.limit_down||[],false));
+setH('limnote',`上市上漲 ${w.up??'—'} 家、下跌 ${w.down??'—'} 家；上櫃上漲 ${tp.up??'—'} 家、下跌 ${tp.down??'—'} 家。漲跌停依收盤價與漲跌停價計算（普通股），上市家數與證交所公告比對：漲停 ${w.limit_up_n??'—'}、跌停 ${w.limit_down_n??'—'}。${src('證交所收盤行情',S.all(w.date))}、${src('櫃買中心收盤行情',S.tpex)}`);
+
+/* --- 成交金額前 10 --- */
+if(w.top_value)setH('topval',table(['股票','收盤','漲跌','成交（億）'],w.top_value.slice(0,10).map(r=>tr([`${esc(r[1])} <small>${r[0]}</small>`,fmt(r[2],r[2]<100?2:0),`<span class="${cls(r[3])}">${pm(r[4])}%</span>`,fmt(r[5],0)])))+`<p class="small">${src('證交所收盤行情',S.all(w.date))}</p>`);
+
+/* --- 籌碼 --- */
+if(it)setH('inst-tbl',table(['身分別','買賣超（億元）'],it.rows.map(r=>tr([esc(r[0]),`<span class="${cls(r[1])}">${pm(r[1])}</span>`])))+`<p class="small">${md(it.date)} 資料${it.date!==D?'（當日資料證交所約 15:00 後公布）':''}・${src('證交所',S.bfi(it.date))}</p>`);
+const pair=(a,b,unit)=>table(['#','買超',unit,'賣超',unit],a.map((r,i)=>tr([i+1,esc(r[1]),`<span class="up">${fmt(r[2],0)}</span>`,b[i]?esc(b[i][1]):'',b[i]?`<span class="dn">${fmt(Math.abs(b[i][2]),0)}</span>`:''])),'pair');
+const is=M.inst_stocks;
+if(is){setH('fi-tbl',pair(is.foreign_buy,is.foreign_sell,'張')+`<p class="small">${md(is.date)}・${src('證交所三大法人買賣超日報',S.t86(is.date))}</p>`);
+ setH('tr-tbl',pair(is.trust_buy,is.trust_sell,'張')+`<p class="small">${md(is.date)}・${src('證交所三大法人買賣超日報',S.t86(is.date))}</p>`);}
+const pi=M.tpex_inst;
+if(pi)setH('otcfi-tbl',pair(pi.foreign_buy,pi.foreign_sell,'張')+`<p class="small">${md(pi.date)}・${src('櫃買中心三大法人買賣明細',S.tpexinst)}</p>`);
+const fi=M.fut_inst;
+if(fi){const o=fi.rows;
+ setH('fut-tbl',table(['身分別','當日多空淨額（口）','未平倉淨額（口）'],Object.entries(o).map(([k,v])=>tr([esc(k),`<span class="${cls(v.trade_net)}">${pm(v.trade_net,0)}</span>`,`<span class="${cls(v.oi_net)}">${pm(v.oi_net,0)}</span>`])))+`<p class="small">臺股期貨，${md(fi.date)}。未平倉淨額為正代表偏多、為負代表偏空（含避險部位）。${src('期交所三大法人',S.futinst)}</p>`);}
+const pc=M.pcr;
+if(pc)setH('pcr-tbl',table(['日期','成交量 P/C 比','未平倉 P/C 比'],pc.rows.map(r=>tr([r[0].replace(/^0/,''),fmt(r[1])+'%',fmt(r[2])+'%'])))+`<p class="small">臺指選擇權賣權÷買權。比值越高代表買賣權（避險或看空）比重越高。${src('期交所 Put/Call 比',S.pcr)}</p>`);
+const mg=M.margin;
+if(mg)setH('mg-tbl',table(['項目','餘額','增減'],[tr(['融資（張）',fmt(mg.margin_lots[0],0),`<span class="${cls(mg.margin_lots[1])}">${pm(mg.margin_lots[1],0)}</span>`]),tr(['融資金額（億）',fmt(mg.margin_amt[0]),`<span class="${cls(mg.margin_amt[1])}">${pm(mg.margin_amt[1])}</span>`]),tr(['融券（張）',fmt(mg.short_lots[0],0),`<span class="${cls(mg.short_lots[1])}">${pm(mg.short_lots[1],0)}</span>`])])+`<p class="small">${md(mg.date)} 上市${mg.date!==D?'（當日資料證交所約 21:00 後公布）':''}・${src('證交所信用交易統計',S.margin(mg.date))}</p>`);
+const sb=M.sbl;
+if(sb)setH('sbl-tbl',table(['股票','借券賣出（張）','借券賣出餘額（張）'],sb.top_sold.map(r=>tr([`${esc(r[1])} <small>${r[0]}</small>`,fmt(r[2],0),fmt(r[3],0)])))+`<p class="small">${md(sb.date)}・${src('證交所信用額度總量管制餘額表',S.sbl(sb.date))}</p>`);
+if(M.top_volume)setH('vol-tbl',table(['證券','成交（張）','收盤','漲跌'],M.top_volume.slice(0,10).map(r=>tr([esc(r[1])+` <small>${r[0]}</small>`,fmt(r[2],0),fmt(r[3]),`<span class="${cls(r[4])}">${pm(r[4])}</span>`])))+`<p class="small">${src('證交所成交量前二十名',S.top20(D))}</p>`);
+
+/* --- 公司動態 --- */
+const mo=M.mops||[];
+if(mo.length){const tagOf=s=>/澄清|說明.*報導|媒體報導/.test(s)?'<span class="tag x">澄清報導</span> ':/法人說明會|法說/.test(s)?'<span class="tag d">法說會</span> ':/庫藏股/.test(s)?'<span class="tag d">庫藏股</span> ':/自結|損益|營收/.test(s)?'<span class="tag d">財報</span> ':'';
+ const li=r=>`<li><b>${esc(r[1])} ${r[0]}</b>　${tagOf(r[3])}${esc(r[3])}</li>`;
+ setH('mops-list',`<div class="srcbox"><ul>${mo.slice(0,12).map(li).join('')}</ul>${mo.length>12?`<details class="more"><summary>再看 ${mo.length-12} 則</summary><ul>${mo.slice(12).map(li).join('')}</ul></details>`:''}<p class="small">上市公司，${md(D)} 與前一日。已略過子公司取得資產等例行公告。${src('公開資訊觀測站重大訊息',S.mops)}</p></div>`);}
+const pu=M.punish||[];
+setH('punish-tbl',pu.length?table(['股票','處置期間','措施'],pu.map(r=>tr([`${esc(r[1])} <small>${r[0]}</small>`,esc(r[2].replace(/115\//g,'')),esc(r[3])])))+`<p class="small">${src('證交所處置有價證券',S.punish)}</p>`:empty('今日無處置股票。'));
+const ex=(M.exright||[]).sort((a,b)=>a[0]<b[0]?-1:1);
+setH('exr-tbl',ex.length?table(['日期','股票','類別','現金股利'],ex.map(r=>tr([md(r[0]),`${esc(r[2])} <small>${r[1]}</small>`,esc(r[3]),/^\d/.test(r[4])?fmt(+r[4],2)+' 元':'<small>待公告</small>'])))+`<p class="small">未來 7 天。${src('證交所除權除息預告表',S.exr)}</p>`:empty('未來 7 天沒有除權息。'));
+const rv=M.revenue;
+if(rv){const rt=l=>table(['公司','月營收（億）','年增','月增'],l.map(r=>tr([`${esc(r[1])} <small>${r[0]}</small>`,fmt(r[3],1),`<span class="${cls(r[4])}">${pm(r[4],1)}%</span>`,`<span class="${cls(r[5])}">${pm(r[5],1)}%</span>`])));
+ setH('rev-tbl',`<div class="sub">年增率最高（月營收 30 億以上）</div>${rt(rv.top_yoy)}<div class="sub">年增率最低</div>${rt(rv.low_yoy)}<p class="small">${rv.month.replace('-',' 年 ')} 月營收，上市公司 ${rv.count} 家。每月 10 日前公布，公布後自動更新。${src('證交所開放資料（公開資訊觀測站彙整）',S.rev)}</p>`);}
+
+/* --- 美債殖利率曲線 --- */
+if(u&&u.rows.length)setH('ust-tbl',table(['日期','3 個月','2 年','5 年','10 年','30 年'],u.rows.slice(0,4).map(r=>tr([r[0].slice(0,5).replace(/^0/,''),...r.slice(1).map(v=>fmt(v)+'%')])))+`<p class="small">日期為美東時間。${src('美國財政部',S.ust)}</p>`);
+
+/* --- 加權指數近五日 --- */
+const days=td.slice(-5).map(x=>[md(x.date),x.chg]);
+
+
+const mx=Math.max(...days.map(d=>Math.abs(d[1])));
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById('bars').innerHTML=days.map((d,i)=>{const w=(Math.abs(d[1])/mx*100).toFixed(1),neg=d[1]<0;
+ return `<div class="brow${i===days.length-1?' today':''}"><span>${d[0]}</span><span class="neg">${neg?`<i style="width:${w}%"></i>`:''}</span><span class="pos">${neg?'':`<i style="width:${w}%"></i>`}</span><span class="v ${neg?'dn':'up'}">${neg?'':'+'}${f(d[1])}</span></div>`}).join('');
+
+/* cards: {t,one,body[],why,src:[[n,u,k]],meta:[]} */
+const card=(c,cat)=>`<details class="card" style="--cat:var(${cat})"><summary><span class="ti">${esc(c.t)}</span><span class="chev">▼</span><span class="one">${esc(c.one)}</span>${c.meta?`<span class="meta">${c.meta.map(m=>`<span class="tag d">${esc(m)}</span>`).join('')}</span>`:''}</summary><div class="body">${c.body.map(p=>`<p>${esc(p)}</p>`).join('')}${c.why?`<div class="why"><b>為什麼重要</b>${esc(c.why)}</div>`:''}<div class="srcs">來源：${c.src.map(s=>link(...s)).join('')}</div></div></details>`;
+const put=(id,list,cat)=>document.getElementById(id).innerHTML=(list&&list.length)?list.map(c=>card(c,cat)).join(''):'<p class="note">今日未找到足夠資料。</p>';
+const NC=N.cards||{};
+put('c-tw',NC.tw,'--c-tw');put('c-asia',NC.asia,'--c-tw');put('c-us',NC.us,'--c-us');put('c-world',NC.world,'--c-world');put('c-inst',NC.inst,'--c-inst');
+/* calendar */
+const cal=N.calendar||[];
+document.getElementById('cal').innerHTML=cal.map(c=>`<div class="ev"><div class="d">${esc(c[0])}<small>${esc(c[1])}</small></div><div class="e">${esc(c[2])}${c[3]?`<small>${esc(c[3])}</small>`:''}</div></div>`).join('');
+
+/* all sources */
+const seen=new Set(),grp={p:[],w:[],m:[],x:[]};
+all.forEach(([n,u,k])=>{if(seen.has(u))return;seen.add(u);(grp[k]||grp.m).push(`<li><a href="${esc(u)}">${esc(n)}</a></li>`)});
+document.getElementById('allsrc').innerHTML=[['p','一手來源'],['w','通訊社'],['m','媒體報導'],['x','待確認']].filter(([k])=>grp[k].length).map(([k,n])=>`<p style="margin:10px 0 0"><b>${n}</b></p><ul>${grp[k].join('')}</ul>`).join('');
 }
 </script>
 </body>
