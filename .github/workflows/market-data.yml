@@ -1,0 +1,47 @@
+name: 更新市場數據
+
+# 只更新 data/market.js（官方市場數據），不動 AI 寫的新聞。
+# 首頁打開時會讀這個檔，比網頁內嵌的數據新就採用。
+# 時間為 UTC；台灣時間 = UTC+8。GitHub 排程常會延後 5～15 分鐘。
+on:
+  schedule:
+    - cron: '35 6 * * 1-5'   # 台灣 14:35：台股收盤行情
+    - cron: '25 7 * * 1-5'   # 台灣 15:25：三大法人
+    - cron: '45 8 * * 1-5'   # 台灣 16:45：法人、匯率補齊
+    - cron: '45 13 * * 1-5'  # 台灣 21:45：融資融券
+    - cron: '30 22 * * 1-5'  # 台灣隔天 06:30：前一晚美股收盤
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/market-data.yml', 'tools/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 抓取官方市場數據
+        run: python tools/fetch_market.py
+      - name: 更新 data/market.js
+        run: |
+          cp tools/out/market.js data/market.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.js
+          if git diff --cached --quiet; then echo "沒有變更"; exit 0; fi
+          git commit -m "更新市場數據 $(date '+%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push origin main
