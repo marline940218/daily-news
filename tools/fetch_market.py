@@ -25,9 +25,11 @@ os.makedirs(CACHE, exist_ok=True)
 ERR = []
 
 
-def get(url, data=None, enc="utf-8", tries=2):
+def get(url, data=None, enc="utf-8", tries=2, plain=False):
     """用系統內建的 curl 下載（正常驗證憑證）。"""
     cmd = ["curl", "-s", "-L", "--fail", "-m", "25", "-A", UA["User-Agent"], "-H", "Accept: " + UA["Accept"], url]
+    if plain:  # 用 curl 自己的身分（FRED 會擋偽裝成瀏覽器的請求）
+        cmd = ["curl", "-s", "-L", "--fail", "-m", "25", url]
     if data:
         cmd[1:1] = ["--data", urllib.parse.urlencode(data)]
     for i in range(tries):
@@ -463,6 +465,80 @@ def wti():
     return {"week_of": wk.strip(), "last": vals[-1] if vals else None, "values": vals}
 
 
+# ---------------------------------------------------------------- 全球指數、匯率（允許程式下載的官方／公開來源）
+FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}&cosd={}"
+
+
+def fred(sid, name, unit=""):
+    """聖路易聯邦準備銀行 FRED 公開 CSV（不需金鑰）。回傳最新一筆與前一筆。"""
+    start = (date.today() - timedelta(days=20)).isoformat()
+    try:
+        rows = list(csv.reader(io.StringIO(get(FRED_URL.format(sid, start), plain=True))))[1:]
+        vals = [(r[0], num(r[1])) for r in rows if len(r) > 1 and num(r[1]) is not None]
+        (d0, v0), (d1, v1) = vals[-2], vals[-1]
+        return {"name": name, "last": v1, "chg": round(v1 - v0, 4), "pct": round((v1 / v0 - 1) * 100, 2), "date": d1,
+                "unit": unit, "src": "FRED（聖路易聯準銀行）", "url": f"https://fred.stlouisfed.org/series/{sid}"}
+    except Exception as e:  # noqa
+        ERR.append(f"FRED {sid}: {type(e).__name__} {e}"[:120])
+        return None
+
+
+def ecb_fx():
+    """歐洲央行每日參考匯率（近 90 日），換算成對美元匯率，並依 ICE 公式計算美元指數近似值。"""
+    try:
+        x = get("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml")
+        days = re.findall(r"<Cube time=['\"]([\d-]+)['\"]>(.*?)</Cube>\s*(?=<Cube time|</Cube>)", x, re.S)
+        tab = [(d, {c: float(r) for c, r in re.findall(r"currency=['\"](\w+)['\"] rate=['\"]([\d.]+)['\"]", body)}) for d, body in days[:2]]
+    except Exception as e:  # noqa
+        ERR.append(f"ECB 匯率: {type(e).__name__} {e}"[:120])
+        return {}
+    if len(tab) < 2:
+        ERR.append("ECB 匯率: 資料不足")
+        return {}
+    (d1, a), (_, b) = tab  # a = 最新，b = 前一日
+
+    def usd(r, c):  # 1 美元 = ? 外幣
+        return r[c] / r["USD"]
+
+    def dxy(r):
+        e = r["USD"]
+        return (50.14348112 * e ** -0.576 * usd(r, "JPY") ** 0.136 * (e / r["GBP"]) ** -0.119 * usd(r, "CAD") ** 0.091
+                * usd(r, "SEK") ** 0.042 * usd(r, "CHF") ** 0.036)
+    url = "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+    out = {}
+
+    def put(k, name, v1, v0, dec):
+        out[k] = {"name": name, "last": round(v1, dec), "chg": round(v1 - v0, dec), "pct": round((v1 / v0 - 1) * 100, 2),
+                  "date": d1, "unit": "", "src": "歐洲央行參考匯率", "url": url, "dec": dec}
+    put("dxy", "美元指數（近似值）", dxy(a), dxy(b), 2)
+    put("eurusd", "歐元兌美元", a["USD"], b["USD"], 4)
+    put("usdjpy", "美元兌日圓", usd(a, "JPY"), usd(b, "JPY"), 2)
+    put("usdcny", "美元兌人民幣", usd(a, "CNY"), usd(b, "CNY"), 4)
+    put("usdkrw", "美元兌韓元", usd(a, "KRW"), usd(b, "KRW"), 1)
+    out["dxy"]["note"] = "依 ICE 公式計算"
+    return out
+
+
+def coingecko_btc():
+    try:
+        d = getj("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
+                 "&include_24hr_change=true&include_last_updated_at=true")["bitcoin"]
+        v, pct = d["usd"], d["usd_24h_change"]
+        return {"name": "比特幣", "last": v, "chg": round(v - v / (1 + pct / 100), 2), "pct": round(pct, 2),
+                "date": datetime.fromtimestamp(d["last_updated_at"]).strftime("%Y-%m-%d %H:%M"), "unit": "美元",
+                "src": "CoinGecko", "url": "https://www.coingecko.com/en/coins/bitcoin", "note": "24 小時漲跌", "dec": 0}
+    except Exception as e:  # noqa
+        ERR.append(f"CoinGecko BTC: {type(e).__name__} {e}"[:120])
+        return None
+
+
+def world():
+    w = {"spx": fred("SP500", "標普 500"), "dji": fred("DJIA", "道瓊工業"), "comp": fred("NASDAQCOM", "那斯達克綜合"),
+         "vix": fred("VIXCLS", "VIX 恐慌指數"), "n225": fred("NIKKEI225", "日經 225"), "btc": coingecko_btc()}
+    w.update(ecb_fx())
+    return {k: v for k, v in w.items() if v}
+
+
 # ---------------------------------------------------------------- main
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
@@ -495,6 +571,7 @@ def main():
     M["us"] = nasdaq()
     M["ust"] = treasury(d)
     M["wti"] = wti()
+    M["world"] = world()
     M["errors"] = ERR
     js = json.dumps(M, ensure_ascii=False)
     open(os.path.join(OUT, f"market-{last}.json"), "w", encoding="utf-8").write(js)
@@ -525,6 +602,8 @@ def summary(M):
         L.append(f"USD/TWD {fx['usdtwd']}、USD/JPY {fx['usdjpy']}、JPY/TWD {fx['jpytwd']}（{fx['date']}）")
     for k, v in (M.get("us") or {}).items():
         L.append(f"{v['name']} {v['last']:,} {v['chg']:+} ({v['pct']}) {v['time']}")
+    for k, v in (M.get("world") or {}).items():
+        L.append(f"{v['name']} {v['last']:,} {v['chg']:+} ({v['pct']:+}%) {v['date']} {v['src']}")
     if M.get("errors"):
         L.append("未取得：" + "；".join(M["errors"]))
     return "\n".join(L) + "\n"
