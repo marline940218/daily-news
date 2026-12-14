@@ -600,7 +600,7 @@ window.LIVE=true;
 /* 即時行情：讀使用者發布的 Google 試算表（GOOGLEFINANCE 公式，延遲約 20 分鐘）。網址留空就不顯示。 */
 (function(){
  var URL_CSV='https://docs.google.com/spreadsheets/d/1010p7fkiyMYKCxncX_1p_obHyX_64NGmUkuJev380I8/gviz/tq?tqx=out:csv&headers=1';
- if(!URL_CSV||URL_CSV.indexOf('@@')>=0){var e=document.getElementById('liveq-note');if(e)e.textContent='（存檔頁不顯示即時行情）';return;}
+ if(!URL_CSV||URL_CSV.indexOf('@@')>=0){var e=document.getElementById('liveq-note');if(e)e.innerHTML='這是 '+document.title.replace(/^\D+/,'').replace(/[<>&"]/g,'')+' 的存檔頁，不顯示即時行情。<a href="../">前往最新首頁 →</a>';return;}
  function parse(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];
   if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
   else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
