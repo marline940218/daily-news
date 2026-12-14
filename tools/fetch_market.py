@@ -326,6 +326,60 @@ def us_earn(d):
     return uniq
 
 
+@safe("us_movers")
+def us_movers():
+    """Nasdaq 官方排行：成交金額前 10、那斯達克 100 漲跌幅前 5。"""
+    d = getj("https://api.nasdaq.com/api/marketmovers?assetclass=stocks&exchangestatus=currentMarket&limit=100")["data"]["STOCKS"]
+    def rows(k):
+        return d[k]["table"]["rows"]
+    def pct(x):
+        return num(str(x.get("change", "")).replace("%", ""))
+    def item(x):
+        nm = re.split(r",? (?:Inc\b|Corporation\b|Corp\b|Common Stock|Class [A-C]\b|Ordinary Shares|American Depositary|N\.V\.|plc\b|Ltd\b|Holdings\b)", x["name"])[0]
+        return [x["symbol"], nm[:30],
+                num(str(x["lastSalePrice"]).replace("$", "")), num(x["lastSaleChange"]), pct(x)]
+    ndx = [item(x) for x in rows("Nasdaq100Movers") if pct(x) is not None]
+    return {"asof": d["Nasdaq100Movers"].get("dataAsOf", ""),
+            "dollar": [item(x) for x in rows("MostActiveByDollarVolume")][:10],
+            "ndx_up": sorted(ndx, key=lambda r: -r[4])[:5], "ndx_dn": sorted(ndx, key=lambda r: r[4])[:5]}
+
+
+@safe("us_pcr")
+def us_pcr(d):
+    """Cboe 每日 Put/Call 比（近 5 個交易日，美東日期）。"""
+    out, day = [], datetime.strptime(d, "%Y%m%d").date() + timedelta(days=1)
+    for _ in range(12):
+        if len(out) >= 5:
+            break
+        day -= timedelta(days=1)
+        if day.weekday() >= 5:
+            continue
+        try:
+            j = getj(f"https://cdn.cboe.com/data/us/options/market_statistics/daily/{day:%Y-%m-%d}_daily_options", tries=1)
+        except Exception:  # noqa  假日沒有檔案
+            continue
+        r = {x["name"]: num(x["value"]) for x in j.get("ratios", [])}
+        out.append([day.strftime("%Y%m%d"), r.get("TOTAL PUT/CALL RATIO"), r.get("EQUITY PUT/CALL RATIO"), r.get("INDEX PUT/CALL RATIO")])
+    return out
+
+
+@safe("cot")
+def cot():
+    """CFTC 期貨交易人持倉報告（金融期貨）：S&P 500 合併部位，近 2 週。"""
+    q = ("https://publicreporting.cftc.gov/resource/gpe5-46if.json?$where=contract_market_name%20like%20"
+         "'%25S%26P%20500%20Consolidated%25'&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=1")
+    x = getj(q)[0]
+    n = lambda k: int(num(x.get(k)) or 0)
+    grp = [("資產管理機構", "asset_mgr_positions", "asset_mgr"), ("槓桿基金（避險基金等）", "lev_money_positions", "lev_money"),
+           ("交易商（券商、銀行）", "dealer_positions", "dealer")]
+    rows = []
+    for name, pos, chg in grp:
+        lo, sh = n(pos + "_long" + ("_all" if chg == "dealer" else "")), n(pos + "_short" + ("_all" if chg == "dealer" else ""))
+        dl, ds = n(f"change_in_{chg}_long" + ("_all" if chg == "dealer" else "")), n(f"change_in_{chg}_short" + ("_all" if chg == "dealer" else ""))
+        rows.append([name, lo - sh, dl - ds])
+    return {"date": x["report_date_as_yyyy_mm_dd"][:10].replace("-", ""), "oi": n("open_interest_all"), "rows": rows}
+
+
 @safe("revenue")
 def revenue():
     data = getj("https://openapi.twse.com.tw/v1/opendata/t187ap05_L")
@@ -617,6 +671,10 @@ def main():
     M["fx"] = taifex_fx(d)
     M["txf"] = taifex_quotes(last)
     M["us"] = nasdaq()
+    M["us_movers"] = us_movers()
+    M["us_pcr"] = us_pcr(d)
+    M["cot"] = cot()
+    M["ffr"] = fred("DFF", "聯邦基金有效利率", "%")
     M["ust"] = treasury(d)
     M["wti"] = wti()
     M["world"] = world()
@@ -655,6 +713,15 @@ def summary(M):
     c = M.get("confs") or []
     if c:
         L.append(f"法說會（14 天內 {len(c)} 場）：" + "、".join(f"{r[0][4:6]}/{r[0][6:]} {r[3]}" for r in c[:15]))
+    f2 = M.get("ffr")
+    if f2:
+        L.append(f"聯邦基金有效利率 {f2['last']}% {f2['chg']:+}（{f2['date']}）")
+    pc = M.get("us_pcr") or []
+    if pc:
+        L.append(f"Cboe 全市場 Put/Call {pc[0][1]}、個股 {pc[0][2]}（{pc[0][0]}）")
+    ct = M.get("cot")
+    if ct:
+        L.append(f"CFTC S&P 500 期貨淨部位（{ct['date']}）：" + "、".join(f"{r[0]} {r[1]:+,}（週變動 {r[2]:+,}）" for r in ct["rows"]))
     e = M.get("us_earn") or []
     if e:
         L.append("美股財報（7 天內，市值≥300億美元）：" + "、".join(f"{r[0][4:6]}/{r[0][6:]} {r[1]}{r[3]}" for r in e[:15]))
