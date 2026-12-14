@@ -497,7 +497,7 @@ window.LIVE=true;
   var latest='';
   document.getElementById('liveq').innerHTML=rows.map(function(r){var p=n(r[3]),c=n(r[4]),pc=n(r[5]);if(r[6]&&r[6]>latest)latest=r[6];
    var cl=c>0?'up':c<0?'dn':'';
-   var chg=c===null?'<small>—</small>':'<span class="'+cl+'">'+(c>0?'▲':c<0?'▼':'')+fm(Math.abs(c))+(pc!==null?'（'+(pc>0?'+':'')+pc.toFixed(2)+'%）':'')+'</span>';
+   var chg=c===null?'<small>—</small>':'<span class="'+cl+'">'+(c>0?'▲':c<0?'▼':'')+Math.abs(c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:Math.abs(c)<1?4:2})+(pc!==null?'（'+(pc>0?'+':'')+pc.toFixed(2)+'%）':'')+'</span>';
    return '<tr><td>'+esc(r[1])+'</td><td>'+fm(p)+'</td><td>'+chg+'</td></tr>'}).join('');
   document.getElementById('liveq-note').innerHTML='Google 財經報價，延遲約 20 分鐘，屬二手資料；收盤與籌碼請以下方證交所等官方數據為準。'+(latest?'最近成交時間 '+esc(latest)+'。':'')+' 每次打開網頁自動更新。';
   document.getElementById('liveq-wrap').hidden=false;
