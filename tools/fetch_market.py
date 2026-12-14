@@ -380,6 +380,139 @@ def cot():
     return {"date": x["report_date_as_yyyy_mm_dd"][:10].replace("-", ""), "oi": n("open_interest_all"), "rows": rows}
 
 
+BIG = ["2330", "2317", "2454", "2308", "2382", "2881", "2882", "2891", "3711", "2412", "2303", "2357", "3231", "2345", "6669"]
+
+
+def prev_market():
+    """讀上一次產生的數據（GitHub Actions 用 data/market.js，本機用 out/market.js），用來算週變化。"""
+    for p in (os.path.join(HERE, "..", "data", "market.js"), os.path.join(OUT, "market.js")):
+        try:
+            t = open(p, encoding="utf-8").read()
+            return json.loads(t[t.index("{"):t.rstrip().rstrip(";").rindex("}") + 1])
+        except Exception:  # noqa
+            continue
+    return {}
+
+
+@safe("daytrade")
+def daytrade(days, last):
+    """證交所當日沖銷交易統計（近 5 個交易日）。"""
+    out = []
+    for q in [x["date"] for x in days if x["date"] <= last][-5:]:
+        j = getj(f"https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?response=json&date={q}&selectType=All")
+        r = (j.get("tables") or [{}])[0].get("data") or []
+        if r:
+            r = r[0]
+            out.append([q, num(r[1]), round((num(r[2]) or 0) / 1e8), num(r[3])])
+        time.sleep(0.6)
+    return out
+
+
+@safe("qfii")
+def qfii(days, last):
+    """證交所外資及陸資持股統計：大型股外資持股比率變化。"""
+    def load(q):
+        j = twse("fund/MI_QFIIS", date=q, selectType="ALLBUT0999")
+        return {r[0].strip(): (r[1].strip(), num(r[3]) or 0, num(r[7])) for r in j.get("data", [])}
+    ds = [x["date"] for x in days if x["date"] <= last][::-1][:4]
+    got = []
+    for q in ds:  # 當天資料約傍晚才公布，沒有就往前找
+        t = load(q)
+        if t:
+            got.append((q, t))
+        if len(got) == 2:
+            break
+        time.sleep(0.5)
+    (last, a), (prev, b) = got[0], got[1]
+    rows = []
+    for c, (n, issued, ratio) in a.items():
+        if c in b and ratio is not None and b[c][2] is not None and len(c) == 4:
+            rows.append([c, n, ratio, round(ratio - b[c][2], 2), issued])
+    big = [r[:4] for r in rows if r[0] in BIG]
+    rows = [r[:4] for r in rows if r[4] >= 1e9]
+    big.sort(key=lambda r: BIG.index(r[0]))
+    return {"date": last, "prev": prev, "up": sorted(rows, key=lambda r: -r[3])[:10],
+            "down": sorted(rows, key=lambda r: r[3])[:10], "big": big}
+
+
+@safe("tdcc")
+def tdcc(old):
+    """集保結算所股權分散表（每週）：千張大戶與 50 張以下散戶持股比例。"""
+    t = get("https://opendata.tdcc.com.tw/getOD.ashx?id=1-5", enc="utf-8-sig")
+    agg, day = {}, ""
+    for line in t.splitlines()[1:]:
+        f = [x.strip() for x in line.split(",")]
+        if len(f) < 6 or f[1] not in BIG:
+            continue
+        day = f[0]
+        g, pct = int(f[2]), num(f[5]) or 0
+        a = agg.setdefault(f[1], [0.0, 0.0])
+        if g == 15:
+            a[0] += pct
+        elif 1 <= g <= 8:
+            a[1] += pct
+    prev = {}
+    po = (old or {}).get("tdcc") or {}
+    if po.get("date") and po["date"] != day:
+        prev = {r[0]: r for r in po.get("rows", [])}
+    elif po.get("prev_rows"):
+        prev = {r[0]: r for r in po["prev_rows"]}
+    rows = [[c, round(agg[c][0], 2), round(agg[c][1], 2)] for c in BIG if c in agg]
+    return {"date": day, "rows": rows, "prev_date": (po.get("date") if po.get("date") != day else po.get("prev_date")) or "",
+            "prev_rows": list(prev.values())}
+
+
+def fred_series(sid, months=30):
+    start = (date.today() - timedelta(days=31 * months)).isoformat()
+    rows = list(csv.reader(io.StringIO(get(FRED_URL.format(sid, start), plain=True))))[1:]
+    return [(r[0], num(r[1])) for r in rows if len(r) > 1 and num(r[1]) is not None]
+
+
+@safe("macro")
+def macro():
+    """美國總經數據（FRED，原始來源為 BLS、BEA、普查局、聯準會）。"""
+    out = []
+    def add(name, sid, kind, unit, src):
+        try:
+            v = fred_series(sid)
+            if kind == "yoy":
+                ser = [(v[i][0], round((v[i][1] / v[i - 12][1] - 1) * 100, 1)) for i in range(12, len(v))]
+            elif kind == "mom":
+                ser = [(v[i][0], round((v[i][1] / v[i - 1][1] - 1) * 100, 1)) for i in range(1, len(v))]
+            elif kind == "diff":
+                ser = [(v[i][0], round(v[i][1] - v[i - 1][1])) for i in range(1, len(v))]
+            else:
+                ser = v
+            (d0, x0), (d1, x1) = ser[-2], ser[-1]
+            out.append([name, x1, x0, d1, unit, src, f"https://fred.stlouisfed.org/series/{sid}"])
+        except Exception as e:  # noqa
+            ERR.append(f"macro {sid}: {type(e).__name__}"[:80])
+    add("CPI 年增率", "CPIAUCSL", "yoy", "%", "BLS")
+    add("核心 CPI 年增率", "CPILFESL", "yoy", "%", "BLS")
+    add("核心 PCE 年增率", "PCEPILFE", "yoy", "%", "BEA")
+    add("非農就業新增", "PAYEMS", "diff", "千人", "BLS")
+    add("失業率", "UNRATE", "lvl", "%", "BLS")
+    add("實質 GDP（季增年率）", "A191RL1Q225SBEA", "lvl", "%", "BEA")
+    add("零售銷售月增率", "RSAFS", "mom", "%", "普查局")
+    add("工業生產年增率", "INDPRO", "yoy", "%", "聯準會")
+    return out
+
+
+@safe("risk")
+def risk():
+    """信用與殖利率曲線：高收益債利差、10 年減 2 年公債利差（近 1 個月）。"""
+    res = {}
+    for k, sid, name in [("hy", "BAMLH0A0HYM2", "高收益債利差"), ("curve", "T10Y2Y", "10 年減 2 年公債利差")]:
+        v = fred_series(sid, 2)[-23:]
+        res[k] = {"name": name, "series": v, "url": f"https://fred.stlouisfed.org/series/{sid}"}
+    return res
+
+
+@safe("spx_month")
+def spx_month():
+    return fred_series("SP500", 2)[-23:]
+
+
 @safe("revenue")
 def revenue():
     data = getj("https://openapi.twse.com.tw/v1/opendata/t187ap05_L")
@@ -649,6 +782,7 @@ def main():
     prev = max([x for x in tdays if x < last], default=last)
     M = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M"), "trade_date": last, "prev_date": prev}
     M["taiex_days"] = [x for x in days if x["date"] <= last][-6:]
+    M["taiex_month"] = [[x["date"], x["index"]] for x in days if x["date"] <= last][-23:]
     M["twse"] = twse_market(last)
     M["sector_flow"] = sector_flow(last, prev)
     M["inst_total"] = with_fallback(days, last, inst_total)
@@ -661,6 +795,10 @@ def main():
     M["mops"] = mops(last)
     M["revenue"] = revenue()
     M["exright"] = exright(last)
+    old = prev_market()
+    M["daytrade"] = daytrade(days, last)
+    M["qfii"] = qfii(days, last)
+    M["tdcc"] = tdcc(old)
     M["confs"] = confs(last)
     M["us_earn"] = us_earn(last)
     M["tpex_index"] = tpex_index(last)
@@ -675,6 +813,9 @@ def main():
     M["us_pcr"] = us_pcr(d)
     M["cot"] = cot()
     M["ffr"] = fred("DFF", "聯邦基金有效利率", "%")
+    M["macro"] = macro()
+    M["risk"] = risk()
+    M["spx_month"] = spx_month()
     M["ust"] = treasury(d)
     M["wti"] = wti()
     M["world"] = world()
@@ -722,6 +863,11 @@ def summary(M):
     ct = M.get("cot")
     if ct:
         L.append(f"CFTC S&P 500 期貨淨部位（{ct['date']}）：" + "、".join(f"{r[0]} {r[1]:+,}（週變動 {r[2]:+,}）" for r in ct["rows"]))
+    dt = M.get("daytrade") or []
+    if dt:
+        L.append(f"當沖占成交股數 {dt[-1][1]}%、占買進金額 {dt[-1][3]}%（{dt[-1][0]}）")
+    for r in (M.get("macro") or []):
+        L.append(f"{r[0]} {r[1]}{r[4]}（前期 {r[2]}{r[4]}，{r[3][:7]}，{r[5]}）")
     e = M.get("us_earn") or []
     if e:
         L.append("美股財報（7 天內，市值≥300億美元）：" + "、".join(f"{r[0][4:6]}/{r[0][6:]} {r[1]}{r[3]}" for r in e[:15]))
