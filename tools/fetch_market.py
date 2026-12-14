@@ -275,9 +275,55 @@ def mops(d):
     out = []
     for x in getj("https://openapi.twse.com.tw/v1/opendata/t187ap04_L"):
         subj = (x.get("主旨 ") or x.get("主旨") or "").strip()
-        if x.get("發言日期") in want and not re.search(r"代子公司|取得.*使用權資產|處分.*有價證券|公司債.*付息|董事會召開日期", subj):
+        if (x.get("發言日期") or "") >= min(want) and not re.search(r"代子公司|取得.*使用權資產|處分.*有價證券|公司債.*付息|董事會召開日期", subj):
             out.append([x["公司代號"], x["公司名稱"], x["發言日期"], subj[:80]])
     return out[:40]
+
+
+@safe("confs")
+def confs(d):
+    """公開資訊觀測站：上市櫃公司法人說明會（今天起 14 天內）。"""
+    t0 = date.today()
+    t1 = t0 + timedelta(days=14)
+    months = sorted({(t0.year, t0.month), (t1.year, t1.month)})
+    out = []
+    for typ, mk in [("sii", "上市"), ("otc", "上櫃")]:
+        for y, m in months:
+            html = get("https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1",
+                       data={"encodeURIComponent": 1, "step": 1, "firstin": 1, "off": 1, "TYPEK": typ,
+                             "year": y - 1911, "month": f"{m:02d}", "co_id": ""})
+            for tr in re.findall(r"<tr class='(?:even|odd)' data-type='body'\s*>(.*?)</tr>", html, re.S):
+                td = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x)).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+                if len(td) < 6 or not re.match(r"\d{3}/\d\d/\d\d", td[2]):
+                    continue
+                ry, rm, rd = td[2][:9].split("/")
+                day = date(int(ry) + 1911, int(rm), int(rd))
+                if t0 <= day <= t1:
+                    out.append([day.strftime("%Y%m%d"), td[3][:5], td[0], td[1], mk, td[5][:60]])
+    out = sorted({tuple(r) for r in out})
+    return [list(r) for r in out]
+
+
+@safe("us_earn")
+def us_earn(d):
+    """Nasdaq 財報行事曆：未來 7 天、市值 300 億美元以上的美股（美東日期）。"""
+    out = []
+    for i in range(0, 8):
+        day = date.today() + timedelta(days=i)
+        if day.weekday() >= 5:
+            continue
+        rows = (getj(f"https://api.nasdaq.com/api/calendar/earnings?date={day:%Y-%m-%d}").get("data") or {}).get("rows") or []
+        for r in rows:
+            cap = num((r.get("marketCap") or "").replace("$", "")) or 0
+            if cap >= 3e10:
+                tm = {"time-pre-market": "盤前", "time-after-hours": "盤後"}.get(r.get("time"), "未定")
+                out.append([day.strftime("%Y%m%d"), r.get("symbol", ""), r.get("name", "")[:40], tm,
+                            round(cap / 1e9), r.get("fiscalQuarterEnding", ""), r.get("epsForecast", "")])
+    seen, uniq = set(), []
+    for r in sorted(out, key=lambda r: (r[0], -r[4], len(r[1]))):
+        if (r[0], r[2]) not in seen:  # 同公司不同股別只留一筆
+            seen.add((r[0], r[2])); uniq.append(r)
+    return uniq
 
 
 @safe("revenue")
@@ -561,6 +607,8 @@ def main():
     M["mops"] = mops(last)
     M["revenue"] = revenue()
     M["exright"] = exright(last)
+    M["confs"] = confs(last)
+    M["us_earn"] = us_earn(last)
     M["tpex_index"] = tpex_index(last)
     M["tpex"] = tpex_market(last)
     M["tpex_inst"] = with_fallback(days, last, tpex_inst)
@@ -604,6 +652,12 @@ def summary(M):
         L.append(f"{v['name']} {v['last']:,} {v['chg']:+} ({v['pct']}) {v['time']}")
     for k, v in (M.get("world") or {}).items():
         L.append(f"{v['name']} {v['last']:,} {v['chg']:+} ({v['pct']:+}%) {v['date']} {v['src']}")
+    c = M.get("confs") or []
+    if c:
+        L.append(f"法說會（14 天內 {len(c)} 場）：" + "、".join(f"{r[0][4:6]}/{r[0][6:]} {r[3]}" for r in c[:15]))
+    e = M.get("us_earn") or []
+    if e:
+        L.append("美股財報（7 天內，市值≥300億美元）：" + "、".join(f"{r[0][4:6]}/{r[0][6:]} {r[1]}{r[3]}" for r in e[:15]))
     if M.get("errors"):
         L.append("未取得：" + "；".join(M["errors"]))
     return "\n".join(L) + "\n"
