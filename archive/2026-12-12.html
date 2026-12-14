@@ -166,25 +166,20 @@ details.more summary{cursor:pointer;color:var(--link);font-size:14px;margin:6px 
 <main>
   <!-- 總覽 -->
   <section class="panel" id="p-home" role="tabpanel">
+    <div id="lq-groups"></div>
+    <p class="small" id="liveq-note">正在讀取即時行情…</p>
+  </section>
+
+  <section class="panel" id="p-news" role="tabpanel" hidden>
     <div class="sect">今日三大重點</div>
     <div class="hl" id="hl"></div>
     <div id="hot-wrap" hidden><div class="sect">市場熱門消息</div>
     <div class="cards" id="c-hot"></div></div>
-    <div id="liveq-wrap" hidden><div class="sect">即時行情</div>
-    <div class="chart tbl"><table><thead><tr><th>項目</th><th>價格</th><th>漲跌</th></tr></thead><tbody id="liveq"></tbody></table></div>
-    <p class="small" id="liveq-note"></p></div>
-    <div class="sect">關鍵數字</div>
-    <div class="tiles" id="tiles"></div>
-    <div class="sect">全球指數</div>
-    <div class="tiles" id="tiles-gidx"></div>
-    <div class="sect">匯率與商品</div>
-    <div class="tiles" id="tiles-gfx"></div>
-    <p class="note">以上數字由程式自動抓取，每個交易日定時更新：證交所、期交所、Nasdaq、美國聯準會 FRED（美股指數、日經、VIX；為收盤值，可能晚 1 天）、歐洲央行參考匯率（美元指數為依 ICE 公式計算的近似值）、CoinGecko（比特幣）、美國能源資訊署（原油）。</p>
-    <div class="sect">加權指數近五日</div>
-    <div class="chart"><div id="bars"></div><p class="note" style="margin-top:8px">紅色上漲、綠色下跌。資料：證交所 <span class="tag p">一手</span></p></div>
   </section>
 
   <section class="panel" id="p-tw" role="tabpanel" hidden>
+    <div class="sect">加權指數近五日</div>
+    <div class="chart"><div id="bars"></div><p class="note" style="margin-top:8px">紅色上漲、綠色下跌。資料：證交所 <span class="tag p">一手</span></p></div>
     <div class="sect">台股與匯率</div>
     <div class="tiles" id="tiles-tw"></div>
     <div class="sect">類股漲跌（證交所分類指數）</div>
@@ -283,7 +278,7 @@ const all=[];
 const link=(n,u,k)=>{if(u)all.push([n,u,k]);return u?`<a href="${esc(u)}">${esc(n)}</a> ${tag(k)}`:`${esc(n)} ${tag(k)}`};
 
 /* tabs */
-const tabs=[['home','總覽',''],['tw','台股・亞洲','--c-tw'],['chip','籌碼','--c-chip'],['co','公司動態','--c-co'],['us','美股・總經','--c-us'],['world','國際','--c-world'],['inst','機構觀點','--c-inst'],['cal','行事曆','--c-cal'],['src','資料來源','--c-src']];
+const tabs=[['home','總覽',''],['news','重點消息','--c-hot'],['tw','台股・亞洲','--c-tw'],['chip','籌碼','--c-chip'],['co','公司動態','--c-co'],['us','美股・總經','--c-us'],['world','國際','--c-world'],['inst','機構觀點','--c-inst'],['cal','行事曆','--c-cal'],['src','資料來源','--c-src']];
 const tabrow=document.getElementById('tabs');
 tabrow.innerHTML=tabs.map(([id,n,c])=>`<button class="tab" role="tab" data-id="${id}" aria-controls="p-${id}">${c?`<span class="dot" style="background:var(${c})"></span>`:''}${n}</button>`).join('');
 const show=id=>{
@@ -311,7 +306,7 @@ document.getElementById('hl').innerHTML=hl.map((h,i)=>`<div class="hlc"><span cl
 const T=Object.assign({},N.tiles||{});
 const tile=k=>{const t=T[k];const c=t[3]<0?'dn':t[3]>0?'up':'';
  return `<div class="tile"><div class="n">${esc(t[0])}</div><div class="v ${t[1]==='—'?'':c}">${esc(t[1])}</div><div class="c ${c}" ${c?'':'style="color:var(--mute);font-weight:500;font-size:13px"'}>${esc(t[2])}</div><div class="t">${esc(t[4])}${t[5]?' · '+link(t[5],t[6],t[7]):''}</div></div>`};
-const fill=(id,keys)=>document.getElementById(id).innerHTML=keys.map(tile).join('');
+const fill=(id,keys)=>{const e=document.getElementById(id);if(e)e.innerHTML=keys.map(tile).join('')};
 /* ===== 由 fetch_market.py 產生的 window.MKT 自動繪製數據區塊（此段不需每天重寫） ===== */
 const M=window.MKT||{};
 const fmt=(n,d=2)=>n==null||isNaN(n)?'—':Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -484,7 +479,7 @@ document.getElementById('allsrc').innerHTML=[['p','一手來源'],['w','通訊�
 /* 即時行情：讀使用者發布的 Google 試算表（GOOGLEFINANCE 公式，延遲約 20 分鐘）。網址留空就不顯示。 */
 (function(){
  var URL_CSV='';
- if(!URL_CSV||URL_CSV.indexOf('@@')>=0)return;
+ if(!URL_CSV||URL_CSV.indexOf('@@')>=0){var e=document.getElementById('liveq-note');if(e)e.textContent='（存檔頁不顯示即時行情）';return;}
  function parse(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];
   if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
   else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
@@ -492,16 +487,42 @@ document.getElementById('allsrc').innerHTML=[['p','一手來源'],['w','通訊�
  var n=function(x){x=String(x||'').replace(/,/g,'').replace('%','');return x===''||isNaN(+x)?null:+x};
  var fm=function(v){var a=Math.abs(v),d=a>=100?2:a>=1?3:4;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})};
  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ // 各交易所的當地時間 → 台灣時間
+ var TZ=function(code){code=String(code||'').toUpperCase();
+  if(/^(TPE|TPEX):/.test(code))return 'Asia/Taipei';
+  if(/^(INDEXNIKKEI|TYO):/.test(code))return 'Asia/Tokyo';
+  if(/^(INDEXHANGSENG|HKG):/.test(code))return 'Asia/Hong_Kong';
+  if(/^(SHA|SHE):/.test(code))return 'Asia/Shanghai';
+  if(/^KRX:/.test(code))return 'Asia/Seoul';
+  if(/^CURRENCY:/.test(code))return '';
+  return 'America/New_York'};
+ var off=function(tz,t){var o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t)).forEach(function(x){o[x.type]=+x.value});return Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute)-t};
+ var toUTC=function(str,tz){var m=String(str||'').match(/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/);if(!m||!tz)return null;var g=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]);try{var t=g-off(tz,g);return t-(off(tz,t)-off(tz,g))}catch(e){return null}};
+ var tw=function(t,full){var d=new Date(t+8*3600e3),p=function(x){return(x<10?'0':'')+x};return (full?d.getUTCFullYear()+'/':'')+p(d.getUTCMonth()+1)+'/'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())};
+ var load=function(){
  fetch(URL_CSV+(URL_CSV.indexOf('?')>=0?'&':'?')+'t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
-  var rows=parse(t).slice(1).filter(function(r){return r[1]&&n(r[3])!==null});if(!rows.length)return;
-  var latest='';
-  document.getElementById('liveq').innerHTML=rows.map(function(r){var p=n(r[3]),c=n(r[4]),pc=n(r[5]);if(r[6]&&r[6]>latest)latest=r[6];
+  var rows=parse(t).slice(1).filter(function(r){return r[1]&&n(r[3])!==null});
+  if(!rows.length)throw 0;
+  var grp=function(code){code=String(code||'').toUpperCase();
+   if(/^(TPE|TPEX):/.test(code))return 'tw';
+   if(/^(INDEXNIKKEI|INDEXHANGSENG|SHA|SHE|KRX|TYO|HKG|INDEXSTI):/.test(code))return 'asia';
+   if(/^CURRENCY:/.test(code))return 'fx';
+   return 'us'};
+  var G=[['tw','台股'],['us','美股'],['fx','貨幣'],['asia','亞洲']],box={tw:[],asia:[],us:[],fx:[]},latest=0;
+  rows.forEach(function(r){var p=n(r[3]),c=n(r[4]),pc=n(r[5]);
    var cl=c>0?'up':c<0?'dn':'';
-   var chg=c===null?'<small>—</small>':'<span class="'+cl+'">'+(c>0?'▲':c<0?'▼':'')+Math.abs(c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:Math.abs(c)<1?4:2})+(pc!==null?'（'+(pc>0?'+':'')+pc.toFixed(2)+'%）':'')+'</span>';
-   return '<tr><td>'+esc(r[1])+'</td><td>'+fm(p)+'</td><td>'+chg+'</td></tr>'}).join('');
-  document.getElementById('liveq-note').innerHTML='Google 財經報價，延遲約 20 分鐘，屬二手資料；收盤與籌碼請以下方證交所等官方數據為準。'+(latest?'最近成交時間 '+esc(latest)+'。':'')+' 每次打開網頁自動更新。';
-  document.getElementById('liveq-wrap').hidden=false;
- }).catch(function(){});
+   var chg=c===null?'':(c>0?'▲':c<0?'▼':'')+Math.abs(c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:Math.abs(c)<1?4:2})+(pc!==null?'（'+(pc>0?'+':'')+pc.toFixed(2)+'%）':'');
+   var u=toUTC(r[6],TZ(r[2])),tm='';
+   if(u!==null){if(u>latest)latest=u;tm='更新 '+tw(u)}else if(r[6])tm='更新 '+String(r[6]).slice(5).replace('-','/');
+   box[grp(r[2])].push('<div class="tile"><div class="n">'+esc(r[1])+'</div><div class="v '+cl+'">'+fm(p)+'</div>'+(chg?'<div class="c '+cl+'">'+chg+'</div>':'')+(tm?'<div class="t">'+esc(tm)+'</div>':'')+'</div>')});
+  document.getElementById('lq-groups').innerHTML=G.filter(function(g){return box[g[0]].length}).map(function(g){return '<div class="sect">'+g[1]+'</div><div class="tiles">'+box[g[0]].join('')+'</div>'}).join('');
+  document.getElementById('liveq-note').innerHTML='時間皆為台灣時間，是各項目最近一次成交的時間（休市時停在最後交易日）。最近成交 '+(latest?tw(latest):'—')+'，網頁讀取試算表於 '+tw(Date.now(),true)+'。Google 財經報價，延遲約 20 分鐘；網頁開著時每 5 分鐘、切回網頁時自動重新讀取。收盤與籌碼以「台股・亞洲」「籌碼」分頁的證交所等官方數據為準。';
+ }).catch(function(){document.getElementById('liveq-note').textContent='即時行情暫時無法讀取，請稍後重新整理。';});
+ };
+ load();
+ var last=Date.now();
+ setInterval(function(){if(!document.hidden){last=Date.now();load()}},5*60e3);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-last>60e3){last=Date.now();load()}});
 })();
 </script>
 </body>
