@@ -545,6 +545,15 @@ const dt=M.daytrade||[];
 setH('dt-tbl',dt.length?table(['日期','占成交股數','買進金額（億）','占成交金額'],dt.slice().reverse().map(r=>tr([md(r[0]),fmt(r[1])+'%',fmt(r[2],0),fmt(r[3])+'%'])))+`<p class="small">上市股票當日沖銷交易。比重越高代表短線交易越活躍。${src('證交所當日沖銷交易統計',`https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?response=json&date=${dt[dt.length-1][0]}&selectType=All`)}</p>`:empty('暫時無法取得。'));
 /* --- 往期報告 --- */
 {const A=window.ARCHIVE||[];if(A.length)setH('arch-wrap',`<details class="arch"><summary>往期報告（${A.length} 期）</summary><ul>${A.map(d=>`<li><a href="${location.pathname.includes('/archive/')?'':'archive/'}${d}.html">${+d.slice(5,7)}/${+d.slice(8)}（${d.slice(0,4)}）</a></li>`).join('')}</ul></details>`);}
+/* cards: {t,one,body[],why,src:[[n,u,k]],meta:[]} */
+const card=(c,cat)=>`<details class="card" style="--cat:var(${cat})"><summary><span class="ti">${esc(c.t)}</span><span class="chev">▼</span><span class="one">${esc(c.one)}</span>${c.meta?`<span class="meta">${c.meta.map(m=>`<span class="tag d">${esc(m)}</span>`).join('')}</span>`:''}</summary><div class="body">${c.body.map(p=>`<p>${esc(p)}</p>`).join('')}${c.why?`<div class="why"><b>為什麼重要</b>${esc(c.why)}</div>`:''}<div class="srcs">來源：${c.src.map(s=>link(...s)).join('')}</div></div></details>`;
+const put=(id,list,cat)=>document.getElementById(id).innerHTML=(list&&list.length)?list.map(c=>card(c,cat)).join(''):'<p class="note">今日未找到足夠資料。</p>';
+const NC=N.cards||{};
+if(NC.hot&&NC.hot.length){put('c-hot',NC.hot,'--c-hot');document.getElementById('hot-wrap').hidden=false;}
+put('c-tw',NC.tw,'--c-tw');put('c-asia',NC.asia,'--c-tw');put('c-us',NC.us,'--c-us');put('c-world',NC.world,'--c-world');{const L=NC.inst||[],G=[['bank','投資銀行・資產管理'],['investor','知名基金・投資人'],['official','央行・國際組織・官方']];
+ if(L.some(c=>c.cat)){document.getElementById('inst-groups').innerHTML=G.map(([k,n])=>{const l=L.filter(c=>(c.cat||'bank')===k);return l.length?`<div class="sect">${n}</div><div class="cards">${l.map(c=>card(c,'--c-inst')).join('')}</div>`:''}).join('');}
+ else put('c-inst',L,'--c-inst');}
+/* calendar */
 /* --- 行事曆：AI 寫的事件 + 程式抓的財報、法說會、除權息 --- */
 {const Y=+(N.date||'2026').slice(0,4),WK='日一二三四五六';
  const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
