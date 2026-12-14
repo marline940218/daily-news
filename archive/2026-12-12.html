@@ -48,6 +48,23 @@ main{padding:16px 0 40px}
 .panel[hidden]{display:none}
 .grp{scroll-margin-top:72px;font-size:18px;font-weight:800;margin:28px 0 4px;padding-top:12px;border-top:2px solid var(--line, #e5e7eb)}
 .grp:first-of-type{border-top:0;margin-top:12px;padding-top:0}
+.calf{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;scrollbar-width:none}
+.calf button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.calf button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cald{font-size:14px;font-weight:800;margin:18px 0 8px;display:flex;align-items:baseline;gap:8px}
+.cald small{font-size:12px;color:var(--mute);font-weight:600}
+.cald.today{color:var(--c-cal)}
+.cev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
+.cev .tm{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.cev .tm small{display:block;font-weight:600;font-size:11px;color:var(--mute)}
+.cev .tt{font-weight:700;font-size:15px;line-height:1.45}
+.cev .rg{display:inline-block;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.cev .imp{color:#d97706;font-size:12px;margin-left:4px;letter-spacing:-1px}
+.cev .nums{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.cev .nums span{font-size:12.5px;background:var(--soft);border-radius:8px;padding:3px 8px}
+.cev .nums b{font-weight:800}
+.cev .why{grid-column:2;font-size:13.5px;color:var(--mute);line-height:1.6}
+.cev .sr{grid-column:2;font-size:12px}
 .sect{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin:22px 0 10px}
 .sect:first-child{margin-top:4px}
 
@@ -156,9 +173,7 @@ details.more summary{cursor:pointer;color:var(--link);font-size:14px;margin:6px 
 <body>
 <div class="wrap">
 <header>
-  <div class="date" id="hdate"></div>
-  <h1 id="h1"></h1>
-  <p class="lede" id="lede"></p>
+  <h1 style="text-align:center">每日新聞</h1>
 </header>
 
 <nav class="tabs" aria-label="分類">
@@ -279,13 +294,9 @@ details.more summary{cursor:pointer;color:var(--link);font-size:14px;margin:6px 
   </section>
 
   <section class="panel" id="p-cal" role="tabpanel" hidden>
-    <div class="sect">本週行事曆（台灣時間）</div>
-    <div class="cal" id="cal"></div>
+    <div class="calf" id="calf"></div>
+    <div id="cal"></div>
     <p class="note">依市場行事曆預告，實際時間以各機構公告為準。<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Fed 行事曆</a> <span class="tag p">一手</span>、<a href="https://www.bls.gov/schedule/news_release/cpi.htm">BLS CPI 時程</a> <span class="tag p">一手</span></p>
-  </section>
-  <section class="panel" id="p-src" role="tabpanel" hidden>
-    <div class="sect">全部資料來源</div>
-    <div class="srcbox" id="allsrc"></div>
   </section>
 </main>
 
@@ -306,7 +317,7 @@ const all=[];
 const link=(n,u,k)=>{if(u)all.push([n,u,k]);return u?`<a href="${esc(u)}">${esc(n)}</a> ${tag(k)}`:`${esc(n)} ${tag(k)}`};
 
 /* tabs */
-const tabs=[['home','總覽',''],['news','重點消息','--c-hot'],['tw','台股','--c-tw'],['us','美股・總經','--c-us'],['inst','機構觀點','--c-inst'],['cal','行事曆','--c-cal'],['src','資料來源','--c-src']];
+const tabs=[['home','總覽',''],['news','重點消息','--c-hot'],['tw','台股','--c-tw'],['us','美股','--c-us'],['inst','機構觀點','--c-inst'],['cal','行事曆','--c-cal']];
 const tabrow=document.getElementById('tabs');
 tabrow.innerHTML=tabs.map(([id,n,c])=>`<button class="tab" role="tab" data-id="${id}" aria-controls="p-${id}">${c?`<span class="dot" style="background:var(${c})"></span>`:''}${n}</button>`).join('');
 const show=id=>{
@@ -317,13 +328,10 @@ const show=id=>{
 tabrow.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;show(b.dataset.id);
   const nav=document.querySelector('nav.tabs');if(window.scrollY>nav.offsetTop)window.scrollTo({top:nav.offsetTop,behavior:'smooth'});
   b.scrollIntoView({inline:'nearest',block:'nearest'});});
-let start=(location.hash||'').slice(1);if(start==='chip'||start==='co')start='tw';if(start==='world')start='news';show(tabs.some(t=>t[0]===start)?start:'home');
+let start=(location.hash||'').slice(1);if(start==='chip'||start==='co')start='tw';if(start==='world')start='news';if(start==='src')start='home';show(tabs.some(t=>t[0]===start)?start:'home');
 
 /* 新聞內容來自 window.NEWS（每天由排程寫成 news-YYYY-MM-DD.json） */
 const N=window.NEWS||{};
-document.getElementById('hdate').textContent=N.date_line||'';
-document.getElementById('h1').textContent=N.headline||'';
-document.getElementById('lede').textContent=N.lede||'';
 document.getElementById('instnote').textContent=N.inst_note||'';
 document.getElementById('instnote').hidden=!N.inst_note;
 /* highlights */
@@ -487,7 +495,6 @@ if(u&&u.rows.length)setH('ust-tbl',table(['日期','3 個月','2 年','5 年','1
 /* --- 加權指數近五日 --- */
 const days=td.slice(-5).map(x=>[md(x.date),x.chg]);
 
-if(M.trade_date){const hd=document.getElementById('hdate');hd.textContent=(N.date_line||'').replace(/台股數據為 [\d/]+ 收盤/,'台股數據為 '+md(M.trade_date)+' 收盤')+(M.__live?' · 數據更新 '+String(M.generated||'').slice(5):'');}
 
 const mx=Math.max(...days.map(d=>Math.abs(d[1])));
 const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -499,17 +506,38 @@ const card=(c,cat)=>`<details class="card" style="--cat:var(${cat})"><summary><s
 const put=(id,list,cat)=>document.getElementById(id).innerHTML=(list&&list.length)?list.map(c=>card(c,cat)).join(''):'<p class="note">今日未找到足夠資料。</p>';
 const NC=N.cards||{};
 if(NC.hot&&NC.hot.length){put('c-hot',NC.hot,'--c-hot');document.getElementById('hot-wrap').hidden=false;}
-put('c-tw',NC.tw,'--c-tw');put('c-asia',NC.asia,'--c-tw');put('c-us',NC.us,'--c-us');put('c-world',NC.world,'--c-world');{const L=NC.inst||[],G=[['bank','投資銀行・資產管理'],['investor','知名基金經理人・投資人'],['official','央行・國際組織・官方']];
+put('c-tw',NC.tw,'--c-tw');put('c-asia',NC.asia,'--c-tw');put('c-us',NC.us,'--c-us');put('c-world',NC.world,'--c-world');{const L=NC.inst||[],G=[['bank','投資銀行・資產管理'],['investor','知名基金・投資人'],['official','央行・國際組織・官方']];
  if(L.some(c=>c.cat)){document.getElementById('inst-groups').innerHTML=G.map(([k,n])=>{const l=L.filter(c=>(c.cat||'bank')===k);return l.length?`<div class="sect">${n}</div><div class="cards">${l.map(c=>card(c,'--c-inst')).join('')}</div>`:''}).join('');}
  else put('c-inst',L,'--c-inst');}
 /* calendar */
-const cal=N.calendar||[];
-document.getElementById('cal').innerHTML=cal.map(c=>`<div class="ev"><div class="d">${esc(c[0])}<small>${esc(c[1])}</small></div><div class="e">${esc(c[2])}${c[3]?`<small>${esc(c[3])}</small>`:''}</div></div>`).join('');
+/* --- 行事曆：AI 寫的事件 + 程式抓的財報、法說會、除權息 --- */
+{const Y=+(N.date||'2026').slice(0,4),WK='日一二三四五六';
+ const iso=(y,m,d)=>`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+ const fromMD=t=>{const m=String(t||'').match(/(?:(\d{4})\/)?(\d{1,2})\/(\d{1,2})/);return m?iso(m[1]||Y,+m[2],+m[3]):''};
+ const ymd=s=>iso(s.slice(0,4),+s.slice(4,6),+s.slice(6,8));
+ const addDay=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+ const E=[];
+ (N.calendar||[]).forEach(c=>{
+  if(Array.isArray(c))E.push({date:fromMD(c[0]),dlabel:c[0],time:c[1]&&/\d:\d/.test(c[1])?c[1].replace(/^週.\s*/,''):'',t:c[2],why:c[3],cat:/央行|Fed|FOMC|利率決議|理監事/.test(c[2])?'cb':/CPI|PPI|GDP|就業|零售|PMI|PCE|非農|物價|銷售/.test(c[2])?'data':/法說|財報/.test(c[2])?'earn':'other'});
+  else E.push(Object.assign({},c,{date:c.date||fromMD(c.d)}));});
+ const rank=c=>c>=500?3:c>=100?2:1;
+ (M.us_earn||[]).forEach(r=>{const pre=r[3]==='盤前';E.push({date:pre?ymd(r[0]):addDay(ymd(r[0]),r[3]==='盤後'?1:0),time:pre?'盤前':r[3]==='盤後'?'清晨':'',tsub:pre?'約 19:00–21:30':r[3]==='盤後'?'約 04:00–06:00':'時間未定',region:'美國',cat:'earn',imp:rank(r[4]),t:`${r[2]}（${r[1]}）財報`,nums:[['季度',r[5]],['EPS 預估',r[6]||'—'],['市值',fmt(r[4]*10,0)+' 億美元']],src:['Nasdaq 財報行事曆',S.earn,'p'],auto:1})});
+ const byDay=(list,fn)=>{const g={};list.forEach(r=>(g[r[0]]=g[r[0]]||[]).push(r));Object.entries(g).forEach(([d,l])=>fn(ymd(d),l))};
+ byDay(M.confs||[],(d,l)=>E.push({date:d,time:'',region:'台灣',cat:'earn',imp:1,t:`法說會 ${l.length} 場`,why:l.map(r=>`${r[3]}（${r[1]}）`).join('、'),src:['公開資訊觀測站法人說明會',S.conf,'p'],auto:1}));
+ byDay(M.exright||[],(d,l)=>E.push({date:d,time:'',region:'台灣',cat:'tw',imp:1,t:`除權息 ${l.length} 檔`,why:l.map(r=>`${r[2]} ${r[1]}（${r[3]}${/^\d/.test(r[4])?' '+fmt(+r[4],2)+' 元':''}）`).join('、'),src:['證交所除權除息預告表',S.exr,'p'],auto:1}));
+ const today=new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+ const CATS=[['all','全部'],['data','經濟數據'],['cb','央行'],['earn','財報・法說'],['tw','台股'],['other','政治・其他']];
+ const catOf=e=>({數據:'data',經濟數據:'data',央行:'cb',財報:'earn',台股:'tw'})[e.cat]||e.cat||'other';
+ const ev=e=>{const n=e.nums||[['前值',e.prev],['預期',e.exp],['公布',e.act]].filter(x=>x[1]);
+  return `<div class="cev"><div class="tm">${esc(e.time||'—')}${e.tsub?`<small>${esc(e.tsub)}</small>`:''}</div><div class="tt">${e.region?`<span class="rg">${esc(e.region)}</span>`:''}${esc(e.t)}${e.imp?`<span class="imp" title="重要性">${'★'.repeat(e.imp)}</span>`:''}</div>${n.length?`<div class="nums">${n.map(x=>`<span>${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div>`:''}${e.why?`<div class="why">${esc(e.why)}</div>`:''}${e.src&&e.src[1]?`<div class="sr">${link(e.src[0],e.src[1],e.src[2])}</div>`:''}</div>`};
+ const draw=f=>{const L=E.filter(e=>(!e.date||e.date>=(e.auto?today:addDay(today,-1))||e.act)&&(f==='all'||catOf(e)===f)).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:(a.date||'9')>(b.date||'9')?1:(b.imp||0)-(a.imp||0)||String(a.time).localeCompare(String(b.time)));
+  const g={};L.forEach(e=>(g[e.date||'']=g[e.date||'']||[]).push(e));
+  document.getElementById('cal').innerHTML=Object.entries(g).map(([d,l])=>{const w=d?WK[new Date(d+'T00:00:00Z').getUTCDay()]:'';const lab=d?`${+d.slice(5,7)}/${+d.slice(8)}`+`<small>週${w}${d===today?'・今天':''}</small>`:'日期待定';return `<div class="cald${d===today?' today':''}">${l[0].dlabel&&!/^\d{1,2}\/\d{1,2}$/.test(l[0].dlabel)?esc(l[0].dlabel):lab}</div>${l.map(ev).join('')}`}).join('')||empty('這個分類目前沒有事件。');};
+ document.getElementById('calf').innerHTML=CATS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('');
+ document.getElementById('calf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#calf button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.k)});
+ draw('all');}
 
-/* all sources */
-const seen=new Set(),grp={p:[],w:[],m:[],x:[]};
-all.forEach(([n,u,k])=>{if(seen.has(u))return;seen.add(u);(grp[k]||grp.m).push(`<li><a href="${esc(u)}">${esc(n)}</a></li>`)});
-document.getElementById('allsrc').innerHTML=[['p','一手來源'],['w','通訊社'],['m','媒體報導'],['x','待確認']].filter(([k])=>grp[k].length).map(([k,n])=>`<p style="margin:10px 0 0"><b>${n}</b></p><ul>${grp[k].join('')}</ul>`).join('');
+
 }
 </script>
 <script>
